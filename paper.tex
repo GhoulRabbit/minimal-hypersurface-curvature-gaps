@@ -38,15 +38,39 @@
 \vspace{4pt}
 {\bfseries\fontsize{14bp}{18bp}\selectfont Zirun Nie}\\
 Qiuzhen College, Tsinghua University\\[5pt]
-Version 2.0, 31 December 2026
+Version 3.0, 31 December 2026
 \end{center}
 
 \textbf{Abstract.}
-We classify complete connected minimal immersions into unit spheres with constant squared norm $n<S\le(2+\delta)n$ of the second fundamental form and $\|\Theta\|_{\op}\le\delta$, where $\Theta=((n-1)g-\operatorname{Ric})/S$ and $\delta>0$ is absolute. Up to congruence and a totally geodesic inclusion, the image is either the scaled Stiefel manifold of two-frames with $S=2n-2$ or a minimal product of three spheres with $S=2n$.
+We prove an upper bound $S\le an$ at every integer $a\ge2$
+when the essential codimension attains its sharp bound $a$.
+Here $S$ is the constant squared norm of the second fundamental
+form of a complete connected minimal immersion into a unit sphere,
+$n<S\le Ln$, and $a$ is the nearest integer to $S/n$. We assume
+that $\Theta=((n-1)g-\operatorname{Ric})/S$ has uniformly small
+operator norm in terms of $L$. Equality characterizes minimal
+products of $a+1$ round spheres, up to coverings and totally
+geodesic inclusions. Near $S/n=3$ we exclude essential
+codimension two. Near each $a\ge3$, essential codimension
+$a-1$ requires $\sup_M\|\Theta\|_{\op}\ge c_a/\sqrt n$.
 
-For closed immersions with constant $n<S\le Ln$, the ratio $S/n$ lies within $C_L\mathbb E_M|\Theta|^2$ of an integer at least two. Every such integer occurs as a limit, and the error has optimal order. If $\|\Theta\|_{\op}$ is uniformly small in terms of $L$, the nearest integer bounds the codimension in the smallest totally geodesic sphere containing the image. This bound is sharp at every integer. A local quantization estimate uses a Ricci lower bound on one intrinsic ball.
+For $n<S\le(2+\delta)n$ and $\|\Theta\|_{\op}\le\delta$ with
+$\delta>0$ absolute, the only images are the scaled Stiefel
+manifold of two-frames with $S=2n-2$ and minimal products of
+three spheres with $S=2n$. For closed immersions with constant
+$n<S\le Ln$, the distance from $S/n$ to an integer at least two
+is at most $C_L\mathbb E_M|\Theta|^2$. Every such integer occurs
+as a limit and the error has optimal order. A local version uses
+a Ricci lower bound on one intrinsic ball.
 
-For hypersurfaces the integers start at three. A sufficiently large stable rank at one point, or stable rank at least $192$ everywhere, implies $S\ge(2+c)n$ on complete hypersurfaces with constant $S>n$. The cubic trace may vary.
+For hypersurfaces the integers start at three. Sufficiently
+large stable rank at one point, or stable rank at least $192$
+everywhere, implies $S\ge(2+c)n$ for constant $S>n$.
+Without a stable rank hypothesis we give a necessary condition
+near the second gap in high dimension. Heat flow at any fixed positive time
+from each point detects both a large second principal curvature
+in absolute value and a positive share of $S$ outside the leading
+two directions.
 
 \section{Curvature gaps and integer limits}
 
@@ -154,6 +178,54 @@ Thus the theorem applies for every sufficiently large $n$
 depending only on $K$. In Theorems~\ref{thm:allgap}--\ref{thm:allreduction}
 one may take $C_L$ and $\delta_L^{-1}$ at most
 $\exp(C L\log(2L))$ by Theorem~\ref{thm:normalgrowth}.
+
+\subsection{The upper endpoint and essential codimension}
+
+The \emph{essential codimension} is the codimension of $M$ in
+the smallest totally geodesic sphere containing its image.
+For instance, including a product of $a+1$ spheres in a larger
+sphere keeps the essential codimension equal to $a$. Write $p_*$
+for this integer. Theorem~\ref{thm:allreduction} yields
+$p_*\le a$. There is a distinction between the two cases
+$p_*=a$ and $p_*<a$ because a normal direction can first appear
+in a derivative of the second fundamental form.
+
+If $p_*=a$, Theorem~\ref{thm:fullrank} gives $S\le an$ after
+a further decrease of the threshold on $\mu$ depending on $L$.
+Equality holds precisely for the standard minimal products
+\[
+ \prod_{j=1}^{a+1}\mathbb S^{n_j}\big(\sqrt{n_j/n}\big),
+ \qquad \sum_j n_j=n,
+\]
+up to coverings and totally geodesic inclusions within the
+stated class. In fact, for a sequence with $\mu\to0$ put
+$v=\mathbb E_M|\nabla h|^2$ in the metric $Sg$. When $v>0$,
+\[
+ \frac nS-\frac1a=\left(\frac13+o(1)\right)v .
+\]
+This determines the side from which $S/n$ approaches $a$, even
+when $v$ tends to zero much faster than $\mu$.
+
+At the third integer, Theorem~\ref{thm:third-two} excludes
+$p_*=2$. Thus for $|S/n-3|$ and $\mu$ sufficiently small one has
+$p_*=1$ or $3$. The proof uses a dimension-independent inequality
+for arbitrary symmetric cubic tensors
+(Theorem~\ref{thm:cubic-algebra}).
+
+The obstruction in Theorem~\ref{thm:one-short} applies at each
+integer $a\ge3$ with a different scale. If $|S/n-a|\le c_a$
+and $p_*=a-1$, then $\mu\ge c_a/\sqrt n$. In particular, for
+any fixed $K$ and all sufficiently large dimensions a global
+bound $\operatorname{Ric}\ge(n-1-K)g$ on a complete connected
+minimal immersion with constant $S>n$ forces
+\[
+ p_*\in\{1,\ldots,a-2\}\cup\{a\}\qquad (a\ge3).
+\]
+Indeed the Ricci bound gives $\mu\le K/n$ and
+$S/n=a+O_K(1/n)$ by Theorem~\ref{thm:localnormal}.
+Only finitely many integers occur for fixed $K$.
+
+\subsection{Classification for Ricci deficit below three}
 
 \begin{corollary}\label{cor:ricci}
 Fix $0\le K<3$. In all sufficiently large dimensions depending
@@ -265,6 +337,31 @@ Then $S\ge2n$. Equality holds precisely for the standard products in a totally g
 The Ricci lower bound implies $n\ge192$ by taking its trace. In codimension one the Gauss equation makes this lower bound equivalent to the stable rank bound in Theorem~\ref{thm:main}(ii). In higher codimension assume $S\le2n$. By Li and Xu \cite[Theorem A]{LX} the image lies in a fixed totally geodesic $\mathbb S^{n+1}$ or the immersion covers a product as displayed, with $S=2n$. Theorem~\ref{thm:main} excludes the first case. On each factor the Ricci eigenvalue is $n-n/n_i$, giving the claimed restriction. Every factor is then simply connected, so the covering is trivial. Conversely these products are minimal with parallel second fundamental form, flat normal bundle and $S=2n$ \cite[Example 1.1]{LX}. The dimensions of the factors give the required Ricci bound. In particular three equal factors give equality in every dimension divisible by three and at least $192$.
 \end{proof}
 
+\subsection{A necessary condition near the second gap}
+
+For a complete connected minimal hypersurface write
+$\sigma_1\ge\sigma_2\ge\cdots$ for the singular values of
+$h=A/\sqrt S$. Near the second gap Theorem~\ref{thm:main}
+bounds $\sigma_1$ from below everywhere. A single large
+principal curvature and a pair accounting for almost all
+of $S$ are two different ways to meet this restriction.
+We show that a fixed positive heat time detects a departure
+from both patterns. Set
+\[
+ \mathcal P_2=\sigma_2^2\sum_{j\ge3}\sigma_j^2.
+\]
+For every $s>0$ there are $c_s,\epsilon_s>0$ and $n_s$ such that,
+if $n\ge n_s$ and $n<S\le(2+\epsilon_s)n$ is constant,
+Theorem~\ref{thm:two-terminal} gives
+\[
+ P_\tau\mathcal P_2(x)\ge c_s\qquad(x\in M,\ \tau\ge s)
+\]
+in the metric $Sg$. Theorem~\ref{thm:outside-two} gives a
+lower bound for $\sup\mathcal P_2$ on every fixed intrinsic ball
+in the original metric, with constants depending on its radius.
+The mass in the sum can be distributed over many directions.
+The unrestricted second gap remains open.
+
 \subsection{The role of the cubic trace}
 
 At a point where the shape operator is diagonal, a derivative of its cubic trace involves only entries $A_{ii;k}$ with two repeated indices. Differentiating the first two power sums gives orthogonality to $(1)_i$ and $(\kappa_i)_i$. The vector $(\kappa_i^2)_i$ can have a nonzero component perpendicular to both. Moreover a cubic polynomial in $A$ with constant coefficients need no longer be divergence-free.
@@ -305,6 +402,32 @@ in Sections~\ref{sec:upper-two} and \ref{sec:normalsharp}
 first determine the asymptotic size of the first derivative and
 then force its exact form. The ambient Clifford system is recovered
 directly from these identities.
+
+\subsection{Tensor estimates for the higher integers}
+
+At full essential codimension the determinant argument forces
+the normal Gram matrix to be uniformly invertible. To decide
+the sign of $S-an$ we need its traceless part to be small
+relative to the energy of the first derivative. The bundle of
+traceless symmetric endomorphisms has rank $a(a+1)/2-1$,
+which exceeds two as soon as $a\ge3$. Differentiating a scalar
+relation four times replaces a rank two argument by a quartic
+tensor estimate in any fixed rank
+(Lemma~\ref{lem:chaos-deriv}).
+
+At the third integer with only two normal directions, the Gram
+matrix has very different behavior. Its eigenvalues tend to
+$2/3$ and $1/3$ in mean. The derivative associated with the
+larger eigenvalue persists. We construct a cubic tensor whose
+derivative is close to the symmetrized square of that
+persistent derivative. A lower bound for this square follows
+from the same dimension obstruction as in the hypersurface
+argument. This time the three clusters of eigenvalues come
+from contracting a cubic with a Gaussian vector. For
+$p_*=a-1$ near an arbitrary $a\ge3$, the determinant singles
+out one normal direction in which the first derivative can
+persist. The same cubic inequality then controls this direction
+when $\mu\sqrt n\to0$.
 
 \section{Normalized curvature identities}
 
@@ -5157,8 +5280,2007 @@ dimensions by Section~\ref{sec:codimsharp} and by choosing the
 three dimensions as equal as possible.
 \end{proof}
 
+\section{The upper endpoint at full essential codimension}
+\label{sec:maxrank}
+
+\subsection{A square test for bundles of bounded rank}\label{sec:square-bounded}
+
+We first give a fixed-rank substitute for the rank two step of
+Section~\ref{sec:upper-two}. In this section integrals on closed
+manifolds use normalized volume and $(f)_0$ denotes $f$ minus
+its mean. The argument differentiates the scalar constraint
+before taking any further traces.
+
+\begin{lemma}\label{lem:chaos-deriv}
+Let $\lambda>0$ be fixed. On a sequence of closed manifolds with
+normalized volume and metric bundles of rank at most $m$, write
+$P_i=\nabla_i H$ and $B_{ij}=\nabla_iP_j$ for smooth sections $H$.
+Assume
+\[
+ \|H\|_8+\|P\|_8+\|B\|_8=O(1),\qquad
+ \|\Delta H+2\lambda H\|_2+\|\Delta P+\lambda P\|_2
+     +\|\nabla B\|_2+\|B-B^\top\|_2=o(1).
+\]
+If $\|(|P|^2-\lambda |H|^2)_0\|_2=o(1)$, then
+$\|H\|_2+\|P\|_2+\|B\|_2=o(1)$.
+\end{lemma}
+\begin{proof}
+We use the following integration by parts observation.
+Suppose $A,T$ are bounded in $L^4$, $A=o(1)$ in $L^2$ and
+\[
+ \nabla A=T+o(1)\quad\text{in }L^{8/5},\qquad
+ \|\operatorname{div}T\|_{8/5}=O(1),
+\]
+where the divergence contracts the new derivative slot.
+To see that $T=o(1)$ in $L^2$, pair the derivative with $T$,
+integrate by parts and use interpolation to obtain
+$\|A\|_{8/3}=o(1)$.
+
+Use a dot for a fiber pairing and sum repeated tangent indices.
+Starting with $(|H|^2-\lambda^{-1}|P|^2)_0/2$, apply the observation
+successively to the four tensors below.
+\[
+\begin{aligned}
+ F_i &= H\cdot P_i-\lambda^{-1} B_{ij}\cdot P_j,\\
+ G_{ki}&= P_k\cdot P_i+H\cdot B_{ki}
+              -\lambda^{-1} B_{ij}\cdot B_{kj},\\
+ T_{lki}&=B_{lk}\cdot P_i+P_k\cdot B_{li}+P_l\cdot B_{ki},\\
+ A_{rlki}&= B_{lk}\cdot B_{ri}+ B_{rk}\cdot B_{li}
+                                      + B_{rl}\cdot B_{ki}.
+\end{aligned}
+\]
+Each line is the derivative of its predecessor up to terms containing
+$\nabla B$, which are $o(1)$ in $L^{8/5}$. For the divergences each
+differentiated first slot gives $\Delta H$ or $\Delta P$. All remaining
+terms are contractions of two factors from $H,P,B,\nabla B$ without
+internal traces. Hence the required bounds are independent of dimension.
+In particular $\|A\|_2=o(1)$.
+
+Replacing $B$ by its symmetric part in $A$ costs $o(1)$ in $L^{8/5}$
+and the resulting tensor is bounded in $L^4$, so it still tends to
+zero in $L^2$. Denote the symmetric matrices of this part in an
+orthonormal fiber frame by $B_a$. For each unit tangent vector $u$,
+the resulting tensor evaluated on four copies of $u$ is
+$3\sum_a\langle B_a u,u\rangle^2$. Thus
+$\|\max_a\|B_a\|_{\mathrm{op}}\|_4=o(1)$. Expanding its squared norm gives
+\[
+ 3\sum_{a,b}\langle B_a,B_b\rangle^2
+     +6\sum_{a,b}\operatorname{tr}(B_aB_bB_aB_b).
+\]
+The second sum tends to zero in $L^1$ by
+$|\operatorname{tr}(B_a B_b B_a B_b)|
+ \le\|B_a\|_{\mathrm{op}}^2 |B_b|^2$ and the fixed rank bound.
+The first sum is at least $3(\sum_a |B_a|^2)^2/m$.
+Consequently $\|B\|_2=o(1)$. Testing the two Laplacian equations
+in reverse order completes the proof.
+\end{proof}
+
+\subsection{Rigidity in the smallest ambient sphere}
+
+\begin{theorem}\label{thm:fullrank}
+For each $L\ge2$, under the hypotheses of
+Theorem~\ref{thm:allreduction}, decrease the threshold $\delta_L$ if necessary.
+If the essential codimension equals the nearest integer $a$ to $S/n$,
+then $S\le an$. Equality holds precisely for a standard minimal
+product of $a+1$ round spheres, up to a covering and a totally
+geodesic inclusion. More precisely, if $\mu\to0$ and
+$v=\int|\nabla h|^2>0$, then
+\[
+ \int|G-I/a|^2=o(v),\qquad
+ \int J=(4/3+o(1))v,\qquad q-1/a=(1/3+o(1))v .
+\]
+The Gram matrix here is computed in the smallest ambient sphere.
+\end{theorem}
+
+For the rest of this section $h$ is the second fundamental form
+in the metric $Sg$ and $q=n/S$. We write $G$ for its normal Gram
+matrix and $J=\sum_{\nu,\beta}|[h^\nu,h^\beta]|^2$. The symbols $D,Q,A_j,L$
+for the derivatives, their Gram matrices and the contraction of
+$h$ with $D$ have the meanings of Section~\ref{sec:upper-two}.
+Here each normal index ranges over the full normal rank.
+The contraction denoted by $L$ carries three indices and is
+separate from the fixed upper bound on $S/n$.
+
+\begin{proof}
+After taking subsequences fix $a$ and write $\lambda=1/a$.
+Theorem~\ref{thm:localnormal} gives $q=\lambda+O(\mu)$.
+In the smallest ambient sphere the rank $l$ in
+\eqref{eq:Bsplit} equals $a$. Otherwise the parallel subbundle
+constructed in the proof of Theorem~\ref{thm:allreduction}
+would give a still smaller ambient sphere.
+In the weighted Cauchy--Binet argument for that estimate, the
+only selection of $a$ vectors of total weight $a$ uses vectors
+of weight one. All terms with fewer vectors have sum $O_L(\mu)$.
+Indeed, if for some $j<a$ the sum of weight $a$, size $j$ volumes is
+$m_j$, adjoining one vector and using $\beta_a\ge c_{L,\varepsilon}$
+gives $c_{L,\varepsilon}m_j\le C_L\sum_{i=a+1}^{2a}T_i$.
+Thus $\det G\ge c_L>0$. Applying the same volume formula to
+$a-1$ copies of weight one and one of weight two gives
+\[
+ (\det G)\operatorname{tr}(G^{-1} A_1)/2
+       \le T_{a+1}/(a+1)!=O_L(\mu).
+\]
+Consequently $|D|^2=O_L(\mu)$. The trace identity
+\[
+ f=|D|^2=|W|^2+\lambda-q+J,\qquad W=G-\lambda I
+\]
+now gives $|W|=O_L(\sqrt\mu)$.
+
+Use $C_{ab}=[h^a,h^b]$ with both ordered indices summed in the
+matrix norm, so $|C|^2=J$. With the form norm on tangent indices
+one has $|C|_{\Lambda^2}^2=J/2$. Use the induced connection on
+normal endomorphisms. The normal Bianchi identity, Codazzi and
+the divergence formula of Section~\ref{sec:codimgap} give
+\[
+ d^\nabla C=0,\quad (d^{\nabla *}C)_{ab}=L_{ba}-L_{ab},
+ \quad |L|^2=\tfrac14|\nabla W|^2+\tfrac14|d^{\nabla *}C|^2,
+ \quad |\nabla C|\le C_L\sqrt\mu\,|D|.
+\]
+In the integrated Weitzenb\"ock formula the tangent curvature acts
+as $2qI+O_L(\mu)$ on two-forms by the Gauss equation. The twist
+adds a sum of contractions of the normal curvature with the
+endomorphism indices and a tangent slot, of norm at most
+$C_L|C|=O_L(\sqrt\mu)$ as an operator. Consequently
+\[
+ \int|d^{\nabla *}C|^2
+  =\tfrac12\int|\nabla C|^2+(q+O_L(\sqrt\mu))\int J,
+ \qquad \int J=O_L(v).
+\]
+The trace-free part of the Gram equation gives
+\[
+ \Delta W=-2\lambda W+2(q-\lambda)W+
+ 2(A_1-W^2+E_0h^\top)^\circ,\qquad
+ |E_0h^\top|\le C_L J.
+\]
+The last bound follows by writing each entry as a sum of inner
+products of two commutators. Pairing with $W$, using
+$|\nabla W|\le2|D|$ and absorbing the cubic term yields
+$\int|W|^2=O_L(v)$. Hence $|q-\lambda|=O_L(v)$.
+If $v=0$, then $J=|W|^2=0$ and $q=\lambda$. Let $x$ denote the position vector and $\alpha^S$ the spherical
+second fundamental form in the original metric. The Euclidean
+form $\alpha^E=\alpha^S-gx$ is parallel and its normal connection
+is flat. On the universal cover take a parallel orthonormal normal
+frame. The corresponding shape operators are parallel, symmetric
+and commute. Their distinct common eigenspaces $E_j$ are parallel
+and give mutually distinct parallel curvature normals $\xi_j$ with
+$\alpha^E(X,Y)=\sum_j\langle X_j,Y_j\rangle\xi_j$, where
+$X_j$ is the orthogonal projection of $X$ onto $E_j$.
+Each $\xi_j$ has inner product $-1$ with $x$. The mixed
+sectional curvatures vanish by parallelism, hence the Gauss
+equation gives $\langle\xi_i,\xi_j\rangle=0$ for $i\ne j$.
+The trace formula $\sum_j n_j\xi_j=-nx$, $n_j=\dim E_j$,
+and invertibility of $G$ show that these normals span the
+Euclidean normal space. There are $a+1$ of them and
+$|\xi_j|^2=n/n_j$. By the Gauss and Weingarten formulas each
+$E_j\oplus\mathbb R\xi_j$ is a fixed Euclidean subspace.
+The projection of $x$ onto it is $-\xi_j/|\xi_j|^2$, with
+derivative $X\mapsto X_j$. The original immersion is therefore
+a local isometry into the product of the spheres of radii
+$\sqrt{n_j/n}$. Completeness makes it a covering. Conversely
+these products have parallel second fundamental form, commuting
+shapes and $S=\sum_j n_j(n/n_j-1)=an$.
+
+Suppose $v>0$. The moment proof of \eqref{eq:upper-two-mom}
+extends to these norms. The extra terms in the equation
+of $W$ are bounded by $C_L(|W|+|C|+|D|)$ and the same product
+estimate gives $|\Delta C|\le C_L(|C|+|D|^2)$. In this paragraph
+all errors written $o(\sqrt v)$ hold in every fixed finite $L^p$
+unless specified otherwise. By \eqref{eq:upper-two-D} and contraction
+as in \eqref{eq:upper-two-Llap},
+\[
+ \Delta D=\lambda D-2\mathcal B L+o(\sqrt v),\qquad
+ \Delta L=-\lambda L+o(\sqrt v).
+\]
+Indeed the three placements of $h$ contribute $-2GL$ and two
+$O_L(\mu |L|)$ terms to the contraction. The product rule gives
+$\Delta(\mathcal B L)=-\lambda\mathcal B L+o(\sqrt v)$.
+Testing $(\Delta-\lambda)(D-\lambda^{-1}\mathcal B L)$ against
+its argument, then interpolating as before, gives
+\[
+ \|D-\lambda^{-1}\mathcal B L\|_4=o(\sqrt v),\qquad
+ \|f-3\lambda^{-1}|L|^2\|_2=o(v),
+\]
+since $|\mathcal B L|^2=3\lambda|L|^2+O_L(\sqrt\mu |L|^2)$.
+The proof of \eqref{eq:upper-two-L2} gives
+$\|\nabla^2L\|_2=o(\sqrt v)$ because the squared norm is
+$\|\Delta L\|_2^2-q\|\nabla L\|_2^2+o(v)$, with the same estimate
+for $Z_{cab}$ by integration against the divergence of
+$h^c_{ij} L_{abi}$. The normal curvature divergences on the two
+indices are still bounded by $C_L |L|$.
+
+Put $X=W/\sqrt v$ and $Y=L/\sqrt v$. The equations now give
+\[
+ (\Delta+2\lambda)X=o(1),\qquad
+ (\Delta+\lambda)Y=o(1)
+\]
+in every fixed $L^p$. The squared norms of $C/\sqrt v$ and
+$\nabla Y$ differ from their means by $o(1)$ in $L^2$ by the
+scalar Poincar\'e inequality and interpolation. Thus
+\[
+ (|X|^2)_0=3\lambda^{-1}(|Y|^2)_0+o(1),\qquad
+ (\Delta+2\lambda)(|Y|^2)_0=o(1)
+ \quad\text{in }L^2 .
+\]
+The product rule bounds $\Delta|X|^2$ and $\Delta|Y|^2$ in $L^2$.
+It follows by testing against the difference that
+$\|\nabla(|X|^2-3\lambda^{-1}|Y|^2)\|_2=o(1)$.
+Write $P=\nabla X=Y+Y^\top$, $B=\nabla P$ and
+$R=(|P|^2-\lambda|X|^2)_0$.
+Since $\|\nabla R\|_2+\|R\|_2=O(1)$, pairing
+$(\Delta+2\lambda)(|X|^2)_0=2R+o(1)$ against $R$ and using
+the preceding gradient estimate gives $\|R\|_2=o(1)$.
+We have $\Delta P=-\lambda P+o(1)$,
+$\|\nabla B\|_2=o(1)$ and $|B-B^\top|\le C_L\sqrt\mu\,|X|$
+where the transpose interchanges the tangent indices.
+The moment bounds apply to $X,P,B$ since
+$|\nabla L|\le |D|^2+|Q|$. Lemma~\ref{lem:chaos-deriv}
+therefore gives $\|X\|_2+\|P\|_2=o(1)$.
+
+Finally
+\[
+ v=3\lambda^{-1}\int |L|^2+o(v)
+   =\frac{3}{4\lambda}\int|d^{\nabla *}C|^2+o(v)
+   =\tfrac34\int J+o(v).
+\]
+Integration of the trace identity proves the last assertion and
+shows that $q>\lambda$ for small enough $\mu$ whenever $v>0$.
+\end{proof}
+
+\section{A dimension-free inequality for symmetric cubic tensors}
+\label{sec:cubic-algebra}
+
+We isolate an algebraic form of the dimension obstruction.  There
+is no hypothesis on the trace of the cubic or the spectrum of its
+quadratic contraction.
+
+\begin{theorem}\label{thm:cubic-algebra}
+For a real symmetric cubic tensor $D$ on a Euclidean space put
+\[
+ T_{ij}=\sum_{k,l}D_{ikl}D_{jkl},\qquad
+ \mathcal S_{ijkl}=\sum_p
+ (D_{ijp}D_{klp}+D_{ikp}D_{jlp}+D_{ilp}D_{jkp}).
+\]
+There is an absolute $c>0$ such that
+$|\mathcal S|^2\ge c |T|^2$ in Hilbert--Schmidt norms.
+\end{theorem}
+
+\begin{proof}
+Write $D_x$ for the symmetric matrix with entries
+$\sum_p D_{ijp}x_p$ and $D_i=D_{e_i}$.  For any matrix $Z$ put
+$D[Z]_i=\langle D_i,Z\rangle$.  Suppose there were a sequence with
+$T\ne0$ and $|\mathcal S|^2=o(|T|^2)$.
+
+\smallskip
+\noindent\textit{Reduction to almost equal second moments.}
+Take a frame in which $T$ is diagonal with entries $t_k$.
+Indices with $t_k=0$ may be deleted. Contracting two slots gives
+\[
+ \sum_{a,b}\mathcal S_{ijab}D_{kab}
+   =t_kD_{ijk}+2\tr(D_iD_jD_k).
+\]
+The trace is symmetric in all three indices.  Since
+$D_k/\sqrt{t_k}$ are orthonormal, subtraction after interchanging
+$j,k$ gives
+\[
+ \sum_{i,j,k}\frac{(t_k-t_j)^2}{t_k+t_j}D_{ijk}^2
+ \le 2|\mathcal S|^2 .
+\]
+Here one uses $(u-v)^2/(s+t)\le u^2/s+v^2/t$.
+
+Partition the numbers $\log t_i$ into intervals of length
+$\eta>0$ with a uniform random shift. A triple is cut if its
+indices do not fall in one interval. The probability of a cut
+is at most
+\[
+ \frac{C}{\eta}\frac{t_{\max}-t_{\min}}{t_{\max}+t_{\min}}
+ \qquad(0<\eta<1)
+\]
+using the extreme values in the triple. Thus, by symmetry and
+Cauchy--Schwarz,
+\[
+ \E\sum_{\rm cut} t_i D_{ijk}^2
+ \le \frac C\eta |T|\,|\mathcal S|.
+\]
+Choose $\eta\downarrow0$ sufficiently slowly and a shift with
+the sum $o(|T|^2)$. Delete all cut entries, obtaining $D'$.
+View $D,D'$ as matrices with column index $i$ and row $(j,k)$.
+Then $T'=(D')^\top D'\le T$ in semidefinite order, block by block.
+If $F=D-D'$, the bound on the cut sum gives
+\[
+ |FD^\top|^2=\tr(F^\top F T)=o(|T|^2),\qquad
+ |F(D')^\top|^2\le |FD^\top|^2.
+\]
+Thus $|\mathcal S(D')|=o(|T|)$ by the three permutations of
+$DD^\top$. Also $|T-T'|^2\le\tr(T(T-T'))=o(|T|^2)$, since each
+deleted squared entry contributes to the weighted diagonal sum.
+
+Both squared errors add over blocks. Choose a block on which
+their sum divided by the sum of its $t_i^2$ tends to zero and
+divide the retained cubic by the square root of the largest
+$t_i$ there. Relabel the resulting sequence. In dimension $N$ it
+satisfies
+\begin{equation}\label{eq:cubic-isotropic}
+ 0\le T\le I,\qquad |T-I|+|\mathcal S|=o(\sqrt N).
+\end{equation}
+Necessarily $N\to\infty$. In bounded dimension compactness would
+give $T=I$ and $\mathcal S=0$, whereas
+$\mathcal S(x,x,x,x)=3|D_x x|^2$.
+
+\smallskip
+\noindent\textit{A Gaussian contraction.}
+Take a standard Gaussian vector $x$ in $\R^N$, and set
+\[
+ B=D_x,\qquad Y=D[xx^\top-I].
+\]
+We claim that the following three estimates hold in squared
+Hilbert--Schmidt or Euclidean norm.
+\begin{equation}\label{eq:cubic-wick}
+ \begin{aligned}
+ \E|2B^2+D_Y-2T|^2&=o(N),\\
+ \E|BY-2Tx|^2&=o(N),\\
+ \E|BD_Y+D_YB+D_{BY}|^2&=o(N).
+ \end{aligned}
+\end{equation}
+The first expression inside the norm is $\mathcal S$ contracted
+with $xx^\top-I$, with second moment $2|\mathcal S|^2$.
+For the next two write
+\[
+ Z_{iab}=x_ix_ax_b-\delta_{ia}x_b-\delta_{ib}x_a-\delta_{ab}x_i .
+\]
+For each coefficient tensor $F$ on these slots,
+$\E|\sum F_{iab} Z_{iab}|^2=6|\operatorname{Sym}F|^2$, by Gaussian
+pairing, with any further indices left free. Thus
+\[
+ (BY)_k=2(Tx)_k+\tfrac13\sum_{i,a,b}\mathcal S_{kiab}Z_{iab},
+\]
+which proves the second estimate. For the last one contract
+$\mathcal S$ with $x_iY_j$. Its cubic coefficient is
+$\sum_j\mathcal S_{klij}D_{jab}$ and its linear coefficient is
+$2\sum_{ij}\mathcal S_{klij}D_{jib}$. Their norms are bounded by
+$|\mathcal S|$ and $2|\mathcal S|$, respectively, since the norm
+of the flattening of $D$ is at most one. This proves
+\eqref{eq:cubic-wick}.
+
+Write $|\cdot|_1$ for the sum of singular values.
+Since $\E|B|^2=\tr T\le N$, we may replace $D_Y$ by $2I-2B^2$
+in the last line of \eqref{eq:cubic-wick} with expected
+trace-norm error $o(N)$, using $|LM|_1\le |L|\,|M|$.
+We may also replace $D_{BY}$ by $2B$, since
+$\E|BY-2x|^2=o(N)$, $|D_z|\le|z|$ and
+$|L|_1\le\sqrt N|L|$. Hence
+\[
+ \E|B^3-\tfrac32 B|_1=o(N).
+\]
+In addition $\E|\mathcal S(x,\cdot,\cdot,\cdot)|^2=o(N)$ and
+$|B|^2=x^\top T x$ has mean $N+o(N)$ and variance at most $2N$.
+Choose $x$ realizing all three estimates, with $|B|^2=N+o(N)$.
+
+\smallskip
+\noindent\textit{The mixed blocks.}
+In a principal frame for $B$ write its eigenvalues as $b_i$.
+The squared distance to $\{0,\pm\sqrt{3/2}\}$ is bounded by an
+absolute constant times $|b^3-3b/2|$ at every real $b$. We conclude
+\[
+ \sum_i\operatorname{dist}(b_i,\{0,\pm\sqrt{3/2}\})^2=o(N),
+ \qquad
+ \sum_{ijk}(b_i+b_j+b_k)^2D_{ijk}^2=o(N).
+\]
+The second estimate is precisely the contraction with $x$.
+Let $I_+,I_-,I_0$ be the three clusters of radii tending to zero
+slowly enough that the exceptional set has size $o(N)$.
+The total size of $I_+,I_-$ is $2N/3+o(N)$ by $|B|^2=N+o(N)$
+and the squared-distance bound. Since $T\le I$, triples meeting
+the exceptional set carry squared mass $o(N)$. Among the
+remaining triples those containing a nonzero cluster must be
+mixed, up to mass $o(N)$, where mixed means one index in each
+cluster. Each cluster contributes equally to the first slot of
+mixed triples. Moreover the total first-slot mass of a cluster
+is its cardinality plus $o(N)$ by \eqref{eq:cubic-isotropic}.
+It follows that each cluster has size $N/3+o(N)$ and
+\[
+ \sum_{\rm not\ mixed}D_{ijk}^2=o(N).
+\]
+Retain only mixed triples in a tensor $\widetilde D$.
+Its second moment $\widetilde T$ is block diagonal, bounded by $I$
+because each diagonal block is a compression with some rows
+deleted in the flattening. As above, the norms of the two
+flattenings are at most one, so
+$|\mathcal S(\widetilde D)|=o(\sqrt N)$.
+
+\smallskip
+\noindent\textit{Contradiction by the matrix inequality.}
+Let $p=|I_+|$, $d=\max(|I_-|,|I_0|)$, so $p\sim d\sim N/3$.
+For $i\in I_+$ let $M_i$ be the $d$ by $d$ matrix with entries
+$\sqrt{2d}\,D_{ila}$ for $l\in I_-$ and $a\in I_0$, padded by
+zeros. The restriction of $\mathcal S(\widetilde D)$ to
+$I_+\times I_+\times I_0\times I_0$ gives
+\[
+ \sum_{ij}|M_i^\top M_j+M_j^\top M_i|^2=o(d^3).
+\]
+For independent uniform signs $\sigma_i$ put
+$M=p^{-1/2}\sum_i\sigma_iM_i$. The two orders of each mixed pair
+give, with zero padding,
+\[
+ \E M^\top M=(d/p)\widetilde T|_{I_0},\quad
+ \E MM^\top=(d/p)\widetilde T|_{I_-},\quad
+ (d^{-1}\tr M_i^\top M_j)_{ij}=\widetilde T|_{I_+}.
+\]
+Each unscaled block of $\widetilde T$ is bounded by $I$ and
+has trace $d+o(d)$. As $d/p\to1$, the two expectations differ
+from $I$ by $o(\sqrt d)$ in Hilbert--Schmidt norm and have
+operator norm at most $d/p$.
+For an independent copy $M'$ the sign
+averages and the preceding sum give
+\[
+ \E |M^\top M-I|^2+
+ \E |M^\top M'+(M')^\top M|^2=o(d).
+\]
+Indeed the centered first product has one coefficient
+$p^{-1}(M_i^\top M_j+M_j^\top M_i)$ for each unordered distinct
+pair, and the second uses all ordered pairs.
+
+Take an orthogonal polar factor $O$ of $M$ by a fixed rule.
+The singular-value inequality $(s-1)^2\le |s^2-1|$ for $s\ge0$
+gives $\E|M-O|^2=o(d)$. Replacing $M,M'$ by $O,O'$ in the
+second product changes it by $o(d)$ in expected trace norm,
+using Cauchy--Schwarz. The product sum for $O,O'$ has operator
+norm at most two, so its expected squared Hilbert--Schmidt norm
+is $o(d)$. Finally in the inner product $d^{-1}\tr X^\top Y$
+the second moment operator $P$ of $M$ satisfies
+\[
+ \|P\|_{\rm HS}^2=p^{-2}\left|\widetilde T|_{I_+}\right|^2
+             \le 1/p=(1+o(1))/d .
+\]
+Here the norm on the right is that of the indicated block.
+Thus both conditions of Lemma~\ref{lem:average-anticommutation}
+hold, a contradiction.
+\end{proof}
+
+\section{Exclusion of essential codimension two at the third integer}
+\label{sec:third-two}
+
+\begin{theorem}\label{thm:third-two}
+There is an absolute $\delta>0$ such that every complete connected
+minimal immersion in a unit sphere with constant $S$,
+$|S/n-3|\le\delta$ and $\mu\le\delta$ has essential
+codimension one or three.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:allreduction} the essential codimension lies
+between one and three for small enough $\delta$. Suppose to
+the contrary that $\mu\to0$, $q=n/S\to\lambda=1/3$
+in essential codimension two. Use the smallest ambient sphere,
+the metric $Sg$, $k=1/S$ and normalized volume as before.
+Bonnet--Myers gives compactness. Norms without a subscript on
+functions or tensor fields will be $L^2$ norms. Pointwise tensor
+norms are denoted by vertical bars. We use the order of the
+indices of Section~\ref{sec:T}, with the outer derivative last.
+
+The shape operators along the two eigenvectors of the normal
+Gram matrix will have squared norms close in mean to $2/3$ and
+$1/3$. The fourth power sum of the second operator can dominate
+that of the first. We avoid using the former as an error scale.
+
+\subsection{Separation of the principal normals}
+
+Write $\mathcal D=\nabla h$, $Q=\nabla\mathcal D$,
+$f=|\mathcal D|^2$ and use $A_j$ for the normal Gram matrices
+of the derivatives. By \eqref{eq:localop} every proper flattening
+of $h,\mathcal D$ has operator norm at most $C\sqrt\mu$. Moreover
+\begin{equation}\label{eq:thirdQsmall}
+ |Q|^2=O(\mu).
+\end{equation}
+Indeed the rank in \eqref{eq:Bsplit} is two by essentiality.
+In the volume argument proving that estimate, extend each
+singleton of weight three by one vector. The lower bound on
+the second eigenvalue and \eqref{eq:detcoefflimit} bound the
+sum of these singleton volumes by $C\mu$. The sum is
+$\tr A_2/6$.
+
+By the trace identity and the first derivative equation
+\eqref{eq:upper-two-D},
+\[
+ f=\tr G^2-q+J,\quad J=O(\mu),\qquad
+ \Delta f=4q f-2\tr(G A_1)+o(1)
+\]
+uniformly. Here $L_{abk}=\langle h^a,\mathcal D^b_k\rangle$
+is $O(\sqrt\mu)$ by the flattening bound. On the other hand
+$\Delta J=o(1)$ since the derivative of a commutator costs
+$O(\sqrt\mu)$ and its Laplacian is bounded.
+The equation for $G$ gives
+\[
+ \Delta f=4q\tr G^2-4\tr G^3+4\tr(G A_1)+o(1).
+\]
+Hence $\tr(G A_1)=\frac23(\tr G^3-q^2)+o(1)
+=\tr G^2-11/27+o(1)$. If $\beta$ is the smaller eigenvalue of
+$G$, this and $\tr(G A_1)\le(1-\beta)f$ give
+\[
+ 2(\beta-1/3)^3
+ =\beta(2/3-2\beta+2\beta^2)-2/27\le o(1).
+\]
+Thus $\beta\le\lambda+o(1)$ uniformly, and the eigenvalues are
+separated. Substitution above gives
+$\Delta f=-\frac23(f-2/9)+o(1)$. Since
+$f\ge2/9-o(1)$, integration shows $\beta\to\lambda$ in each
+fixed finite $L^p$.
+
+Pass to a connected finite cover carrying orthonormal eigenvectors
+$e_1,e_2$ of $G$ in decreasing order. This preserves normalized
+integrals of invariant quantities. Put
+\[
+ \begin{gathered}
+ A=h^1,\quad B=h^2,\quad g=|A|^2=1-\beta,\quad
+ t=\beta-\lambda,\quad C=[A,B],\\
+ D=\mathcal D^1,\quad E=\mathcal D^2,\quad
+ U=A:D,\quad V=B:D,\quad W=A:E,\quad B:E=-U,\\
+ T_{kl}=\sum_{ij}D_{ijk}D_{ijl},\qquad
+ \omega=\langle\nabla^\perp e_1,e_2\rangle
+       =(V+W)/(g-\beta).
+ \end{gathered}
+\]
+Here a colon contracts the two matrix indices. We have
+$\nabla A=D+\omega B$, $\nabla B=E-\omega A$,
+$\nabla D=Q^1+\omega E$, $\nabla E=Q^2-\omega D$, with the
+one-form in the derivative slot. Also $\nabla g=2U$ and
+$J=2|C|^2$. The identity
+$(g-\beta)|E|^2=gf-\tr(G A_1)$ gives $\|E\|=o(1)$.
+For a matrix $M$ write $MD$ for its action on one slot of $D$,
+so $|MD|^2=\tr(M^\top M T)$.
+
+\subsection{Two scales of derivative estimates}
+
+Set
+\[
+ \begin{aligned}
+ \mathcal F^2={}&k+(q-\lambda)^2+t^2+|L|^2+|C|^2+|E|^2
+       +|Q|^2+|T|^2+|A^2|^2+|AB|^2+|BD|^2,\\
+ s^2={}&\int\mathcal F^2,\qquad
+ R=\int (|T|^2+|A^2|^2).
+ \end{aligned}
+\]
+All terms in $s^2$ tend to zero. For $T$ use its operator
+norm $O(\mu)$ and bounded trace. We have $k=O(R)$ because
+$\int g^2/n\le\int|A^2|^2$.
+We prove
+\begin{equation}\label{eq:third-scales}
+ \begin{gathered}
+ \|\mathcal F\|_p=O_p(s)\quad(2\le p<\infty),\qquad
+ |q-\lambda|=O(s^2),\\
+ s^2\le C_0(R+\|AB\|^2+\|BD\|^2)=o(\sqrt R).
+ \end{gathered}
+\end{equation}
+
+Here are the differential estimates used for the moment bound.
+Denote by $\mathcal B(M,u)_{ijk}=M_{ij}u_k+M_{ik}u_j+M_{jk}u_i$
+the sum of three placements, and write $\mathcal R^a$ for the
+remainder in
+\begin{equation}\label{eq:thirdD}
+ \begin{aligned}
+ (\Delta\mathcal D)^1&=(2q-g)D-2\mathcal B(A,U)
+                    -2\mathcal B(B,V)+\mathcal R^1,\\
+ (\Delta\mathcal D)^2&=(2q-\beta)E-2\mathcal B(A,W)
+                    +2\mathcal B(B,U)+\mathcal R^2 .
+ \end{aligned}
+\end{equation}
+The path description in \eqref{eq:codimD} and \eqref{eq:upper-two-D}
+gives, with $C_0$ an absolute constant,
+\begin{equation}\label{eq:third-path}
+ \begin{aligned}
+ |\mathcal R^1|+|\mathcal R^2|
+ &\le C_0(k+|A^2|+|AB|+|BD|+\mu |E|),\\
+ |\langle\mathcal D,\mathcal R\rangle|
+ &\le C_0(k+|AD|^2+|BD|^2+|E|^2).
+ \end{aligned}
+\end{equation}
+Indeed the metric terms use tracelessness. On the paths, two
+shapes act on the derivative in the same or different slots.
+If both are $A$, use $\|A\|_{\op}^2\le |A^2|$. If one is $B$,
+either it acts directly on $D$, or the two shapes form $BA$.
+In the paired estimate transfer one action to each derivative.
+In particular $|\Delta\mathcal D|\le C_0\mathcal F$.
+
+The Gram equation gives
+$|\operatorname{div}\omega|\le C_0(|E|+|C|^2+|L|^2)$
+by its off-diagonal entry and
+$|\Delta t|\le C_0\mathcal F$ by its diagonal entry. In fact
+\begin{equation}\label{eq:third-beta}
+ \tfrac12\Delta\beta=(q-\beta)\beta+|E|^2-|C|^2
+                                   -(g-\beta)|\omega|^2 .
+\end{equation}
+The product rule gives $|\nabla L|+|\nabla\omega|\le C_0\mathcal F$,
+since the two-derivative cross products are $T$ or contain $E$.
+By \eqref{eq:normsim} the remainder in
+$(\Delta h)^a=(q-G_{aa})h^a+E_0^a$ has norm at most
+$C_0\sqrt\mu\,|C|$. Consequently
+\[
+ \begin{split}
+ |\Delta A+\lambda A|+|\Delta B|+|\Delta D|+|\Delta E|
+ +|\Delta L|+|\Delta C|&\le C_0\mathcal F,\\
+ |\Delta T|+|\Delta A^2|+|\Delta(AB)|+|\Delta(BD)|
+ &\le C_0\mathcal F .
+ \end{split}
+\]
+In the first line the Laplacians of $A,B,D,E$ act on the
+displayed components, so the frame corrections use only
+$\omega,\operatorname{div}\omega$. For the second line
+$(\nabla A)(\nabla A)$ gives $T$ plus terms containing $\omega$.
+Derivatives of $B$ and $D$ are bounded by $C_0\mathcal F$.
+
+We also have $|\Delta Q|\le C_0\mathcal F$.
+To see this, commute one derivative past \eqref{eq:thirdD}
+in covariant form. Terms with $Q,\nabla L,L,E$ have this
+bound. Of the remaining products with two $D$ factors and one
+shape, a single contraction of the two cubics gives the
+Hilbert--Schmidt norm $|T|$. If a shape $M$ separates them,
+the square of the norm is $\tr(TMTM)\le\|M\|_{\op}^2|T|^2$.
+These estimates cover also the divergence of tangent curvature
+by contracted Bianchi. Metric trace terms cost at most a
+bounded multiple of $|Q|$ since $kn=q$. The entropy argument
+of \eqref{eq:upper-two-mom} applied to
+$\Delta\mathcal F\ge-C_0\mathcal F$ now proves the first
+estimate of \eqref{eq:third-scales}.
+
+Integration in \eqref{eq:third-beta} gives
+$\int t=q-\lambda+O(s^2)$.
+Pair \eqref{eq:thirdD} with $\mathcal D$ and integrate, using
+$|AD|^2\le |A^2||T|$ and \eqref{eq:third-path}. Since
+$|D|^2=2\lambda^2+O(\mathcal F)$, we get
+\[
+ 2\lambda^2\int(2(q-\lambda)+t)=O(s^2).
+\]
+This gives the asserted estimate for $q-\lambda$.
+
+For later use we record the curvature contractions explicitly.
+For $M=A,B$ put
+\[
+ K^M_{jk}=\sum_{il} M_{il}Q^1_{ijkl},\qquad
+ N^M_{jk}=\sum_{il}M_{il}Q^1_{iljk}.
+\]
+The following formula holds with $A$ as the differentiated
+shape. It holds for $B$ and $Q^2$ as well upon interchanging
+the differentiated shape and reversing the normal curvature.
+In these formulas indices label tensor slots.
+\[
+ \begin{aligned}
+ Q^1_{ijkl}-Q^1_{ijlk}
+ &=\sum_{P=A,B,\sqrt k I}\big(
+ P_{li}(PA)_{kj}-P_{ki}(PA)_{lj}
+ +P_{lj}(PA)_{ki}-P_{kj}(PA)_{li}\big)+C_{lk}B_{ij},\\
+ K^M_{jk}-N^M_{jk}
+ &=|M|^2(MA)_{kj}
+   -\sum_{P=A,B}\tr(MPA)P_{kj}
+   -k\langle M,A\rangle\delta_{kj}+\mathcal E^M_{jk}.
+ \end{aligned}
+\]
+Here the second line uses symmetry of the first three slots and
+orthogonality of $A,B$. The omitted terms are the two products
+with factors $P,M,P,A$ in a chain, the analogous metric terms,
+and a contraction of $C$ with $MB$. In particular
+\begin{equation}\label{eq:thirdK}
+ |\mathcal E^M|\le C_0
+ \left(k+\|M\|_{\op}\sum_{P=A,B}\|P\|_{\op}|PA|
+                      + |C|\,|MB|\right).
+\end{equation}
+In particular, direct multiplication gives
+\[
+ \begin{aligned}
+ K^A-N^A
+ &=gA^2-\tr(A^3)A-\tr(A^2B)B-kgI\\
+ &\quad+2BA^2B-(AB)^2-(BA)^2,\\
+ \langle A,K^B-N^B\rangle
+ &=(\beta-g)\tr(A^2B)+2\tr(AB^2 C).
+ \end{aligned}
+\]
+We use the product of $C$ with $B^2$ only at the coarser scale
+or after pairing with $A$.
+
+We prove the remaining estimate in \eqref{eq:third-scales}
+by contradiction. Assume
+\begin{equation}\label{eq:third-bad}
+ R+\|AB\|^2+\|BD\|^2=o(s^2).
+\end{equation}
+In particular $C=o(s)$ in $L^2$. The equation
+$(d^*C)_k=V_k-W_k$ and
+$|\nabla C|\le C_0(|BD|+\sqrt\mu\,|E|)$ give
+$\|V-W\|=o(s)$ by the integrated Weitzenb\"ock identity for
+two-forms. The frame orientation line is flat.
+
+We will need the identities
+\begin{equation}\label{eq:third-div}
+ \operatorname{div}T=\lambda U+\varepsilon_1,\qquad
+ \Delta U=-\lambda U+\varepsilon_2,\qquad
+ \|\varepsilon_1\|+\|\varepsilon_2\|
+ \le C_0(s^2+R^{1/4}s+\mu\|U\|).
+\end{equation}
+The estimates are valid even without \eqref{eq:third-bad}.
+Here are the details. The flattening of $D$ has norm
+$\sqrt{\|T\|_{\op}}$. This norm and $\|A\|_{\op}$ are both
+$O(R^{1/4})$ in $L^4$. Differentiating
+$|D|^2=g^2+\beta^2-q+2|C|^2-|E|^2$ gives
+\[
+ \tfrac12\nabla |D|^2=2\lambda U+O(\mathcal F^2),
+\]
+since $|\nabla C|+|\nabla E|\le C_0\mathcal F$.
+Thus
+\[
+ \sum_{ijl}D_{ijl}Q^1_{ijkl}=2\lambda U_k
+                  +O_{L^2}(s^2+R^{1/4}s).
+\]
+Indeed interchange $k,l$ in $Q^1$ by the formula above.
+The two terms with a full contraction of $P$ against $D$
+are bounded by $C_0(|A^2|+|AB|)|L|$.
+The others cost at most
+$C_0\sqrt{\|T\|_{\op}}(|A^2|+|AB|)$, besides metric terms
+of size $O(k)$ and the normal term bounded by $|C||V|$.
+The other term in the divergence of $T$ is
+$(\Delta h)^1:D=-\lambda U+O_{L^2}(s^2+R^{1/4}s)$, by the
+flattening bound for $D$ against $E_0^1$.
+Frame terms containing $\omega E$ cost $O_{L^2}(s^2)$.
+
+For $\Delta U$ apply the product rule to $L_{11}$. The two first
+derivatives give twice the preceding contraction of $D$ with
+$Q^1$. The frame terms cost $O_{L^2}(s^2)$.
+In \eqref{eq:thirdD} the leading contribution to
+$A:(\Delta\mathcal D)^1$ is $-2gU=-4\lambda U+O(\mathcal F^2)$,
+since the crossed placements cost
+$C_0(|A^2|+|AB|)|L|$. For clarity, in the path remainder
+$A:\mathcal R^1$, an action on the free slot alone has cost
+$O(\mu|U|)$ for $D$. If a shape acts on a paired slot, the
+matrix contracted against $D$ contains $A^2$ or $AB$, up to
+transpose, and one further shape. Its contribution is bounded
+by $C_0\sqrt{\|T\|_{\op}}(|A^2|+|AB|)$. Terms with $E$
+and a paired action cost $C_0(|A^2|+|AB|)|E|$.
+The normal curvature term on the free slot with $E$ costs
+$C_0|C||E|$. These are all the paths, as seen by differentiating
+\eqref{eq:normsim} and using \eqref{eq:comm-general}. This proves
+\eqref{eq:third-div}.
+
+Under \eqref{eq:third-bad}, testing the first identity against
+$U$ gives $\|U\|=o(s)$ since $\|\nabla U\|=O(s)$.
+Consequently $\|t\|=o(s)$ by the mean estimate,
+$\nabla t=-2U$ and Poincar\'e.
+
+The mixed directions need a separate argument. We have
+$\|\nabla^2 W\|=O(s)$ by the integrated one-form commutation
+identity used in \eqref{eq:upper-two-L2}. Indeed
+$\|\nabla W\|+\|\Delta W\|=O(s)$ as above and the curvature
+actions on two slots are bounded, including the term
+$k(\tr\nabla W)I$ since $kn=q$. The divergence of curvature
+is bounded by the uniform derivative estimates.
+Differentiation gives
+\[
+ \nabla_l W_k=\sum_{ij} A_{ij}Q^2_{ijkl}+o_{L^2}(s),
+\]
+since the crossed product with $E$ costs
+$\sqrt{\|T\|_{\op}}|E|$ and the frame terms contain $\omega L$.
+Interchange $i,l$ in this contraction, using the curvature
+formula for $Q^2$ above and symmetry in the first three slots.
+The error is $o_{L^2}(s)$. In fact contraction with $A$ leaves
+products $AB$, traces $\tr(A^2B),\tr(AB^2)$, the normal
+curvature, and bounded multiples of $k$ or $kI$, all small
+by \eqref{eq:third-bad}. Thus
+\[
+ \nabla_l W_k=\sum_{ij} A_{ij}\nabla_i E_{ljk}+o_{L^2}(s)
+\]
+as the frame correction costs at most $\sqrt\mu\,|\omega||D|$.
+Pair with $\nabla_l W_k$ and integrate by parts in $i$.
+The terms are bounded by
+$\sqrt\mu\,\|E\|\|\nabla^2 W\|+
+ \|\omega\|_4\|E\|_4\|\nabla W\|$,
+using $\operatorname{div} A=B\omega$.
+It follows that $\|\nabla W\|=o(s)$.
+Since $\|V-W\|=o(s)$ and their Laplacians are $O(s)$ in $L^2$,
+we have $\|\nabla V\|=o(s)$ too. Yet
+\[
+ \Delta V=-2\lambda V+o_{L^2}(s).
+\]
+Indeed contract the first equation of \eqref{eq:thirdD} with
+$B$. The sole leading placement is $-2\beta V$ by
+\eqref{eq:third-path} and \eqref{eq:third-bad}. In $\Delta L_{21}$
+the remaining terms contain $(q-\beta)V$, $E_0^2:D$,
+$E:Q^1$ or frame corrections, all $o_{L^2}(s)$.
+Testing gives $\|V\|+\|W\|=o(s)$.
+We now have $\|L\|+\|\nabla L\|=o(s)$, the second estimate
+by integration by parts. Hence $\|\omega\|+\|\nabla\omega\|=o(s)$.
+
+Test the second equation of \eqref{eq:thirdD} against $E$ in its
+normal component. By \eqref{eq:third-path} and
+\eqref{eq:third-bad} the result is
+$-\|Q^2\|^2=\lambda\|E\|^2+o(s^2)$,
+since the derivative of the normal projection contributes at
+most $C_0\|\omega\|\|Q\|$.
+Thus $\|E\|+\|Q^2\|=o(s)$ and
+$\|\Delta\mathcal D\|=o(s)$ by \eqref{eq:thirdD}.
+
+To control $Q^1$, the old-slot contractions obey
+\begin{equation}\label{eq:third-N}
+ N^A_{jk}=\nabla_k U_j-T_{jk}+O(\mathcal F^2),\qquad
+ N^B_{jk}=\nabla_k V_j+O(\mathcal F^2+
+                        \sqrt{\|T\|_{\op}}|E|).
+\end{equation}
+Consequently $\|K^A\|+\|K^B\|=o(s)$ by
+\eqref{eq:thirdK} and \eqref{eq:third-bad}.
+In the commutation identity
+\[
+ (\Delta Q)^1=(\nabla\Delta\mathcal D)^1+
+                        ([\Delta,\nabla]\mathcal D)^1
+\]
+the commutator is $\lambda Q^1+o_{L^2}(s)$.
+Indeed the Ricci term gives the displayed multiple up to
+$O((|q-\lambda|+\mu)|Q|)$. In a tangent curvature action
+on the old slot $i$ the two terms are
+\begin{equation}\label{eq:third-action}
+ 2\sum_{P=A,B,\sqrt k I}
+   \left(\sum_{pr}P_{pi}P_{lr}Q^1_{rjkp}
+             -P_{li}\sum_{pr}P_{pr}Q^1_{rjkp}\right)
+\end{equation}
+with the other two placements obtained cyclically.
+The first term costs $O(\mu|Q|)$ and the second uses $K^A,K^B$
+or $kI\otimes(\Delta h)^1$, with $|kI|=O(\sqrt k)=o(s)$.
+The divergence of tangent curvature acting on $D$ costs at most
+\[
+ C_0\sqrt{\|T\|_{\op}}|\nabla\Theta|
+ \le C_0\sqrt{\|T\|_{\op}}(|AD|+|E|).
+\]
+The term with $AD$ has $L^2$ norm at most $C_0\sqrt R$
+by $|AD|\le\|A\|_{\op}|D|$ and the $L^4$ operator bounds.
+Normal curvature terms contain $CQ^2$ or $(V-W)E$.
+This proves the commutator estimate.
+Pair with $Q^1$ as a projected normal tensor. The first term
+integrates to $-\|(\Delta\mathcal D)^1\|^2+o(s^2)$, since
+the divergence in the outer slot is the rough Laplacian
+and the projection error contains $\omega Q$.
+The left side is nonpositive up to $o(s^2)$ by integration
+against the projection. Indeed $\|\nabla Q\|=O(s)$ by
+$|\Delta Q|\le C_0\mathcal F$, so the derivative of the
+projection costs at most $C_0\|\nabla Q\|\|\omega Q\|=O(s^3)$.
+We conclude $\|Q^1\|=o(s)$, contradicting the definition of $s$.
+This proves the inequality in \eqref{eq:third-scales}.
+Finally $|AB|^2=\langle A^2,B^2\rangle$ and
+$|BD|^2=\langle T,B^2\rangle$, with $|B^2|\le\sqrt\mu$,
+which proves the little-oh assertion there.
+
+\subsection{A test of the second derivative}
+
+In what follows $\simeq$ between fields denotes an $L^2$
+error $o(\sqrt R)$. Between integrated quadratic expressions
+it denotes a scalar error $o(R)$. In particular products of
+two quantities bounded in $L^4$ by $C_0s$ are negligible as
+fields. A factor of size $O(R^{1/4})$ in $L^4$ also suffices
+when the other is $O(s)$. We will keep all terms at scale
+$\sqrt R$ involving $T$ or $A^2$.
+
+Put $H_{jk}=\nabla_k U_j$. Equations \eqref{eq:third-div}
+give
+\begin{equation}\label{eq:third-U}
+ \|U\|+\|H\|=O(\sqrt R),\qquad
+ \operatorname{div}T\simeq\lambda U,\quad
+ \Delta U\simeq-\lambda U,\qquad
+ \int\langle T,H\rangle\simeq-\lambda\int|U|^2 .
+\end{equation}
+Indeed testing the second equation of \eqref{eq:third-div}
+gives $\|H\|\le C_0\|U\|+o(\sqrt R)$. Test the first against
+$U$, absorb $C_0\mu\|U\|^2$ and use $\|T\|\le\sqrt R$.
+The estimates and the last identity follow.
+
+The product rule yields
+\begin{equation}\label{eq:third-T}
+ \nabla T\simeq0,\quad\Delta T\simeq0,\qquad
+ \Delta A^2\simeq -2\lambda A^2+2T .
+\end{equation}
+For $T$, a contraction of $D$ with $\nabla D$ or $\Delta D$
+uses its flattening norm, and $|\nabla D|^2\le C_0\mathcal F^2$.
+For $A^2$ use the operator norm of $A$ against
+$\Delta A+\lambda A$ and bound the frame terms in the first
+derivatives by $C_0(|\omega||BD|+|\omega|^2)$.
+
+Write $a=\tr A^3$, $b=\tr(A^2B)$ and put
+$J_A=\langle A,T\rangle$, $J_B=\langle B,T\rangle$.
+We have
+\begin{equation}\label{eq:third-traces}
+ J_A\simeq0,\qquad a\simeq0,\qquad
+ \int b J_B\simeq\lambda\int b^2 .
+\end{equation}
+In detail $\nabla J_A\simeq0$ using $\nabla T\simeq0$,
+the uniform $O(\sqrt\mu)$ flattening bound for $D$ against
+$T$, and $|\omega|=O(\sqrt\mu)$. Also
+$\Delta J_A\simeq-\lambda J_A$ by \eqref{eq:third-T}.
+Here and below products of $T$ or $A^2$ with an error
+$O(\mathcal F)$ cost $O_{L^2}(s^2)$.
+Testing against $J_A$ gives the first estimate.
+Similarly $\nabla a\simeq0$ and
+$\Delta a\simeq-3\lambda a+6J_A$, by differentiating the trace
+and using \eqref{eq:third-T}. This gives the second estimate.
+For $b$, the derivative containing $D$ costs at most
+$2\sqrt{\|T\|_{\op}}|AB|$, so $\nabla b\simeq0$.
+In $\Delta b$, the cross product of the derivatives of
+$A^2$ and $B$ costs at most
+$C_0\|A\|_{\op}|\nabla A||\nabla B|$.
+Thus $\Delta b\simeq-2\lambda b+2J_B$ and integration against
+$b$ finishes \eqref{eq:third-traces}.
+
+Our main test is
+\begin{equation}\label{eq:third-main}
+ \int |T|^2\simeq
+ \lambda\left(4\lambda^2 k+\int b^2+\int |U|^2\right).
+\end{equation}
+It retains the contribution of the small shape even if that
+shape has a large fourth power sum. We give both evaluations of
+\[
+ \mathcal I=\int\sum_{ijkl} A_{ij}T_{kl}(\Delta Q)^1_{ijkl}.
+\]
+For the first, transfer the rough Laplacian to
+$e_1\otimes A\otimes T$. By \eqref{eq:third-N},
+\begin{equation}\label{eq:third-first}
+ \mathcal I\simeq -\lambda\int\langle T,H-T\rangle .
+\end{equation}
+Indeed errors from the frame and from $\Delta A+\lambda A$
+cost $O(\|\mathcal F\|_4^2\|T\|)=o(R)$.
+The term with $\Delta T$ pairs with $N^A\simeq H-T$.
+In the crossed derivative of $A,T$ contract $D$ with
+$Q^1$ over the two matrix slots first. Its $L^2$ cost
+is $O(R^{1/4}s)=o(\sqrt R)$, to be paired with $\nabla T$.
+The analogous corrections with $\omega$ are smaller.
+
+For the second evaluation commute $\Delta$ past $\nabla$ on
+$\mathcal D$. Integration of the differentiated Laplacian gives
+\[
+ \int\langle A\otimes T,(\nabla\Delta\mathcal D)^1\rangle
+ \simeq -\int\langle\operatorname{div}T,
+                            A:(\Delta\mathcal D)^1\rangle
+ \simeq -4\lambda\int\langle T,H\rangle .
+\]
+The first-slot derivative of $A$ here gives a contraction
+of $D$ against $T$ over one slot, bounded by
+$\sqrt{\|T\|_{\op}}|T|$. Pair it with $\Delta\mathcal D$ by
+H\"older with exponents $4,2,4$.
+The frame errors contain $\omega T\Delta\mathcal D$.
+For the second equivalence use the calculation in
+\eqref{eq:third-div}, which gives
+$A:(\Delta\mathcal D)^1\simeq-4\lambda U$.
+
+The Ricci term of the commutator gives
+$\lambda\int\langle T,H-T\rangle$ up to $o(R)$, because it
+acts on the last slot and $N^A\simeq H-T$.
+The normal curvature terms still cost $O_{L^2}(s^2)$ before
+testing. In the divergence of tangent curvature acting on
+slot $k$, contraction with $A$ gives $U$ and
+$|\nabla\Theta|=O(\sqrt\mu)$. On either other slot the
+contraction with $A$ costs at most
+$C_0\|A\|_{\op}\sqrt{\|T\|_{\op}}|\nabla\Theta|$
+by flattening $D$ with the free slot in the columns.
+Thus these three terms cost $o(R)$ after testing.
+
+It remains to evaluate \eqref{eq:third-action}. Its first term
+is negligible in all three placements. On slots $i,j$ the
+contraction with $A$ next to $P$ gives $A^2$ or $AB$, to be
+multiplied by $Q^1$. On slot $k$ use the two operator norms
+of $P$ against $N^A$. The same bounds handle the metric part
+of this first term. In the second term the $i,j$ placements
+again use $A^2$ or $AB$ against $K^P$, with $|K^P|\le |Q|$
+for $P=A,B$. For $P=\sqrt k I$ the two placements give
+$O(k)$ after contraction with $A$, hence $o(R)$ after testing.
+In the $k$ placement the metric part contributes
+\[
+ -2k\int\tr T\,\langle A,(\Delta h)^1\rangle
+ \simeq 4\lambda^2 k\int\tr T ,
+\]
+as $\tr T=|D|^2=2\lambda^2+O(\mathcal F)$.
+
+The remaining two terms are
+\[
+ -2\int\big(J_A\langle A,K^A\rangle+J_B\langle A,K^B\rangle\big)
+ \simeq 2\lambda\int bJ_B .
+\]
+For the first, $\|K^A\|=O(\sqrt R)$ follows from
+\eqref{eq:third-N}, \eqref{eq:third-U} and the formula for $K^A$.
+In its error term the chain containing $A,B,B,A$ costs at most
+$|AB|^2$ or $\|A\|_{\op}|AB|\,\|B\|_{\op}$, and the normal term
+costs $|C||AB|$. For the second we have
+\[
+ \langle A,K^B\rangle\simeq
+   \sum_{jk} A_{jk}\nabla_k V_j +(\beta-g)b
+ \simeq \sum_{jk} A_{jk}\nabla_k V_j-\lambda b .
+\]
+In fact the $\tr(AB^2)B$ term disappears by orthogonality.
+After pairing with $A$, chains with $B$ on both outside
+slots are bounded by $C_0(|AB|^2+|A^2||AB|)$, and the normal
+term by $|C||BA|\,\|B\|_{\op}$.
+Finally $\|\nabla J_B\|=o(\sqrt R)$ by \eqref{eq:third-T} and
+$|\nabla B|\le C_0\mathcal F$. Integrating the derivative
+of $V$ by parts against $J_B A$ costs at most
+\[
+ \|\nabla J_B\|\|AV\|
+  +\|J_B\|\|\omega\|_4\|V\|_4=o(R).
+\]
+
+Combining these contributions gives
+\[
+ \mathcal I\simeq
+ -4\lambda\int\langle T,H\rangle+
+ \lambda\int\langle T,H-T\rangle+
+ 4\lambda^2 k\int\tr T+2\lambda\int bJ_B .
+\]
+Comparison with \eqref{eq:third-first}, using
+\eqref{eq:third-U} and \eqref{eq:third-traces}, proves
+\eqref{eq:third-main}.
+
+\subsection{The cubic obstruction}
+
+Put
+\[
+ r=\int |T|^2,\qquad d=\int|A^2|^2,\qquad
+ I_1=\int\tr(A^2T),\qquad
+ I_2=\int\sum_k\tr(A D_k A D_k),
+\]
+where $D_k$ is the symmetric matrix with entries $D_{ijk}$.
+Testing \eqref{eq:third-T} against $T$ yields
+$I_1\simeq r/\lambda$.
+Two further identities are
+\begin{equation}\label{eq:third-last}
+ 2\lambda d\simeq 4I_1+2I_2,\qquad
+ 0\simeq 2I_2-\int |U|^2-I_1+2\lambda d-\int b^2-4\lambda^2 k .
+\end{equation}
+For the first integrate the Laplacian of $\tr A^4$.
+The terms with two first derivatives give $8I_1+4I_2$ up
+to $o(R)$. In fact replacing $\nabla A$ by $D$ costs
+$o(\sqrt R)$ in the products $A\nabla A$ and $(\nabla A)A$
+since $\|\omega\,AB\|=O(s^2)$, whereas $\|AD\|=O(\sqrt R)$.
+The error from $\Delta A+\lambda A$ against $A^3$ is at most
+$C_0\|\mathcal F\|_4\|\|A\|_{\op}\|_4\|A^2\|=o(R)$.
+
+For the second use the one-form $P_k=\sum_{ij}(A^2)_{ij}D_{ijk}$.
+Then $\int\langle A,\nabla P\rangle\simeq0$ because
+$\operatorname{div}A=B\omega$ and the resulting integral costs
+at most $\|\omega\|_4\|BD\|_4\|A^2\|$.
+The derivative on $A^2$ gives $2I_2$ up to $o(R)$, using
+$\|\omega\,AB\|=O(s^2)$ against $AD$. The derivative on $D$
+gives $\int\langle A^2,K^A\rangle$ up to $o(R)$.
+By \eqref{eq:thirdK} and \eqref{eq:third-N},
+\[
+ K^A\simeq H-T+2\lambda A^2-bB-2\lambda k I .
+\]
+Use $\int\langle A^2,H\rangle\simeq-\int |U|^2$ since
+$\operatorname{div}(A^2)=U+O(|\omega||AB|)$.
+This proves \eqref{eq:third-last}.
+
+By \eqref{eq:third-main},
+$\int(|U|^2+b^2)+4\lambda^2 k\simeq r/\lambda\simeq I_1$.
+Consequently \eqref{eq:third-last} gives
+\[
+ 2I_2\simeq-I_1,\qquad d\simeq\frac{3r}{2\lambda^2}.
+\]
+In particular $R=d+r=O(r)$.
+The symmetric cubic
+\[
+ X_{ijk}=\sum_p(A_{ip}D_{pjk}+A_{jp}D_{ipk}+A_{kp}D_{ijp})
+\]
+satisfies $\|X\|^2=3I_1+6I_2=o(R)$, whereas
+\[
+ \nabla X\simeq\mathcal S(D),\qquad
+ \|\Delta X\|=O(\sqrt R).
+\]
+Indeed $\nabla A=D+\omega B$ gives the three terms of
+$\mathcal S(D)$, with errors bounded by $C_0|\omega||BD|$.
+When the derivative falls on $D$ use
+$\|A\|_{\op}|\nabla D|$. In the Laplacian the leading
+$-\lambda X$ is small. The other terms cost at most
+\[
+ C_0\big((\sqrt{\|T\|_{\op}}+\|A\|_{\op})\mathcal F+
+                      \mathcal F^2\big)
+\]
+pointwise, since a contraction of $D$ against $\Delta A+\lambda A$
+or against $\nabla D$ uses a proper flattening.
+Integration by parts gives $\|\nabla X\|^2=o(R)$.
+Theorem~\ref{thm:cubic-algebra} now gives $r=o(R)$, a
+contradiction.
+\end{proof}
+
+\section{Excluding the next smaller essential codimension}
+\label{sec:one-short}
+
+\begin{theorem}\label{thm:one-short}
+For each integer $a\ge3$ there is a number $c_a>0$ with the
+following property. A complete connected minimal immersion into
+a unit sphere with constant $S$, $|S/n-a|\le c_a$ and essential
+codimension $a-1$ satisfies
+\[
+ \mu\ge c_a/\sqrt n .
+\]
+In particular this codimension is excluded near each fixed integer $a\ge3$
+in sufficiently large dimension under
+$\operatorname{Ric}\ge(n-1-K)g$ for fixed $K$.
+\end{theorem}
+
+\begin{proof}
+Assume $\mu\sqrt n\to0$ and $S/n\to a$. Write $p=a-1$,
+$\lambda=1/a$, and work in the smallest ambient sphere.
+As before the manifold is compact, $k=1/S$, and
+$q=n/S=\lambda+O_a(\mu)$. Constants may depend on $a$.
+We separate the largest eigenvalue of the normal Gram matrix
+uniformly and then use the second scale of
+Section~\ref{sec:third-two}.
+
+\subsection{A single large normal direction}
+
+Let $F=A_1$ and $f=\tr F$. We claim
+\begin{equation}\label{eq:oneshortF}
+ \tr A_j=O(\mu)\quad(2\le j\le a-1),\qquad
+ \tr(\wedge^2 F)=O(\mu),\qquad G+F\ge c I
+\end{equation}
+for a fixed $c>0$. The rank in \eqref{eq:Bsplit} equals $p$,
+so the last eigenvalue is bounded below. Use the weighted
+volume argument of that proof. Start with a singleton of weight
+at least three, or a pair both of weight two. In either case
+weight minus cardinality is at least two. While the weight is at
+most $a$ the cardinality is therefore less than $p$. Adjoining
+one vector controls the sum of the original volumes by a
+constant times the sum of extended volumes, by the lower
+eigenvalue bound and the bounded multiplicities of the extensions.
+After at most $p$ steps every term has weight from $a+1$ to
+$2a$, so the sum is $O(\mu)$ by \eqref{eq:detcoefflimit}.
+This proves the first two assertions, and the third follows by
+removing the higher terms in $B_\varepsilon$.
+
+Since $f=\tr G^2-q+J\ge 1/p-\lambda+o(1)$, the top eigenline
+of $F$ is separated. Denote a local unit section of it by $e$,
+write $\Pi=I-ee^\top$, and set
+\[
+ G=\begin{pmatrix}\rho&z^\top\\z&H\end{pmatrix}
+ \quad\text{on }\mathbb R e\oplus e^\perp.
+\]
+Thus $F=f ee^\top+O(\mu)$ and $H\ge c'I$.
+We use the uniform limiting polynomial identity
+\begin{equation}\label{eq:oneshortpoly}
+ \det(I+wG+\tfrac12 w^2 f ee^\top)=(1+\lambda w)^a+o(1)
+\end{equation}
+coefficientwise. Indeed the determinant on the left has degree
+at most $p+1=a$. Up to that degree its divided-power coefficients
+differ from $T_j$ by $O(\mu)$ by \eqref{eq:oneshortF}.
+The recurrence for $T_j$ reads
+\[
+ \tfrac12\Delta T_j=T_{j+1}+(jq-1)T_j+O(\mu)
+\]
+uniformly for fixed $j$ here. Starting at $T_1=1$, suppose
+$T_j$ tends uniformly to a constant $t_j$. As $\Delta T_{j+1}$
+is uniformly bounded by the same recurrence, integrating against
+heat for time $u\in(0,1)$ gives
+\[
+ T_{j+1}=(1-j\lambda)t_j+O(u)+o(1)/u
+\]
+uniformly. First take the sequence limit and then $u\downarrow0$.
+This proves \eqref{eq:oneshortpoly}. For the highest coefficient
+we have the stronger estimate from the proof of
+\eqref{eq:detcoefflimit},
+\begin{equation}\label{eq:oneshorttop}
+ \tfrac12 f\det H=\lambda^a+O(\mu).
+\end{equation}
+
+At any subsequential matrix limit the largest eigenvalue $b$
+of $H$ is at most $\lambda$. Otherwise take $w=-1/b$ in
+\eqref{eq:oneshortpoly}. The lower principal block is positive
+semidefinite and singular, so the determinant is nonpositive by
+expansion along the first row and column, whereas the right
+side is positive. Hence $\rho\ge2\lambda-o(1)$ uniformly and
+the second eigenvalue of $G$ is at most $\lambda+o(1)$ by
+interlacing.
+
+We next prove
+\begin{equation}\label{eq:oneshortmean}
+ \int(|H-\lambda I|^2+|z|^2)=O(\mu).
+\end{equation}
+The normal jet equations give
+\[
+ \begin{aligned}
+ \tfrac12\Delta G&=qG-G^2+F+O(\mu),\\
+ \Delta F&=4qF-GF-FG+O(\mu),\qquad
+ |\nabla G|+|\nabla F|=O(\sqrt\mu).
+ \end{aligned}
+\]
+Here we used \eqref{eq:localE}, \eqref{eq:localgrad} and
+\eqref{eq:oneshortF}. Differentiating the top eigenvector
+equation of $F$ gives $|\nabla e|=O(\sqrt\mu)$ and
+$\Pi\Delta e=-z+O(\mu)$, since
+$\Pi(\Delta F)e=-f z+O(\mu)$ and the gap on $e^\perp$ is
+$fI+O(\mu)$. Thus with the projected connection
+\[
+ \tfrac12\Delta H=qH-H^2+O(\mu).
+\]
+In fact the two terms from $\Delta\Pi$ in $\Delta(\Pi G\Pi)$
+add $2zz^\top+O(\mu)$ on $e^\perp$, cancelling the contribution
+from $-2G^2$. Changing to the projected derivative costs
+$O(|\nabla\Pi|^2)$ after compression.
+Test against $H-qI$ and use $|\nabla H|=O(\sqrt\mu)$ and
+$H\ge c'I$ to obtain the first bound in \eqref{eq:oneshortmean}.
+For the second put $Z=H-\lambda I$. Since
+$\rho=2\lambda-\tr Z$, both $2\lambda^a/\det H$ and
+$\rho^2+\tr H^2-q$ equal
+$2\lambda^2-2\lambda\tr Z+O(|Z|^2+\mu)$.
+Subtract the trace identity
+$f=\rho^2+\tr H^2+2|z|^2-q+J$ from
+\eqref{eq:oneshorttop} after dividing by $\det H/2$.
+This proves \eqref{eq:oneshortmean}.
+
+\subsection{The projected cubic}
+
+On a double cover if necessary choose a unit top eigenvector
+$\xi$ of $G$ with eigenvalue $g$. In its orthogonal complement
+use the induced connection and write $M=G|_{\xi^\perp}$.
+Write $A,D$ for the components of $h,\mathcal D$ on $\xi$
+and $B=(B_b)$, $E=(E_b)$ for the complementary parts.
+The uniform separation and \eqref{eq:oneshortmean} imply
+\[
+ \int\big((g-2\lambda)^2+|M-\lambda I|^2+|E|^2\big)=O(\mu).
+\]
+Indeed the projection of $\xi$ onto $e^\perp$ has norm
+$O(|z|)$ by the block eigenvector equation. Use
+$F=f ee^\top+O(\mu)$ for the last term.
+
+We spell out the estimates allowing use of the preceding
+test of the second derivative. For every fixed finite $r\ge2$,
+\begin{equation}\label{eq:oneshortLp}
+ \|g-2\lambda\|_r+\|M-\lambda I\|_r+\|E\|_r=O_r(\sqrt\mu).
+\end{equation}
+In fact $|\nabla \xi|=O(\sqrt\mu)$ by the gap, and the
+orthogonal component of $\Delta\xi$ is
+$O(|E|+\mu)$ by the off-diagonal entry of $\Delta G$.
+The component along $\xi$ is $-|\nabla\xi|^2$.
+The equations for $G,\mathcal D$ therefore bound the three
+Laplacians in \eqref{eq:oneshortLp} by a constant times
+\[
+ \sqrt\mu+|g-2\lambda|+|M-\lambda I|+|E|.
+\]
+For the projected derivatives these formulas follow by applying
+the product rule to the spectral projections, using
+$|Q|^2=\tr A_2=O(\mu)$.
+Apply the entropy argument of \eqref{eq:upper-two-mom} to
+the square root of the sum of their squared norms and $\mu$.
+This proves \eqref{eq:oneshortLp}. All proper flattenings of
+$h,\mathcal D$ have operator norm $O(\sqrt\mu)$.
+Consequently in the notation of Section~\ref{sec:third-two},
+with complementary indices summed, we have
+\[
+ \begin{gathered}
+ |T|+|A^2|+|AB|+|BD|+|Q|+|L|+|\nabla\xi|=O(\sqrt\mu),\\
+ \|\Delta A+\lambda A\|_r+\|\Delta D\|_r+
+ \|\nabla B\|_r+\|\Delta B\|_r+\|\nabla D\|_r=O_r(\sqrt\mu).
+ \end{gathered}
+\]
+Here $|BD|$ uses one tangent slot and $B$ may have several
+components. Each path in the remainder of \eqref{eq:thirdD}
+costs $O(\mu)$ by the two shape operator bounds. The same
+bound holds for $E_0$ in the Simons equation.
+
+Keep $U=A:D$, $T=D^\top D$, $R=\int(|T|^2+|A^2|^2)$.
+Use $H_U=\nabla U$ to distinguish this derivative from the block
+$H$ above. The key scale comparison follows from
+\[
+ \|T\|_2\ge n^{-1/2}\int\tr T
+   = n^{-1/2}\int |D|^2=(2\lambda^2+o(1))/\sqrt n.
+\]
+Thus $\mu=o(\|T\|_2)$, in particular $\mu=o(\sqrt R)$.
+Thus every product of two $O_{L^4}(\sqrt\mu)$ factors is
+negligible at the field scale of \eqref{eq:third-U}.
+We give the changes in the argument to account for the
+additional normal indices.
+
+First, $|D|^2=g^2+\tr M^2-q+J-|E|^2$ yields
+$\frac12\nabla |D|^2=2\lambda U+O_{L^2}(\mu)$, since
+$\tr\nabla M=-2U$ and $|\nabla J|=O(\mu)$.
+The curvature formula preceding \eqref{eq:thirdK} uses
+$P=A,B_b,\sqrt k I$ summed over all complementary indices,
+and its normal term is $\sum_b[A,B_b]_{lk}(B_b)_{ij}$.
+Contracting with $D_{ijl}$, all interchange errors are
+$O_{L^2}(\mu)$ as in \eqref{eq:third-div}. In the contraction
+of \eqref{eq:thirdD} with $A$ the leading term is
+$-2gU=-4\lambda U+O_{L^2}(\mu)$, since every $B_b$ is orthogonal
+to $A$. Thus \eqref{eq:third-div} holds with errors
+$O_{L^2}(\mu)$, which gives \eqref{eq:third-U} with $H_U$ in
+place of $H$. The differentiated products giving
+\eqref{eq:third-T} have errors $O_{L^2}(\mu)$ for the same
+reason. In \eqref{eq:third-traces} write
+\[
+ b=(\tr(A^2B_j))_j,\qquad J_B=(\langle B_j,T\rangle)_j.
+\]
+The derivative estimates hold in the projected connection,
+and the last identity becomes
+$\int b\cdot J_B\simeq\lambda\int |b|^2$.
+
+In the curvature contractions of \eqref{eq:third-action},
+write $V_j=B_j:D$. Formula \eqref{eq:thirdK} and its preceding
+identity now give
+\[
+ \begin{aligned}
+ K^A&\simeq H_U-T+2\lambda A^2-\sum_j b_j B_j-2\lambda k I,\\
+ \langle A,K^{B_j}\rangle
+    &\simeq\langle A,\nabla V_j\rangle+(Mb)_j-g b_j
+      \simeq\langle A,\nabla V_j\rangle-\lambda b_j .
+ \end{aligned}
+\]
+Indeed the first term $|M|^2(MA)_{kj}$ in the old formula
+for a single test matrix is now the corresponding row sum
+of the Gram matrix acting on the products $B_i A$ for a
+test $B_j$. Every chain of four shapes and every product of
+a commutator with two shapes costs $O(\mu)$ in norm.
+The errors in \eqref{eq:third-N} have the same bound in
+$L^2$. In particular no diagonal frame in the complementary
+bundle is required.
+
+The two evaluations of $\mathcal I$ now apply with these
+contractions and with $e_1=\xi$. More explicitly, terms
+containing $\Delta\xi$, $\nabla\xi$, $\Delta A+\lambda A$
+or a normal curvature action are bounded by
+$O(\mu)\|T\|=o(R)$ after pairing the second small factor with
+them. For example a term containing $\nabla\xi,\nabla T,Q$
+is bounded by $C_a\mu\|\nabla T\|_2= o(\mu\sqrt R)$,
+using \eqref{eq:third-T}. The two crossed derivatives of $A,T$ cost at most
+$O(\mu)\|\nabla T\|$ after contracting $D$ with $Q^1$ as in
+\eqref{eq:third-first}. The complementary derivative term
+$\sum_j\int (J_B)_j\langle A,\nabla V_j\rangle$
+has bound
+\[
+ \|\nabla J_B\|\,\|AV\|+
+ C_0\|J_B\|\,\|\nabla\xi\|_4\|V\|_4=o(R)
+\]
+by integration in the projected connection. Hence
+\[
+ \int |T|^2\simeq
+ \lambda\left(4\lambda^2 k+\int |b|^2+\int |U|^2\right).
+\]
+In the two identities of \eqref{eq:third-last} the only
+change is to replace $b^2$ by $|b|^2$, since
+$\langle A^2,\sum_j b_jB_j\rangle=|b|^2$.
+For instance $\operatorname{div} A=\sum_j B_j(\nabla\xi)_j$,
+so its pairing with the one-form $A^2:D$ costs at most
+$\|\nabla\xi\|_4\|BD\|_4\|A^2\|=o(R)$.
+It follows as there that $R=O(\int |T|^2)$ and the same
+cubic $X$ has $\|X\|^2=o(R)$,
+$\nabla X\simeq\mathcal S(D)$ and $\|\Delta X\|=O(\sqrt R)$.
+Integration and Theorem~\ref{thm:cubic-algebra} give the
+contradiction. The assertion for fixed $K$ follows from
+$\mu\le K/S$.
+\end{proof}
+
+\section{Two large principal curvatures on every fixed ball}
+\label{sec:local-second}
+
+Write $\sigma_1(h)\ge\sigma_2(h)\ge\cdots$ for the singular
+values of $h=A/\sqrt S$. We retain the scaled identities of
+Section~2 without imposing its stable rank assumption. The
+second singular value satisfies a local lower bound. Here a
+ball has its radius measured \emph{before} scaling the metric.
+The constants are uniform over all dimensions and all centers.
+
+\begin{theorem}\label{thm:local-second}
+For every $r>0$ there are $\epsilon_r,c_r>0$ such that if
+$M^n\to\mathbb S^{n+1}$ is a complete connected minimal
+immersion with constant $n<S\le(2+\epsilon_r)n$, then
+\[
+ \sup_{B_g(p,r)}\sigma_2(A/\sqrt S)\ge c_r
+ \qquad\text{for every }p\in M .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose we have a sequence of balls with $\epsilon_r\to0$
+and $\sup_{B_g(p,r)}\sigma_2(h)\to0$. By
+Theorem~\ref{thm:main}(i), $\sigma_1(h)^2\ge c_0>0$.
+Thus $n\to\infty$ by minimality. We have
+$1/3\le t\le1/2+o(1)$ by \cite{CLWY}.
+All differential operators and norms below use $Sg$.
+We repeatedly shrink the radius by fixed factors, keeping the
+same center. Every $o(1)$ is uniform on the indicated ball,
+and tensor errors use Hilbert--Schmidt norms unless specified.
+
+\subsection{A local derivative estimate}
+
+We use the bounds for fixed derivatives and their Laplacians in
+\eqref{eq:normaluniform}, extended to complete immersions in the
+proof of local quantization. A tensor $B$ below has uniformly
+bounded derivatives through order two and uniformly bounded
+$\Delta B$, $\Delta\nabla B$. If $|B|=o(1)$, then
+$|\nabla B|=o(1)$ on the concentric half ball. The same holds
+with one designated slot contracted with a unit vector $e$,
+provided the smallness assumption is uniform over $e$.
+
+Here are details for the latter assertion. Write
+$H=|B(e)|^2$, $J=|(\nabla B)(e)|^2$ and suppose $H\le\eta^2$
+with $\eta\downarrow0$. On the ball of scaled radius
+$R=r'\sqrt S$ take $\theta=1-\operatorname{dist}(p,\cdot)^2/R^2$.
+Then $|\nabla\theta|\le C$ and $\Delta\theta\ge-C_{r'}$ by
+Laplacian comparison since $\operatorname{Ric}\ge-g_{\rm scaled}$,
+$n\le S$. At a maximum of $H+\eta\theta^2J$ over points and
+unit vectors, extend $e$ by radial parallel transport so
+$\nabla e=\Delta e=0$ at that point. At a cut point use a
+lower supporting cutoff by moving the distance origin a small
+amount along a minimizing geodesic. At an interior maximum,
+\[
+ 0\ge\Delta(H+\eta\theta^2J)\ge 2J-C_{r'}\eta
+\]
+since $|\nabla J|$ is bounded there and $\Delta J$ is bounded
+below. Thus the maximum is $O_{r'}(\eta^2)$, also true at a
+boundary maximum. This proves the assertion. The same cutoff
+shows that $|f|=o(1)$ and $\Delta f\ge c>0$ on such a ball
+are incompatible, by maximizing $f+\delta\theta$ with a small
+fixed $\delta>0$.
+
+\subsection{Motion of the largest principal direction}
+
+Choose the normal so the unique large eigenvalue $\lambda$
+is positive. Let $\xi$ be a local unit eigenvector, write
+$\Pi=I-\xi\otimes\xi$, and set
+\[
+ F=h-\lambda\xi\otimes\xi,\qquad x=\lambda^2,\quad y=1-x.
+\]
+We have $\|F\|_{\op}=o(1)$, $|F|^2=y$. All fields obtained by
+these spectral projections have the derivative bounds used
+above. Indeed, the top spectral projection is a contour integral
+of $(zI-h)^{-1}$ on a fixed contour in the spectral gap. Each
+positive derivative has at least one differentiated $h$, and
+the undifferentiated resolvents act with bounded operator norm.
+For Laplacians use the product rule with $\Delta h$ and
+$\Delta\nabla h$ bounded. Locally the derivatives of $\xi$
+follow by differentiating $\xi\otimes\xi$ and $|\xi|^2=1$.
+Signs of $\xi$ do not affect the maxima used in the proof.
+
+Take index $1$ along $\xi$ and let $i,j>1$ denote transverse
+indices. Define
+\[
+ a=D_{111},\qquad v=\Pi\nabla\lambda,\qquad
+ W_{ij}=D_{1ij},\qquad w=|W|^2 .
+\]
+The preceding derivative estimate gives
+$\sup_{|e|=1}|(\nabla F)(e,\cdot,\cdot)|=o(1)$.
+On the two transverse slots $\nabla F=D$.
+Thus $\|W\|_{\op}=o(1)$ and
+\[
+ \lambda v_i=-\sum_{j,k>1}F_{jk}D_{jki}
+ \quad\Longrightarrow\quad |v|=o(1).
+\]
+Here we used $h:D=0$ and full symmetry of $D$ to place the
+free slot first. A further application gives $|\nabla v|=o(1)$.
+Differentiating $h\xi=\lambda\xi$ gives
+\[
+ \langle\nabla_l\xi,e_i\rangle=\frac{D_{1il}}{\lambda-\lambda_i},
+ \qquad \|\nabla\xi\|_{\op}=o(1),\quad
+ |\nabla\xi|^2=w/x+o(1),\quad h:\nabla\xi=-a+o(1).
+\]
+The last identity uses $F:W=-\lambda a$.
+
+We now use the scalar divergence in (4).
+Since $P=x\nabla\lambda+F^2:D$, both the last term and its
+gradient are $o(1)$, by $|F^2|\le\|F\|_{\op}$ and
+$|\nabla F^2|\le 2\|F\|_{\op}|\nabla F|$. Consequently
+\[
+ h:\nabla P=x(\lambda\,\xi a+a^2)+o(1).
+\]
+On the other hand $A_1-2B=x(w-a^2)+o(1)$ and
+$d-b^2=x^2y+o(1)$. Equations (4) and (2) give, respectively,
+\begin{align}
+ \lambda\,\xi a &=xy-w+o(1),\label{eq:spike-xia}\\
+ 0\le|U|^2&=t(2t-1)+3x(w-a^2)-\tfrac32x^2y+o(1).
+ \label{eq:spike-U}
+\end{align}
+At this stage the six placements of two transverse indices and
+two indices $1$ already account for at least $\tfrac32 x^2 y+o(1)$
+of $|U|^2$. In fact $\nabla\lambda=a\xi+v$ gives
+$\lambda_{;ij}=(a/\lambda)W_{ij}+o(1)$. Differentiating the
+simple eigenvalue twice and using $\|W\|_{\op}=o(1)$ gives
+\[
+ Q_{11ij}=\lambda_{;ij}
+ -2\sum_{k>1}D_{1ki}D_{1kj}/(\lambda-\lambda_k)
+ =(a/\lambda)W_{ij}+o(1).
+\]
+By Ricci commutation $Q_{ij11}=Q_{11ij}-xF_{ij}+o(1)$,
+where the constant-curvature term is $O(\sqrt n/S)$. Thus
+$U_{11ij}=(a/\lambda)W_{ij}-xF_{ij}/2+o(1)$ and $F:W=-\lambda a$
+gives
+\[
+ |U|^2\ge 6\left(\frac{a^2}{x}w+xa^2+\frac{x^2 y}4\right)+o(1).
+\]
+In particular \eqref{eq:spike-U} implies
+$w\ge xy+a^2+o(1)$, so $\lambda\,\xi a\le-a^2+o(1)$.
+Along an oriented integral curve of $\xi$, $a$ remains bounded.
+Such a curve starting on a half ball can be followed in both
+directions for times tending uniformly to infinity since $R\to\infty$.
+Comparison with $a'\le-a^2/2$ whenever $|a|$ exceeds any fixed
+positive threshold forces $a=o(1)$ on the half ball. The
+derivative estimate then gives $|\nabla a|=o(1)$. Therefore
+\[
+ w=xy+o(1),\qquad t=\tfrac12+o(1),\qquad
+ 3xy\le\tfrac12+o(1)
+\]
+by \eqref{eq:spike-xia}, \eqref{eq:spike-U} and $|D|^2=t$.
+The eigenvalue Laplacian gives
+\[
+ \tfrac12\Delta x=-tx+2w+o(1)=x(3/2-2x)+o(1),
+ \qquad |\nabla x|=o(1).
+\]
+
+\subsection{The second derivative in the large direction}
+
+Since $a=o(1)$ we now have $Q_{11ij}=o(1)$,
+$Q_{ij11}=-xF_{ij}+o(1)$ and $U_{11ij}=-xF_{ij}/2+o(1)$. These six placements account
+for $\tfrac32 x^2y+o(1)$ of $|U|^2$, its entire value by
+\eqref{eq:spike-U}. All other blocks of $U$ are $o(1)$.
+The same is true of $Q$ outside the six placements since on
+transverse indices the commutator has norm bounded by
+$C(|F^2||F|+\sqrt n/S)$, and the commutator on an odd number
+of indices $1$ vanishes.
+
+Set $K=D(\xi,\cdot,\cdot)$. Then $|K|^2=w+o(1)=xy+o(1)$.
+In $\nabla K=Q(\xi,\cdot,\cdot,\cdot)+D(\nabla\xi,\cdot,\cdot)$
+the second term is $o(1)$ by $\|\nabla\xi\|_{\op}=o(1)$.
+Hence $|\nabla K|^2=x^2 y+o(1)$. Projecting to two transverse slots
+in
+\[
+ \Delta K=(\Delta D)(\xi,\cdot,\cdot)+D(\Delta\xi,\cdot,\cdot)
+       +2\sum_l(\nabla_lD)(\nabla_l\xi,\cdot,\cdot)
+\]
+gives $-xW-(w/x)W+o(1)=-W+o(1)$.
+Indeed \eqref{eq:deltaD} gives the first term, the transverse
+part of $\Delta\xi$ contracts with the all-transverse $D$ of
+small one-slot operator norm, and the last sum uses the
+all-transverse $Q$ and $Q_{ijk1}$, both $o(1)$.
+It follows that
+\[
+ \tfrac12\Delta |K|^2=x^2y-xy+o(1)=-xy^2+o(1),
+ \qquad
+ \tfrac12\Delta(xy)=x(1-2x)(3/2-2x)+o(1).
+\]
+Since $x\ge c_0$ and $3x(1-x)\le1/2+o(1)$, the second right
+hand side is bounded below by a positive constant. This
+contradicts the cutoff test for $f=xy-|K|^2$.
+\end{proof}
+
+\section{A lower bound for the mass outside any two directions}
+\label{sec:top-two}
+
+The preceding estimate guarantees two large principal curvatures
+on each ball. The next one prevents two directions from carrying
+all of the squared norm at the same points. Set
+\[
+ \mathcal P_2=\sigma_2(h)^2(1-\sigma_1(h)^2-\sigma_2(h)^2),\qquad
+ z=\sum_{i<j}\lambda_i^4\lambda_j^4
+ =\tfrac12\big((\tr h^4)^2-\tr h^8\big).
+\]
+Thus $\sigma_2^8\le z\le\sigma_2^2$ and the derivatives of
+$z$ through each fixed order, as well as their Laplacians, are
+bounded uniformly by \eqref{eq:normaluniform}.
+
+\begin{theorem}\label{thm:outside-two}
+For every $r>0$ there are $\epsilon_r,c_r>0$ and $n_r$ such
+that any complete connected minimal immersion $M^n\to\mathbb S^{n+1}$
+with $n\ge n_r$ and constant $n<S\le(2+\epsilon_r)n$ satisfies
+\[
+ \sup_{B_g(p,r)}\mathcal P_2\ge c_r
+ \qquad\text{for every }p\in M .
+\]
+\end{theorem}
+
+\begin{proof}
+Take a contrary sequence with $n\to\infty$, $\epsilon_r\to0$
+and $\sup_{B_g(p,r)}\mathcal P_2\to0$.
+Theorem~\ref{thm:local-second}
+gives a point in the half ball with $\sigma_2(h)\ge c>0$.
+Maximize $\theta\,\sigma_2(h)^2$ on the full ball, with
+$\theta$ the distance cutoff from the preceding proof. At a
+maximizer both $\theta$ and $\sigma_2(h)$ are bounded away from
+zero. Pass to limits of $t$ and the two leading signed eigenvalues
+$\lambda,\mu$, with $|\lambda|\ge|\mu|>0$. When
+$|\lambda|>|\mu|$, the smaller of the leading two is simple at
+the chosen points for large dimensions. Then
+$|\nabla\mu|=o(1)$ there, since the cutoff is $O(1/\sqrt S)$
+Lipschitz. We use no derivative of $\sigma_2$ in the tie case.
+
+Let $E$ be the leading two-plane and $P$ its projection.
+Use indices $a,b=1,2$ on $E$ and Greek indices on $E^\perp$.
+Write $A=PhP$ for the leading block in this proof and $F=h-A$.
+Near the maximizers $|F|=o(1)$. We explain the spectral cutoff
+used to apply the local derivative estimate. Choose a fixed
+$\delta>0$ with $z>2\delta$ at the maximizers. Let $\beta$
+be smooth, zero for $z\le\delta$ and one for $z\ge2\delta$.
+On the support of $\beta$ we have $\sigma_2\ge\sqrt\delta$,
+so the remaining squared mass tends uniformly to zero.
+Thus $F_*=\beta(z)\rho(h)$ agrees with $F$ near the maximizers
+when $\rho$ is smooth, odd, equal to the identity for
+$|s|\le\sqrt\delta/4$ and zero for $|s|\ge\sqrt\delta/2$.
+Then $|F_*|=o(1)$ on the entire ball. The required bounds
+for $\rho(h)$ follow by Fourier inversion. Each derivative of
+$e^{iuh}$ is a sum of integrals of products of unitary factors
+and positive derivatives of $h$, with polynomial growth in $u$
+for each fixed order. For its Laplacian use the product rule
+with the same bounds. The undifferentiated field satisfies
+$|\rho(h)|\le C|h|$.
+Repeating the local
+derivative estimate for this tensor and its derivative yields
+\[
+ |\nabla F|+|\nabla^2F|=o(1)
+\]
+at the maximizers. The needed bounds through one more order
+follow as before from \eqref{eq:normaluniform}. One may use
+concentric subballs about the maximizers since $\theta$ stays
+bounded below.
+
+In particular $D_{\alpha\beta l}=o(1)$ in full norm. Write
+$V=(D_{ab\alpha})$ and $V_\zeta=(D_{ab\zeta})$ for a transverse unit vector $\zeta$.
+There is a useful second-order constraint,
+\begin{equation}\label{eq:two-V}
+ \tr(A V_\zeta)=o(1),\qquad
+ |V_\zeta|^2+2\tr(A V_\zeta A^{-1} V_\zeta)=o(1),
+\end{equation}
+where the inverse acts on $E$. The first assertion is $h:D=0$.
+For the second, a smooth symmetric matrix of rank two has
+transverse block equal to its off-diagonal block times the
+inverse leading block times the transposed off-diagonal block,
+in a frame fixed at the base point. Apply this identity to $A$
+in a frame parallel at the point and differentiate twice. The
+off-diagonal block vanishes at the base point, so
+\[
+ Q_{\zeta\zeta ab}=2(V_\zeta A^{-1}V_\zeta)_{ab}+o(1).
+\]
+Here we used $\nabla F,\nabla^2 F=o(1)$, along with Codazzi.
+The same formula holds for $Q_{ab\zeta\zeta }$, by Ricci commutation
+since $1/S+\|F\|_{\op}=o(1)$. Now $h:Q_{\cdot\cdot \zeta\zeta }
+=-|D_{\cdot\cdot\zeta}|^2$ proves \eqref{eq:two-V}. All errors
+are uniform in $\zeta$. These quadratic relations also hold after
+summing over an orthonormal basis in the span of the three
+transverse vectors $D_{11\cdot},D_{12\cdot},D_{22\cdot}$,
+a space of dimension at most three.
+
+Suppose first $|\lambda|>|\mu|$. Then $D_{22l}=o(1)$ by the
+gradient test, and $D_{11l}=o(1)$ by $h:D=0$. The remaining
+term in \eqref{eq:two-V} is
+\[
+ 2(1+\lambda/\mu+\mu/\lambda)D_{12\zeta}^2=o(1).
+\]
+Its coefficient is nonzero for real nonzero $\lambda,\mu$.
+Thus $|D|=o(1)$, which contradicts $|D|^2=t\ge1/3$.
+
+If $\lambda=\mu$, the second equation in \eqref{eq:two-V}
+gives $V=o(1)$. The contribution from $E^{\otimes3}$ is
+$A_1-2B=-t/2+o(1)$, contradicting (2).
+
+It remains to consider $\lambda=-\mu$, with
+$\lambda^2=\mu^2=1/2$. Now $D_{11l}=D_{22l}+o(1)$.
+Put $v=(D_{11\alpha})$ and $z'=(D_{12\alpha})$.
+Equation \eqref{eq:two-V} gives $6|v|^2-2|z'|^2=o(1)$.
+On $E^{\otimes3}$ we have $D_{111}=D_{122}+o(1)$ and
+$D_{112}=D_{222}+o(1)$, so its contribution to $A_1-2B$
+is half its squared norm up to $o(1)$. The contribution from entries with one index in
+$E^\perp$ is $4|z'|^2+o(1)$, again half its squared
+norm $6(|v|^2+|z'|^2)+o(1)$. Consequently (2) gives
+\[
+ |U|^2=t(2t-1)+3t/2-3/4+o(1)\le o(1).
+\]
+By (3) the transverse block of $T$ tends to zero in norm, and
+its contribution from $V$ has rank at most three. Positivity
+therefore gives $|V|=o(1)$. Finally
+$U:D=-3hP_3/2$, with $P_3=\nabla\tr(h^3)/3$, forces
+$D_{11a}=o(1)$ since $(P_3)_a=D_{11a}+o(1)$.
+Thus $|D|=o(1)$, a contradiction. For this contraction, the placement of
+the outer derivative in the free slot contributes zero by
+$|D|^2=t$. Each of the three other placements contributes
+$\operatorname{div}T$, as in the proof of
+\eqref{eq:divT}. Thus $U:D=\tfrac34\operatorname{div}T
+=-3hP_3/2$.
+\end{proof}
+
+\section{A uniform heat average of the two spectral defects}
+\label{sec:two-heat}
+
+The preceding local obstructions persist along heat evolution
+from every point. We use the metric $Sg$, and $P_s$ denotes
+the scalar heat semigroup with generator $\Delta$ in this metric.
+We retain
+$\mathcal P_2=\sigma_2^2(1-\sigma_1^2-\sigma_2^2)$.
+
+\begin{theorem}\label{thm:two-heat}
+For each $s>0$ there exist $\epsilon_s,c_s>0$ and $n_s$ such
+that any complete connected minimal immersion $M^n\to\mathbb S^{n+1}$
+with $n\ge n_s$ and constant $n<S\le(2+\epsilon_s)n$ satisfies
+\[
+  \frac1s\int_0^s P_t\mathcal P_2(p)\,dt\ge c_s
+                 \qquad\text{for every }p\in M .
+\]
+\end{theorem}
+
+\begin{proof}
+Take a contrary sequence with $n\to\infty$ and
+$\epsilon_s\to0$. In this proof $\tau$ denotes heat time and
+$t$ retains its meaning $1-n/S$. We write $\mathcal E$ for
+the space-time probability measure determined by
+\[
+ \mathcal E f=s^{-1}\int_0^s P_\tau f(p)\,d\tau.
+\]
+Thus $\mathcal E\mathcal P_2\to0$. Throughout this proof $o(1)$
+means convergence to zero in this measure, equivalently in
+every fixed finite moment for uniformly bounded quantities.
+The manifolds have Ricci curvature bounded below, so the heat
+kernel conserves mass. We use the heat differentiation formula
+on smooth bounded test functions with bounded gradient and
+Laplacian, as in \eqref{eq:dynkinlocal}.
+For a fixed smooth $\gamma$ supported in $(0,s)$ this yields
+\[
+ \mathcal E(\gamma\Delta f)=-\mathcal E(\gamma' f).
+\]
+
+\subsection{Transferring derivatives and detecting critical values}
+
+Suppose $B$ and all derivatives required by the local estimate
+in Section~\ref{sec:local-second} are uniformly bounded on the
+whole manifolds, independently of the sequence. If $B=o(1)$, then
+$\nabla B=o(1)$. Apply the last formula to $|B|^2$ and use
+$\Delta|B|^2\ge 2|\nabla B|^2-C|B|$. We may discard arbitrarily
+short end intervals since the time marginal is uniform. The
+same conclusion holds when the hypothesis and conclusion use
+the operator norm of one designated slot, the remaining slots
+having Hilbert--Schmidt norm. Indeed, write
+\[
+ Z=B^*B+\delta(\nabla B)^*\nabla B
+\]
+using the designated slot as the column, with $0<\delta\le1$
+fixed. At a unit top eigenvector $e$,
+\[
+ \langle e,\Delta Z\,e\rangle
+ \ge 2|(\nabla B)e|^2-C(\|B\|_{\op}+\delta)
+ \ge 2\delta^{-1}(\lambda_{\max}(Z)-\|B\|_{\op}^2)
+                  -C(\|B\|_{\op}+\delta).
+\]
+To apply the heat formula take $Z_L=L^{-1}\log\tr\exp(LZ)$.
+Convexity gives the same lower bound for $\Delta Z_L$ with
+$\lambda_{\max}(Z)$ replaced by $\lambda_{\max}(Z)-\log n/L$.
+In fact the gradient is the positive trace-one matrix
+$\exp(LZ)/\tr\exp(LZ)$ and its pairing with $Z$ is at least this
+quantity by the entropy bound. Send $L\to\infty$ on each
+manifold. For $\gamma\ge0$ fixed, using
+$\lambda_{\max}(Z)\le\|B\|_{\op}^2+C\delta$, we obtain
+\[
+ \limsup \mathcal E(\gamma\lambda_{\max}(Z))
+       \le C_\gamma\delta^2 .
+\]
+Division by $\delta$ followed by $\delta\downarrow0$ proves
+the claim.
+
+We also need a test for a bounded nonnegative smooth function
+$f\le B_0$ with bounded gradient and Laplacian. Suppose for
+each $\eta>0$ that $|\nabla f|\ge b_\eta>0$ on $f\ge\eta$
+except on sets $E$ with $\mathcal E\,1_E\to0$.
+Then $f=o(1)$. Indeed, for fixed large $L$ put
+$g(\tau)=P_\tau e^{Lf}(p)$. Using
+$\Delta e^{Lf}=e^{Lf}(L\Delta f+L^2|\nabla f|^2)$ gives
+\[
+ g'(\tau)\ge c_\eta L^2 g(\tau)
+   -C_\eta L^2\big(e^{L\eta}+e^{LB_0}P_\tau1_E(p)\big).
+\]
+Integrate backwards from $s$. For every $a>0$ we have
+\[
+ \limsup\sup_{0\le\tau\le s-a}g(\tau)
+ \le e^{LB_0-c_\eta L^2 a}+C'_\eta e^{L\eta}.
+\]
+Multiply by $e^{-2L\eta}$ and let $L\to\infty$ to exclude
+$f\ge2\eta$ in measure on this interval. Finally send $a$ to zero.
+
+\subsection{Exclusion of two directions and one direction}
+
+Use the last test for $f=z=\sum_{i<j}\lambda_i^4\lambda_j^4$.
+For fixed $\eta>0$ the cutoff $F_*$ in
+Section~\ref{sec:top-two} with $\delta<\eta/4$ satisfies
+$F_*=o(1)$ since $|F_*|^2\le C\mathcal P_2/\delta$.
+By derivative transfer $\nabla F_*,\nabla^2F_*=o(1)$.
+Consequently $|\nabla z|$ is bounded below on $z\ge\eta$
+outside a set of vanishing measure. Otherwise one could take
+points with $z\ge\eta$, $\mathcal P_2\to0$, both derivatives of
+$F_*$ tending to zero and $|\nabla z|\to0$. At these points the
+two equal-magnitude cases in the proof of
+Theorem~\ref{thm:outside-two} are impossible. For unequal
+limiting magnitudes we use
+\[
+ h:D=0,\qquad ((\tr h^4)h^3-h^7):D=\nabla z/4=o(1)
+\]
+to conclude $D_{11l},D_{22l}=o(1)$, since the limiting
+two-by-two coefficient matrix is invertible. This replaces
+the gradient test in that proof, giving the same contradiction. We conclude that
+$z=o(1)$ and therefore $\sigma_2=o(1)$.
+
+We now use the one-direction argument of
+Section~\ref{sec:local-second} in measure. For clarity about
+the cutoff, Theorem~\ref{thm:main}(i) gives
+$\sigma_1^2\ge c_0$ everywhere. On $z\le2\delta_0$, for a
+sufficiently small fixed $\delta_0$, the largest eigenvalue in
+absolute value is simple and all other absolute values are less
+than $\sqrt{c_0}/2$. Multiply each field defined there by a
+smooth function of $z$, equal to one on $z\le\delta_0$ and
+zero near $z=2\delta_0$. This changes formulas only on a set
+of vanishing measure. For normal or eigenline sign changes we
+apply the scalar heat tests to invariant norms or Gram matrices.
+All the derivative bounds used above hold for these cutoffs.
+
+The residual $F=h-\lambda\xi\otimes\xi$ has
+$\|F\|_{\op}=o(1)$. Derivative transfer on one slot, then full
+derivative transfer on $v=\Pi\nabla\lambda$, gives precisely
+the estimates preceding \eqref{eq:spike-xia} in measure.
+Thus \eqref{eq:spike-xia}, \eqref{eq:spike-U} and the six
+placements of $U_{11ij}$ give $\lambda\,\xi a\le-a^2+o(1)$.
+For $f=a^2$ this bounds $|\nabla f|$ from below on $f\ge\eta$
+outside a set of vanishing measure by
+$2|a||\xi a|\ge\eta^{3/2}$. The critical value test gives
+$a=o(1)$, and derivative transfer yields $\nabla a=o(1)$.
+
+All remaining calculations in Section~\ref{sec:local-second}
+are pointwise algebraic estimates in uniformly bounded tensors.
+They therefore hold in measure, giving $f_0=xy-|K|^2=o(1)$
+and $\Delta f_0\ge c+o(1)$ for some $c>0$. Taking any
+nonnegative smooth time cutoff supported in $(0,s)$ with
+positive integral contradicts
+$\mathcal E(\gamma\Delta f_0)=-\mathcal E(\gamma'f_0)=o(1)$.
+\end{proof}
+
+\begin{corollary}\label{thm:outside-energy}
+There exist absolute $\epsilon,c>0$ and $n_0$ such that, for any
+complete connected minimal hypersurface in the unit sphere with
+$n\ge n_0$ and constant $n<S\le(2+\epsilon)n$, one has
+\[
+ \int_M\big(|\nabla\varphi|^2+
+    \mathcal P_2\varphi^2\big)
+ \ge c\int_M\varphi^2
+\]
+for every compactly supported smooth real $\varphi$, in the
+metric $Sg$. In particular the volume average of $\mathcal P_2$ is bounded below by $c$
+when $M$ is closed.
+\end{corollary}
+\begin{proof}
+For $\int\varphi^2=1$, symmetry and conservation of heat
+give $\|P_\tau(\varphi^2)-\varphi^2\|_1
+\le2\sqrt{2\tau}\,\|\nabla\varphi\|_2$ by integrating
+$|\varphi(x)-\varphi(y)|\,|\varphi(x)+\varphi(y)|$ against
+the heat kernel and using
+$\langle\varphi,(I-P_\tau)\varphi\rangle\le\tau\|\nabla\varphi\|_2^2$.
+Apply the theorem with $s=1$ and use $0\le\mathcal P_2\le1$.
+\end{proof}
+
+\section{The spectral defect at a fixed heat time}
+\label{sec:two-terminal}
+
+The time integral in Theorem~\ref{thm:two-heat} can be removed.
+The issue is that a small value of the defect at the final time may
+come either from a small second singular value or from a small
+remainder after the first two. We first exclude the latter alternative
+where the second singular value stays positive. Near a single large
+curvature a differential inequality then propagates the smallness of
+the second singular value to earlier times.
+
+\begin{theorem}\label{thm:two-terminal}
+For every $s>0$ there are $\epsilon_s,c_s>0$ and $n_s$ such that
+any complete connected minimal immersion $M^n\to\mathbb S^{n+1}$
+with $n\ge n_s$ and constant $n<S\le(2+\epsilon_s)n$ satisfies
+\[
+   P_\tau\mathcal P_2(p)\ge c_s
+   \qquad(p\in M,\ \tau\ge s)
+\]
+in the scaled metric $Sg$.
+\end{theorem}
+
+\begin{proof}
+By the semigroup property and conservation of mass it suffices to
+treat $\tau=s$. Suppose along a sequence with $n\to\infty$ and
+$\epsilon_s\to0$ that $P_s\mathcal P_2(p)\to0$. We suppress $p$ in heat
+averages. All derivative bounds below are uniform along the sequence.
+
+\subsection{Derivative and critical value tests at the final time}
+
+Let $B,\nabla B,\nabla^2 B,\Delta B,\Delta\nabla B$ be bounded.
+If $P_s|B|^2\to0$, then $P_s|\nabla B|^2\to0$. Indeed,
+$P_\tau|B|^2$ and $P_\tau|\nabla B|^2$ are uniformly Lipschitz in
+$\tau$ by \eqref{eq:dynkinlocal}. For fixed $0<a<s$ integrate
+$\Delta|B|^2\ge2|\nabla B|^2-C|B|$ to obtain
+\[
+  2\int_{s-a}^s P_\tau|\nabla B|^2\,d\tau
+  \le P_s|B|^2+Ca\big(P_s|B|^2+Ca\big)^{1/2}.
+\]
+Dividing by $a$ and using the second Lipschitz bound gives
+$\limsup P_s|\nabla B|^2\le C(\sqrt a+a)$. Let $a\downarrow0$.
+
+Apply this test twice to the cutoff $F_*$ of
+Section~\ref{sec:top-two}, for any fixed small $\delta>0$.
+Indeed $|F_*|^2\le C\mathcal P_2/\delta$, and the required derivative
+bounds hold also for $\nabla F_*$. Thus $F_*$ and its first two
+derivatives tend to zero in the final heat measure. The pointwise
+argument of Section~\ref{sec:two-heat} for the two largest curvatures
+now applies in this measure. In particular for each $\eta>0$ there
+is $b>0$ such that
+\[
+ P_s\mathbf 1_{\{z\ge\eta/2,\ |\nabla z|\le 2b\}}\longrightarrow0 .
+\]
+Here one takes $\delta<\eta/8$ in that argument.
+
+Put $E=\{z\ge\eta,\ |\nabla z|\le b\}$. Take a smooth cutoff
+$0\le\chi\le1$ in $(z,|\nabla z|^2)$ equal to one on $E$ and zero
+outside the larger set in the preceding display. Its Laplacian is
+uniformly bounded by \eqref{eq:normaluniform}. For some fixed
+$0<a_\eta<s$, \eqref{eq:dynkinlocal} gives $P_v\chi\ge1/2$ on $E$
+for $0\le v\le a_\eta$. Thus
+\[
+  \sup_{s-a_\eta\le\tau\le s}P_\tau\mathbf 1_E
+      \le2P_s\chi\longrightarrow0 .
+\]
+Use the exponential test of Section~\ref{sec:two-heat} on this
+interval at the single threshold $\eta$. For each $0<a<a_\eta$,
+backward integration followed by the sequence limit gives
+\[
+ \limsup P_{s-a} e^{Lz}\le
+   e^{L-c_\eta L^2 a}+C_\eta e^{L\eta}
+\]
+for every sufficiently large fixed $L$, since $0\le z\le1$.
+Letting $L\to\infty$ gives $\limsup P_{s-a}z\le2\eta$.
+Since $|\Delta z|$ is bounded, sending $a\downarrow0$ and then
+$\eta\downarrow0$ yields $P_s z\to0$.
+
+\subsection{Backward comparison for the second singular value}
+
+By Theorem~\ref{thm:main}(i) the largest squared singular value is
+at least $c_0>0$. On $z\le2\delta_0$, for a sufficiently small
+fixed $\delta_0>0$, use the notation $\lambda,\xi,x,F$ of
+Section~\ref{sec:local-second}. Thus $\lambda^2=x\ge c_0$ and
+$|\lambda_i|\le (2\delta_0)^{1/8}$ for $i>1$. In a principal frame,
+for $i>1$ we have
+\begin{align*}
+  (\Delta F)_{ii}
+    &=-t\lambda_i-2\lambda
+       \sum_l\frac{D_{1il}^2}{(\lambda-\lambda_i)^2},\\
+  (\Delta(F^2))_{ii}
+    &=2|(\nabla F)e_i|^2-2t\lambda_i^2
+        -\frac{4\lambda\lambda_i}{(\lambda-\lambda_i)^2}
+           \sum_l D_{1il}^2 .
+\end{align*}
+The first equality follows by applying the product rule to
+$F=h-\lambda\xi\otimes\xi$ and projecting both slots transversely.
+The last sum is controlled by the positive derivative term. Indeed
+$\lambda D_{11i}=-\sum_{j,k>1} F_{jk}D_{jki}$ and Codazzi give
+\[
+  \sum_l D_{1il}^2
+  \le (1+x^{-1})\sum_{j,k>1}D_{ijk}^2+\sum_{j>1}D_{ij1}^2
+  \le (1+c_0^{-1})|(\nabla F)e_i|^2 .
+\]
+Choose $\delta_0$ small enough to absorb this term. Then
+$(\Delta(F^2))_{ii}\ge-2t\lambda_i^2$ for $i>1$, while
+$(\Delta(F^2))_{11}=2|(\nabla F)\xi|^2\ge0$.
+
+Choose a smooth $0\le\psi\le1$ equal to one for $z\le\delta_0$
+and zero near and above $2\delta_0$. Define
+\[
+   Z=\psi(z) F^2+(1-\psi(z)) I,\qquad m=\lambda_{\max}(Z),
+\]
+extending by $I$ outside this region. This is independent of the
+normal and eigenvector signs. We have
+$\sigma_2^2\le m\le1$ and $m=\sigma_2^2$ on $z\le\delta_0$.
+Where $z\ge\delta_0$ the product rule gives
+$\|\Delta Z\|_{\op}\le C$ and $m\ge\sigma_2^2\ge z\ge\delta_0$.
+In particular the terms with derivatives of $\psi$ cost at most
+$C_{\delta_0}m$ in operator norm.
+
+For $L>0$ put $Z_L=L^{-1}\log\tr\exp(LZ)$. Its convexity gives
+\[
+ \Delta Z_L\ge
+ \frac{\tr(\exp(LZ)\Delta Z)}{\tr\exp(LZ)}
+ \ge -C m\ge-C Z_L .
+\]
+In the inner region the second inequality uses only the diagonal
+entries just estimated, since the weights are diagonal in the
+principal frame. Applying \eqref{eq:dynkinlocal} to $e^{C\tau}Z_L$
+and then letting $L\to\infty$ on each manifold gives
+\[
+  P_\tau\sigma_2^2\le P_\tau m\le e^{C(s-\tau)}P_s m
+     \qquad(0\le\tau\le s).
+\]
+But $P_s m\le (P_s z)^{1/4}+\delta_0^{-1}P_s z\to0$. Since
+$0\le\mathcal P_2\le\sigma_2^2$, this contradicts
+Theorem~\ref{thm:two-heat}.
+\end{proof}
+
 \section*{Acknowledgment}
-I asked for an investigation of open problems with substantial prior progress across several areas of mathematics. I also requested early comparisons with the strongest available results and independent checks of new arguments. Astra, an AI assistant from OpenAI, selected the second gap problem, developed the proof and wrote the manuscript. Additional instances of Astra checked the curvature identities and contributed the stable rank threshold, the heat kernel and matrix arguments, the estimates for covariant derivatives and the higher codimension calculations, including the determinant argument and the classification at the second integer.
+I asked for an investigation of open problems with substantial prior progress across several areas of mathematics. I also requested early comparisons with the strongest available results and independent checks of new arguments. Astra, an AI assistant from OpenAI, selected the second gap problem, developed the proofs and wrote the manuscript. Additional instances of Astra checked the curvature identities and contributed the stable rank threshold, the heat kernel and matrix arguments, the derivative estimates, the determinant method, the classification near the second integer and the higher codimension arguments. In this revision Astra also developed the estimates for bounded-rank bundles and symmetric cubics and analyzed the distribution of the largest principal curvatures.
 
 \begin{thebibliography}{99}
 \raggedright

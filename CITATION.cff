@@ -5,7 +5,7 @@ authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "2.0"
+version: "3.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps"
 url: "https://ghoulrabbit.github.io/minimal-hypersurface-curvature-gaps/"
@@ -17,5 +17,5 @@ preferred-citation:
       given-names: Zirun
   year: 2026
   month: 12
-  version: "2.0"
-  url: "https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v2.0"
+  version: "3.0"
+  url: "https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v3.0"
