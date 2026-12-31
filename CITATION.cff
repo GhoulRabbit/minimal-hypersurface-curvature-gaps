@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+title: "Curvature gaps and asymptotic quantization for minimal hypersurfaces in spheres"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps"
+url: "https://ghoulrabbit.github.io/minimal-hypersurface-curvature-gaps/"
+preferred-citation:
+  type: report
+  title: "Curvature gaps and asymptotic quantization for minimal hypersurfaces in spheres"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v1.0"
