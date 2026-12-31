@@ -1,72 +1,82 @@
-# Curvature gaps and asymptotic quantization for minimal hypersurfaces in spheres
+# Curvature gaps and asymptotic quantization for minimal submanifolds in spheres
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 31 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 31 December 2026
 
-[Paper](https://ghoulrabbit.github.io/minimal-hypersurface-curvature-gaps/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/minimal-hypersurface-curvature-gaps/) · [Version 1.0](https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v1.0)
+[Paper](https://ghoulrabbit.github.io/minimal-hypersurface-curvature-gaps/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/minimal-hypersurface-curvature-gaps/) · [Version 2.0](https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v1.0)
 
-For a minimal hypersurface of the unit sphere, let $A$ be the shape operator and $S=|A|^2$ its squared Hilbert–Schmidt norm. The second gap problem in Chern's conjecture asks whether constant $S>n$ forces $S$ to be at least $2n$.
+For complete connected minimal immersions in a unit sphere with constant n &lt; S ≤ (2+δ)n, write Θ = ((n−1)g−Ric)/S. If ‖Θ‖op ≤ δ for a universal δ &gt; 0, the only images up to congruence and totally geodesic inclusion are scaled Stiefel manifolds with S = 2n−2 and minimal products of three spheres with S = 2n. At all higher integer limits we prove quantitative approximation and sharp reduction of codimension.
 
-## A uniform gap at large stable rank
+## Problem and results
 
-Theorem 1.1 concerns complete connected minimal hypersurfaces with constant $S>n$. There are absolute constants $c>0$ and $r_0<\infty$ such that either of the following hypotheses implies $S\ge(2+c)n$.
+Which minimal submanifolds of a sphere with constant scalar curvature can occur near S = 2n when the normal bundle may be curved? Does a lower Ricci bound (n−1−K)g with fixed K &lt; 3 force a discrete list in high dimensions? Do the values of S/n for minimal submanifolds of spheres with constant scalar curvature approach integers in high dimension? Can higher codimension produce noninteger limits when no single tangent direction carries a substantial share of the curvature? Does Chern’s second gap hold for hypersurfaces with variable cubic trace and large stable rank?
 
-- The stable rank $S/\|A\|_{\mathrm{op}}^2$ is at least $r_0$ at one point.
-- The stable rank is at least $192$ everywhere.
+Theorem 1.1 classifies all complete connected minimal immersions with constant n &lt; S ≤ (2+δ)n and μ = sup ‖Θ‖op ≤ δ. They are scaled real Stiefel manifolds of two-frames in odd dimension, or products of three spheres of dimensions nᵢ ≥ n/(1+2nδ). No flatness assumption is imposed.
 
-The cubic trace may vary. The unrestricted second gap remains open. The argument estimates the derivative of the cubic trace using a tensorial integration by parts. At a proposed limit $S/n\to2$, the three curvature clusters would produce a family of matrices whose first and third products give incompatible bounds on the same operator.
+Theorem 1.2 proves S/n ≥ 2 − Cχ and, when α = S/n ≤ L, dist(α, {2,3,…}) ≤ C_L χ in arbitrary codimension with no flatness assumption, for closed minimal immersions with constant S &gt; n.
 
-Corollary 1.5 treats complete minimal immersions with flat normal bundle, constant $S>n$ and $\operatorname{Ric}\ge(n-1-S/192)g$. The sharp lower bound is $2n$. Equality occurs precisely for the standard products of three spheres with dimensions $n_i\ge 96n/(n+96)$ and radii $\sqrt{n_i/n}$ in a totally geodesic unit sphere.
+Every integer r ≥ 2 occurs as a limit from below in codimension r. Focal manifolds of Clifford systems have S = r(n−r+1), χ ∼ 1/n. The error is linear in χ already for r = 2.
 
-## Approximation by integer multiples of the dimension
+Theorem 1.3 bounds the same distance using a heat average from one point on a complete minimal immersion. A lower Ricci bound (n−1−K)g on one intrinsic ball suffices for an O(1) additive error in S.
 
-For a closed connected minimal hypersurface with constant $S>n$, put $\alpha=S/n$ and let $\chi$ be the volume average of $\operatorname{tr} A^4/S^2$. Theorem 1.2 proves
+Theorem 1.4 gives exact reduction of codimension for complete connected minimal immersions with constant n &lt; S ≤ Ln and μ ≤ δ_L. The nearest integer a to S/n bounds the codimension in the smallest totally geodesic sphere containing the image. Each bound is attained. In Theorems 1.2–1.4 one may take C_L and 1/δ_L at most exp(C L log(2L)).
 
-$$
-\alpha\ge 3-C\chi,\qquad
-\operatorname{dist}(\alpha,\{3,4,5,\ldots\})\le \chi\exp(C\alpha\log(2\alpha)).
-$$
+Corollary 1.5 classifies complete connected minimal immersions with constant scalar curvature and Ric ≥ (n−1−K)g for each fixed 0 ≤ K &lt; 3 in sufficiently large dimensions. The examples are great spheres, products of two or three spheres, and scaled Stiefel manifolds of two-frames.
 
-In particular, when $\chi\to0$ the lower limit of $S/n$ is at least three and every finite accumulation point is an integer. A bound on the principal curvatures independent of dimension puts $S$ within bounded additive distance of an integer multiple of $n$ at least $3n$.
+Theorem 1.6 proves a uniform proportional gap above 2n for complete connected minimal hypersurfaces with constant S &gt; n and stable rank S/‖A‖op² ≥ r₀ at some point or at least 192 at every point, for an absolute r₀.
 
-Theorem 1.3 treats complete connected minimal hypersurfaces with constant $S\ge n$. For the Gram matrix $\mathcal T$ of the tensors $\nabla_k A/S$ in an orthonormal frame, the following inequality holds at every point with an absolute constant $a>0$.
+Theorem 1.7 proves S/n ≥ 3 − Cχ for all closed connected minimal hypersurfaces with constant S &gt; n. No upper bound on S/n and no stable rank assumption enter this estimate.
 
-$$
-|1-2n/S|+\min\left\{\frac{\operatorname{tr} A^4}{S^2},|\mathcal T|^2\right\}\ge a.
-$$
+For the same immersions, dist(α, {3,4,5,…}) ≤ χ exp(Cα log(2α)) where α = S/n. Hence as χ tends to zero every finite accumulation value of S/n is an integer at least three.
 
-A heat kernel with a potential controls the shape operator and its first derivative near a point where the normalized Gram matrix is small. At $S=2n$, the stable rank is bounded by an absolute constant everywhere.
+Theorem 1.8 proves a pointwise estimate for every complete connected minimal hypersurface with constant S ≥ n. For the Gram matrix T of the normalized covariant derivatives ∇ₖA/S, we have |1 − 2n/S| + min{tr(A⁴)/S², |T|²} ≥ a with a dimension-independent a &gt; 0.
 
-To prove approximation by integers, we control all matrix splittings of the higher derivatives of $A$ in the Schatten fourth norm. This gives a recurrence for the squared derivative norms. No formal proof assistant is used.
+Theorem 1.9 shows that the average of d − (tr A³)²/S³ − 1/n is greater than χ/300 and hence greater than 1/(300n), improving the order n⁻² of Chen’s Theorem 1.2.
 
-## The average quadratic defect
+Corollary 1.10 proves the sharp second gap in flat normal bundle under Ric ≥ (n − 1 − S/192)g and classifies equality as a product of three spheres.
 
-Theorem 1.4 strengthens the order of the lower bound in [Chen’s Theorem 1.2](https://arxiv.org/abs/2609.17586). For every closed connected minimal hypersurface of the unit sphere with constant $S>n$, the volume average satisfies
+## 球面极小子流形的曲率间隙与渐近量子化
 
-$$
-\mathbb E_M\left[\frac{\operatorname{tr} A^4}{S^2}-\frac{(\operatorname{tr} A^3)^2}{S^3}-\frac1n\right]
->\frac{\chi}{300}\ge\frac1{300n}.
-$$
+对单位球面中的完备连通极小浸入，设第二基本形式的平方范数 S 为常数，Θ = ((n−1)g−Ric)/S。存在绝对常数 δ &gt; 0，当 n &lt; S ≤ (2+δ)n 且 Θ 最大特征值处处至多 δ 时，几何形状只有两类。S = 2n−2 对应奇数维标准实二标架流形，S = 2n 对应三个球面的标准极小乘积。余维任意，允许非平坦法丛。固定 0 ≤ K &lt; 3，在充分高维，满足 Ric ≥ (n−1−K)g 的此类常标量曲率浸入，连同 S ≤ n 的情形，可归为大球、两球或三球乘积、实二标架流形。对闭浸入，若 n &lt; S ≤ Ln，S/n 到不小于二的整数的距离至多为 |Θ|² 体积平均值的 C_L 倍，误差阶最优。若 Θ 的最大特征值处处充分小，最近整数还给出最小全测地子球内的最优余维上界。超曲面在 S &gt; n 时逼近的整数从三开始。一般的超曲面第二间隙问题仍开放。
 
-The ratio of this average to $\chi$ approaches $1/3$ on a sequence of minimal isoparametric hypersurfaces in the families of [Ferus, Karcher and Münzner](https://arxiv.org/abs/1112.2780).
+## Problem sources and related work
 
-Compile `paper.tex` with XeLaTeX, Times New Roman and XITS Math. Run XeLaTeX until the references stabilize.
+- [Firester and Tsiamis, On Chern’s conjecture for minimal submanifolds of the sphere, Theorem 1](https://arxiv.org/abs/2608.18074)
+- [Ge, Jia and Li, The sharp first gap for minimal submanifolds in spheres, Theorem 1.2](https://arxiv.org/abs/2611.08126v3)
+- [Li, Xu, Xu and Zhao, On Chern conjecture for complete minimal hypersurfaces with constant scalar curvature in spheres](https://arxiv.org/abs/2611.40480)
+- [Yu, Complete minimal hypersurfaces of spheres with constant S, version 2.0](https://doi.org/10.5281/zenodo.24726908)
+- [Ge, Tan, Yan and Zhang, The second gap and rigidity in Chern’s conjecture with constant cubic trace](https://arxiv.org/abs/2609.27661)
+- [Guan, The second gap for minimal hypersurfaces in the unit sphere with constant cubic trace](https://arxiv.org/abs/2609.26852)
+- [Li and Xu, Codimension reduction of minimal submanifolds with flat normal bundle in spheres, Theorem A](https://arxiv.org/abs/2610.07789v2)
+- [Chen, An improved second pinching theorem for minimal hypersurfaces with constant scalar curvature in spheres, Theorem 1.2](https://arxiv.org/abs/2609.17586)
+- [Ferus, Karcher and Münzner, Clifford systems and isoparametric hypersurfaces, Sections 4.2 and 4.5](https://arxiv.org/abs/1112.2780)
 
-## 球面极小超曲面的曲率间隙与渐近量子化
+## Verification
 
-记 S 为第二基本形式的平方范数。对单位球面中的完备连通极小超曲面，设 S 为常数且 S &gt; n。若形算子在一点的稳定秩足够大，或处处至少为 192，则 S ≥ (2 + c)n，其中 c &gt; 0 为绝对常数。特别地，S = 2n 时稳定秩处处有绝对上界。对闭连通极小超曲面，记 χ 为 tr(A⁴)/S² 的体积平均。只要 S 为常数且 S &gt; n，就有 S ≥ (3 − Cχ)n。χ 趋于零时，S/n 的每个有限聚点都是至少为 3 的整数。归一化二次缺陷的体积平均大于 χ/300，因而大于 1/(300n)。一般第二间隙问题仍开放。
+The paper provides analytic proofs. No formal verification is included.
+
+## Search terms
+
+- minimal submanifolds arbitrary codimension second gap 2n−2 Stiefel V2 Ricci pinching n−3
+- 陈省身猜想 高余维 极小子流形 常标量曲率 第二间隙 2n−2 二标架流形 分类 降余维
+- minimal submanifold sphere codimension reduction bounded Ricci deficit sharp dimension
+- Chern do Carmo Kobayashi conjecture higher codimension sphere integer limit scalar curvature
+- minimal submanifold sphere heat kernel Ricci local estimate curvature quantization S/n
+- Chern conjecture minimal hypersurfaces spheres constant scalar curvature second gap
+- minimal hypersurface stable rank curvature quantization integer dimension fourth moment
+- 陈省身猜想 球面极小超曲面 常标量曲率 第二间隙 形算子稳定秩
 
 ## Citation
 
-Zirun Nie. Curvature gaps and asymptotic quantization for minimal hypersurfaces in spheres. Preprint, version 1.0, 31 December 2026. https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v1.0
+Zirun Nie. Curvature gaps and asymptotic quantization for minimal submanifolds in spheres. Preprint, version 2.0, 31 December 2026. https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v2.0
 
 [Citation file](CITATION.cff) · [File checksums](SHA256SUMS)
 
 ```bibtex
-@unpublished{Nie2026CurvatureGaps,
+@misc{Nie2026MinimalHypersurfaceCurvatureGaps,
   author = {Nie, Zirun},
-  title = {{Curvature gaps and asymptotic quantization for minimal hypersurfaces in spheres}},
+  title = {{Curvature gaps and asymptotic quantization for minimal submanifolds in spheres}},
   year = {2026},
-  note = {Preprint, version 1.0, 31 December 2026},
-  url = {https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v1.0}
+  note = {Preprint, version 2.0},
+  url = {https://github.com/GhoulRabbit/minimal-hypersurface-curvature-gaps/tree/v2.0}
 }
 ```

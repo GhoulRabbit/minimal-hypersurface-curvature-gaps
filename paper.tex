@@ -7,7 +7,7 @@
 \setmathfont[version=bold]{XITSMath-Bold.otf}
 \usepackage{enumitem,titlesec}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Curvature gaps and asymptotic quantization for minimal hypersurfaces in spheres},pdfauthor={Zirun Nie},pdflang={en}}
+\hypersetup{pdftitle={Curvature gaps and asymptotic quantization for minimal submanifolds in spheres},pdfauthor={Zirun Nie},pdflang={en}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6bp}
 \raggedbottom
@@ -34,27 +34,162 @@
 \newcommand{\tr}{\operatorname{tr}}
 \begin{document}
 \begin{center}
-{\bfseries\fontsize{20bp}{24bp}\selectfont Curvature gaps and asymptotic quantization\\for minimal hypersurfaces in spheres\par}
+{\bfseries\fontsize{20bp}{24bp}\selectfont Curvature gaps and asymptotic quantization\\for minimal submanifolds in spheres\par}
 \vspace{4pt}
 {\bfseries\fontsize{14bp}{18bp}\selectfont Zirun Nie}\\
 Qiuzhen College, Tsinghua University\\[5pt]
-Version 1.0, 31 December 2026
+Version 2.0, 31 December 2026
 \end{center}
 
 \textbf{Abstract.}
-We prove a uniform gap above $2n$ in Chern's second gap problem when the shape operator has sufficiently large stable rank at a single point. For complete minimal hypersurfaces of the unit sphere with constant $S=|A|^2>n$, the condition $S/\|A\|_{\op}^2\ge r_0$ somewhere implies $S\ge(2+c)n$ for absolute constants $r_0$ and $c>0$. For a bound imposed everywhere one may take $r_0=192$. The cubic trace may vary.
+We classify complete connected minimal immersions into unit spheres with constant squared norm $n<S\le(2+\delta)n$ of the second fundamental form and $\|\Theta\|_{\op}\le\delta$, where $\Theta=((n-1)g-\operatorname{Ric})/S$ and $\delta>0$ is absolute. Up to congruence and a totally geodesic inclusion, the image is either the scaled Stiefel manifold of two-frames with $S=2n-2$ or a minimal product of three spheres with $S=2n$.
 
-For every closed minimal hypersurface with constant $S>n$, let $\chi$ be the volume average of $\tr A^4/S^2$. We prove $S\ge (3-C\chi)n$ and, for $S\le Ln$, bound the distance from $S/n$ to the integers starting at three by $C_L\chi$. We also improve the lower bound for the average normalized quadratic defect from order $n^{-2}$ to order $n^{-1}$.
+For closed immersions with constant $n<S\le Ln$, the ratio $S/n$ lies within $C_L\mathbb E_M|\Theta|^2$ of an integer at least two. Every such integer occurs as a limit, and the error has optimal order. If $\|\Theta\|_{\op}$ is uniformly small in terms of $L$, the nearest integer bounds the codimension in the smallest totally geodesic sphere containing the image. This bound is sharp at every integer. A local quantization estimate uses a Ricci lower bound on one intrinsic ball.
 
-We apply a heat equation with a potential to the first derivative of the shape operator. Near $2n$, three curvature clusters would produce almost orthogonal matrices with incompatible second moments. For general $S/n$, matrix norms of higher derivatives yield a recurrence whose first negative factor forces approximation by integers.
+For hypersurfaces the integers start at three. A sufficiently large stable rank at one point, or stable rank at least $192$ everywhere, implies $S\ge(2+c)n$ on complete hypersurfaces with constant $S>n$. The cubic trace may vary.
 
-\section{The curvature gap}
+\section{Curvature gaps and integer limits}
 
-Let $M^n$ be a complete connected manifold minimally immersed in the unit sphere $\mathbb S^{n+1}$. Write $A$ for the shape operator and $S=|A|^2$ for its squared Hilbert--Schmidt norm. The Gauss equation gives scalar curvature $n(n-1)-S$. The second gap problem in Chern's conjecture asks whether constant $S>n$ forces $S\ge2n$. The lower endpoint $n$ occurs on the Clifford hypersurfaces. The Cartan minimal hypersurfaces with three principal curvatures have $S=2n$ in dimensions $3,6,12,24$.
+Let $M^n$ be minimally immersed in the unit sphere $\mathbb S^{n+p}$, and write $S$ for the squared norm of its second fundamental form. Its scalar curvature is $n(n-1)-S$. Chern, do Carmo and Kobayashi asked whether the constant values of $S$ on closed minimal submanifolds form a discrete set for fixed $n,p$. Firester and Tsiamis \cite[Theorem 1]{FT} constructed families of closed embedded examples with values dense in a bounded interval for $n\ge3$, $p\ge4$, and also for even $n\ge4$, $p=3$. Ge, Jia and Li \cite[Theorem 1.2]{GJL} proved the sharp first gap up to $n$ in every codimension for $n\ge3$.
+
+We study the values above $n$ as the dimension grows. Write $A^\nu$ for the shape operators in an orthonormal normal frame. Define
+\[
+ \alpha=\frac Sn,\qquad
+ \Theta=\frac1S\sum_\nu (A^\nu)^2
+       =\frac{(n-1)g-\operatorname{Ric}}{S}.
+\]
+Here we identify symmetric forms with endomorphisms by the metric. The Gauss equation gives the second equality. The endomorphism $\Theta$ is positive semidefinite of trace one. Its squared Hilbert--Schmidt norm lies between $1/n$ and one. On a closed immersion let $\chi=\mathbb E_M|\Theta|^2$ be its volume average.
+
+\subsection{Classification near the second integer}
+
+We first determine the values above $n$ through a neighborhood
+of $2n$ under a uniform bound on the largest eigenvalue of
+$\Theta$. We use the real Stiefel manifold of orthonormal
+two-frames with its standard embedding scaled to the unit sphere,
+\[
+ \mathcal V_d=\{(x,y)\in\R^d\oplus\R^d:
+            |x|=|y|=1/\sqrt2,\ \langle x,y\rangle=0\}.
+\]
+
+\begin{theorem}\label{thm:stiefel}
+There is an absolute $\delta>0$ with the following property.
+Let $M^n\to\mathbb S^{n+p}$ be a complete connected minimal
+immersion with constant $n<S\le(2+\delta)n$ and
+$\sup_M\|\Theta\|_{\op}\le\delta$. Up to congruence and a
+totally geodesic inclusion, the immersion has one of the following forms.
+\begin{enumerate}[label=(\roman*)]
+\item $S=2n-2$, $n=2d-3$ is odd and the image is $\mathcal V_d$.
+\item $S=2n$ and the image is a product of three spheres
+\[
+ \prod_{i=1}^3\mathbb S^{n_i}(\sqrt{n_i/n}),\qquad
+ n_1+n_2+n_3=n,\quad n_i\ge \frac{n}{1+2n\delta}.
+\]
+\end{enumerate}
+Both immersions are embeddings.
+\end{theorem}
+
+The first family occurs in every sufficiently large odd dimension,
+and the second in every sufficiently large dimension. Li and Xu
+\cite[Theorem A]{LX} proved that a complete minimal immersion
+with flat normal bundle and $S\le2n$ in codimension at least two
+either reduces to a hypersurface or covers such a product.
+Their theorem allows variable $S$. Here we take $S$ constant,
+allow arbitrary normal curvature, and assume the stated intrinsic
+Ricci bound. The additional family has nonzero normal curvature.
+
+\subsection{Quantization in arbitrary codimension}
+
+\begin{theorem}\label{thm:allgap}
+For every closed connected minimal immersion $M^n\to\mathbb S^{n+p}$ with constant $S>n$ we have
+\[
+ \alpha\ge2-C\chi,\qquad
+ \operatorname{dist}(\alpha,\{2,3,4,\ldots\})\le C_L\chi
+ \quad\text{if }\alpha\le L.
+\]
+Here $C$ is absolute and $C_L$ depends only on $L$.
+\end{theorem}
+
+Consequently, when $\chi\to0$, every finite accumulation value of $S/n$ is an integer at least two. Each such integer $r$ occurs in fixed codimension $r$. On the focal manifolds of a family of Clifford systems we have
+\[
+ S=r(n-r+1),\qquad \chi\sim 1/n.
+\]
+The ratio of the distance to $\chi$ tends to $r(r-1)$. Thus the linear dependence on $\chi$ is optimal already for $p=2$, and any admissible $C_L$ is at least $\lfloor L\rfloor(\lfloor L\rfloor-1)$ for $L\ge2$. We give the calculation in Section~\ref{sec:codimsharp}.
+
+There is also a local estimate. Write $P_s$ for heat evolution for time $s/S$ in the original metric. Equivalently, use time $s$ in the metric $Sg$. We take the Laplacian with nonpositive spectrum.
+
+\begin{theorem}\label{thm:localnormal}
+Let $M^n\to\mathbb S^{n+p}$ be a complete connected minimal immersion with constant $n<S\le Ln$. For every $x\in M$ and $s>0$,
+\[
+ \operatorname{dist}(\alpha,\{2,3,4,\ldots\})
+ \le C_L\min\{s,1\}^{-\lfloor\alpha\rfloor}
+       P_s(\|\Theta\|_{\op})(x).
+\]
+In particular, if $\operatorname{Ric}\ge(n-1-K)g$ on one intrinsic ball of radius $r>0$ in the original metric, then $|S-jn|\le C_{K,r}$ for some integer $j\ge2$.
+\end{theorem}
+
+The Ricci bound on one ball already gives $S\le Kn$ by taking its trace. For a hypersurface the integer in the local estimate can be required to be at least three, and the heat average can be taken on $|\Theta|^2$ by Theorem~\ref{thm:localquant}.
+
+\subsection{Reduction of codimension}
+
+When $\|\Theta\|_{\op}$ is uniformly small, the integer in
+Theorem~\ref{thm:localnormal} bounds the number of normal
+directions needed for the entire immersion. Define
+$\mu=\sup_M\|\Theta\|_{\op}$. We write $h$ for the second
+fundamental form in the metric scaled by $S$.
+
+\begin{theorem}\label{thm:allreduction}
+For each $L\ge2$ there is $\delta_L>0$ with the following property.
+Let $M^n\to\mathbb S^{n+p}$ be a complete connected minimal
+immersion with constant $n<S\le Ln$ and $\mu\le\delta_L$.
+Then $\alpha$ has a unique nearest integer $a\ge2$.
+The span of the values of $h,\nabla h,\ldots,\nabla^{a-1}h$
+is a parallel subbundle of the normal bundle of rank at most $a$.
+The image lies in a totally geodesic sphere of dimension at most $n+a$.
+This bound is attained for every $a\ge2$.
+\end{theorem}
+
+For instance, if $\operatorname{Ric}\ge(n-1-K)g$ everywhere
+and $S>n$ is constant, then $\alpha\le K$ and $\mu\le K/S$.
+Thus the theorem applies for every sufficiently large $n$
+depending only on $K$. In Theorems~\ref{thm:allgap}--\ref{thm:allreduction}
+one may take $C_L$ and $\delta_L^{-1}$ at most
+$\exp(C L\log(2L))$ by Theorem~\ref{thm:normalgrowth}.
+
+\begin{corollary}\label{cor:ricci}
+Fix $0\le K<3$. In all sufficiently large dimensions depending
+only on $K$, a complete connected minimal immersion in a unit
+sphere with constant scalar curvature and
+$\operatorname{Ric}\ge(n-1-K)g$ is, up to congruence and a
+totally geodesic inclusion, one of the following.
+\begin{enumerate}[label=(\roman*)]
+\item a great sphere,
+\item a minimal product of two or three spheres of dimensions
+$n_i\ge n/(1+K)$ and radii $\sqrt{n_i/n}$,
+\item $\mathcal V_d$ with $n=2d-3$ and $K\ge2$.
+\end{enumerate}
+At $K=2$ a product of three spheres must have equal factors.
+\end{corollary}
+
+\begin{proof}
+The Ricci bound implies compactness. If $S\le n$, the first
+gap theorem \cite[Theorem 1.2]{GJL} gives a great sphere or
+a Clifford hypersurface, up to a covering and a totally geodesic
+inclusion. If $S>n$, then $\alpha\le K$ and
+$\chi\le\mu\le K/n$. As $K<3$, Theorem~\ref{thm:allgap}
+implies $\alpha=2+O(1/n)$ and Theorem~\ref{thm:stiefel} applies.
+The Ricci eigenvalue on each sphere factor is $n-n/n_i$.
+This gives the stated restriction on dimensions and makes
+all such factors simply connected when $n$ is large.
+For $\mathcal V_d$ the smallest Ricci eigenvalue is $n-3$
+by Section~\ref{sec:codimsharp}.
+\end{proof}
+
+\subsection{The second gap for hypersurfaces}
+
+For a hypersurface let $A$ denote the shape operator. The second gap problem in Chern's conjecture asks whether constant $S>n$ forces $S\ge2n$. The lower endpoint $n$ occurs on the Clifford hypersurfaces. The Cartan minimal hypersurfaces with three principal curvatures have $S=2n$ in dimensions $3,6,12,24$.
 
 Peng and Terng \cite{PT} established an initial gap of $1/(12n)$ above $n$ for closed hypersurfaces and the sharp second gap in dimension three. Yang and Cheng \cite{YC} reached $4n/3$ in the closed case. Recent preprints of Cheng, Li, Wei and Yin \cite{CLWY} and Li, Xu, Xu and Zhao \cite{LXXZ} give the strict lower bounds $3n/2$ and $8n/5$ for complete hypersurfaces. Yu \cite{Yu} reports the bound $500n/307$ with computational certificates. With the added assumption that $\tr A^3$ is constant, Ge, Tan, Yan and Zhang \cite{GTYZ} and Guan \cite{Guan} independently obtained $2n$ and the classification at equality for closed hypersurfaces.
 
-\newpage
 For $A\ne0$ we measure the distribution of curvature among the principal directions by the stable rank
 \[
  \operatorname{sr}(A)=\frac{|A|^2}{\|A\|_{\op}^2}
@@ -70,7 +205,7 @@ There are absolute constants $r_0<\infty$ and $c>0$ with the following property.
 \end{enumerate}
 \end{theorem}
 
-For $S>0$ let $d$ be the normalized fourth moment, and when $M$ is closed write $\chi$ for its volume average,
+For $S>0$ the normalized fourth moment $d$ and its volume average in codimension one are
 \[
  d=\frac{\tr A^4}{S^2},\qquad \chi=\mathbb E_M d .
 \]
@@ -88,12 +223,10 @@ for an absolute constant $C$.
 
 For instance, suppose $\sup_{M,i}|\kappa_i|\le K$ and $S>n$. Then $\alpha\le K^2$ and $\chi\le K^2/S$. Hence $S$ lies within bounded additive distance, depending only on $K$, of an integer multiple of $n$ at least $3n$. The same conclusion applies to complete immersions in growing dimension since the Ricci curvature is then positive and bounded away from zero in sufficiently large dimension.
 
-
 In a local orthonormal frame for the original metric, let $\mathcal T$ be the Gram matrix of the tensors $\nabla_k A/S$,
 \[
  \mathcal T_{kl}=\frac1{S^2}\sum_{i,j} A_{ij;k} A_{ij;l}.
 \]
-
 
 \begin{theorem}\label{thm:inverse}
 There is an absolute constant $a>0$ such that every complete connected minimal immersion $M^n\to\mathbb S^{n+1}$ with constant $S\ge n$ satisfies at each point
@@ -141,6 +274,37 @@ We use this divergence to recover the missing derivative. In the scale $|h|=1$, 
 At exact equality under the hypotheses of Theorem~\ref{thm:main}(ii), the shape operator would have eigenvalues $0,\pm\sqrt3$ in the unit sphere. Their common multiplicity is at most eight by Cartan's classification. An estimate strictly above $2n$ uniform in dimension requires a substitute for this classification when only averaged errors are small. We pass from curvature estimates to random matrices formed from three clusters of principal directions, and use the dimension of the space on which they act to bound those errors below. Approximate anticommutation can give exponential lower bounds for dimension when many matrices have uniformly small pairwise errors \cite[Lemma 16]{RV}. Here the errors tend to zero at an unspecified rate. Our argument instead uses the second moment of the whole family and compares products of lengths one and three.
 
 For Theorem~\ref{thm:quant}, the first two squared derivative norms after normalization are $1$ and $1-1/\alpha$. If each further derivative multiplied the squared norm by $1-j/\alpha$ at step $j$, the first factor past $\alpha$ would force a negative squared norm unless an earlier factor vanished. Curvature commutators introduce errors in this argument. In Section~\ref{sec:quantization} we bound all of them in terms of $\chi$ by tracking the fourth powers of singular values of the differentiated tensors. Section~\ref{sec:conclusion} converts the exclusion of $\alpha\to2$ into both gap statements.
+
+\subsection{The recurrence in the normal bundle}
+
+In higher codimension a derivative can rotate among the normal directions. The relevant quantity is the endomorphism $G$ with entries $G_{\nu\beta}=\tr(A^\nu A^\beta)/S$. In place of a scalar recurrence we obtain a sequence of normal Gram matrices. Testing the $j$th matrix against functions of $G$ recovers, to order $\chi$, the polynomial
+\[
+ z\prod_{i=1}^j(z-i/\alpha)
+\]
+on its spectrum. Positivity of two consecutive matrices near each zero controls the signed displacement of the eigenvalues as well as its second moment. Summing over the normal directions recovers the integer approximation to $\alpha$.
+
+There are two difficulties in this argument. Differentiating the identity $|h|^2=1$ controls the trace of a contraction in which the two normal indices are paired. To estimate these contractions with both normal indices free, we integrate by parts twice and use fourth norms for every partition of the tangent slots. The second difficulty is the integer one. At a point where $\alpha$ approaches one and $\Theta$ is small, Simons' identity makes $G$ almost a rank-one projection. Two evaluations of the Laplacian of $|\nabla h|^2$ then give opposing bounds for the derivatives parallel and perpendicular to that normal direction. Proposition~\ref{prop:codimgap} excludes this case by a pointwise argument.
+
+To recover a local estimate we form a power series with positive semidefinite matrix coefficients, beginning with $I+zG$. Taking its determinant replaces the matrix recurrence by a scalar one, because $\tr G=1$. All coefficients of the determinant are nonnegative. Near an integer $a$, its coefficient of degree $a$ stays bounded below and the next $a$ coefficients are small. We use Cauchy--Binet to isolate the normal directions responsible for the leading coefficient. A differential inequality for the remaining eigenvalues then forces them to vanish exactly.
+
+\subsection{The two curvature values near the second integer}
+
+Suppose that $\mu=\sup_M\|\Theta\|_{\op}$ tends to zero and
+$S/n$ tends to two. The reduction in Section~\ref{sec:reductiontwo}
+leaves two independent shapes. Their commutator is the curvature
+of the normal connection. On a product of spheres the commutator
+vanishes. On $\mathcal V_d$ its divergence determines the full
+first derivative of the second fundamental form.
+
+Separating the two examples requires estimates relative to the
+size of the commutator, which can itself tend to zero. A second
+comparison must then resolve errors much smaller than that size.
+We use a rank two estimate for sections whose Laplacian and
+squared norm satisfy related scalar tests. The two applications
+in Sections~\ref{sec:upper-two} and \ref{sec:normalsharp}
+first determine the asymptotic size of the first derivative and
+then force its exact form. The ambient Clifford system is recovered
+directly from these identities.
 
 \section{Normalized curvature identities}
 
@@ -326,8 +490,6 @@ Indeed the coefficient of \(p^2\) is at most
 Here \(p^2\leq t m\) by \(P_k=\langle h^2,D_{\cdot\cdot k}\rangle\),
 and \(2t+23m+34tm<2\).
 
-
-
 \section{The cubic tensor and the derivative of the cubic trace}
 
 \subsection{Exterior derivative and product estimates}
@@ -495,9 +657,7 @@ coefficient at most $15\sqrt{192}/4-63<0$. Collecting terms gives
 Consequently $\ell^2+j^2\leq10\epsilon^2$. By (6) and (9) we have
 $N+g=O(\epsilon)$ and therefore $\|X\|=O(\epsilon)$ as well.
 
-
 The role of $\|a\|^2$ is worth emphasizing. The term $ah$ on the right of (12) contributes $-\|a\|^2$ after contraction with $-J$. It thus supplies exactly the term needed together with $p^2$ to control (7). Discarding the component of $J$ along $h$ early would lose this cancellation.
-
 
 \setcounter{equation}{14}
 
@@ -1502,7 +1662,7 @@ This rules out the sequence in \eqref{eq:vanish}.
 
 \section{Quantization of the normalized curvature}\label{sec:quantization}
 
-Write $H_j=\nabla^j h$, appending each new derivative as the last slot, and $\|\cdot\|_\infty$ for the supremum of the pointwise Hilbert--Schmidt norm. We return to unweighted normalized volume. In this section we allow any closed minimal hypersurface with constant $S\ge n$ and $0\le t<1$. Work on a two-sided cover if necessary. The normalization $|h|^2=1$ and notation of Section~2 remain in force. Only the final distance estimate in this section requires an upper bound for $S/n$.
+Write $H_j=\nabla^j h$, appending each new derivative as the last slot, and $\|\cdot\|_\infty$ for the supremum of the pointwise Hilbert--Schmidt norm. We return to unweighted normalized volume. In this section we allow any closed minimal hypersurface with constant $S\ge n$ and $0\le t<1$. Work on a two-sided cover if necessary. The normalization $|h|^2=1$ and notation of Section~2 remain in force. We first treat bounded $S/n$, then track the dependence on this ratio explicitly.
 
 \begin{lemma}\label{lem:uniform}
 For each fixed $j\ge0$, both $\|H_j\|_\infty$ and $\|\Delta H_j\|_\infty$ are bounded independently of dimension.
@@ -1520,7 +1680,6 @@ Commuting the inner derivative first and differentiating its curvature term give
 \[
  R_{b i a l}=k(g_{ba}g_{il}-g_{bl}g_{ia})+h_{ba}h_{il}-h_{bl}h_{ia}.
 \]
-
 
 Thus $|\operatorname{Rm}|\le4$. The divergence of curvature in \eqref{eq:comm-general} is a difference of first derivatives of Ricci by contracted Bianchi. Positive-order derivatives of Ricci and curvature are sums of tensor products and contractions of two $H_i$. The undifferentiated Ricci term acts as a bounded operator.
 
@@ -1601,7 +1760,6 @@ Starting with $|h|^2=1$, the identities
  (t-(b-1)q)|H_{b-1}|^2-\langle E_{b-1},H_{b-1}\rangle
 \]
 therefore express $|H_b|^2$ as a constant plus a sum of these kinds. Apply $\nabla^{j-b}$. The two extreme terms on the left give twice $H_b:H_j$ on the innermost slots. Each middle term contracts $H_{b+l}$ with $H_{j-l}$ in $b+2$ slots, proper on both since $0<l<j-b$. The permutation bound proves \eqref{eq:fullcontract} for arbitrary slots.
-
 
 We now pair the cubic terms in $E_j$ with $H_j$. In a path, contract one end factor with the middle factor along their common edge. Contract the opposite end $H_c$ with $H_j$ along their $c+1$ common slots. These are two disjoint contractions, each proper on both factors. Both resulting tensors therefore have $L^2$ norm $O_j(\sqrt\chi)$. In $H_b\otimes(H_a:H_c)$ the contraction $H_a:H_c$ already has this bound. The other contraction, between $H_b$ and $H_j$, uses $b+2<j+2$ slots of $H_j$. By \eqref{eq:fullcontract} this second contraction has the same bound. Cauchy--Schwarz now gives the last bound of \eqref{eq:fourtherror} in each case.
 \end{proof}
@@ -1844,7 +2002,6 @@ Since $P=K:D$ on the first two slots, $p^2\le t\mathcal D$. By $t\ge1/3$ and the
 This gives $\mathcal D>\chi/300$, since $26/300+\sqrt{250/300}<1$. The lower bound $\chi\ge1/n$ is Cauchy--Schwarz on the squared principal curvatures.
 \end{proof}
 
-
 \subsection{The defect on isoparametric hypersurfaces}
 
 On a minimal Cartan hypersurface with three principal curvatures one has $d=3/(2n)$ and $e=1/(2n)$. For examples in growing dimension consider minimal members of the families of Ferus, Karcher and Münzner \cite[Sections 2, 3.5 and 4.1]{FKM}. Write their four principal curvatures as $\cot(\theta+j\pi/4)$, $0\le j\le3$, with alternating multiplicities $r,s$ and $0<\theta<\pi/4$. The two opposite pairs each have product $-1$, and their sums are $2\cot(2\theta)$ and $-2\tan(2\theta)$. Minimality makes these $2\sqrt{s/r}$ and $-2\sqrt{r/s}$, respectively. Thus $n=2(r+s)$ and $S=3n$. For a pair of sum $v$ and product $-1$, its cubic and quartic power sums are $v^3+3v$ and $v^4+4v^2+2$. This gives
@@ -1875,8 +2032,3133 @@ For part (ii), if the conclusion failed, Proposition~\ref{prop:fixed} would give
 If $\alpha\ge3$, apply Theorem~\ref{thm:quartic-growth} directly. Suppose $1<\alpha<3$. By (2), $\int G\le2\int A_1\le2t\sqrt\chi$ gives $2t\ge1-6\sqrt\chi$. Thus any sequence in this range with $\chi\to0$ has $\liminf\alpha\ge2$. By \eqref{eq:uniform} no subsequence tends to $2$. Theorem~\ref{thm:quartic-growth} therefore forces $\alpha\to3$. Hence for all sufficiently small $\chi$ the nearest integer is $3$ in this interval. We obtain $3-\alpha\le C\chi$, and enlarging $C$ covers the remaining values of $\chi$ since $3-\alpha<2$. This proves both bounds.
 \end{proof}
 
+\section{Local quantization by heat averages}\label{sec:localquant}
+
+We now localize the approximation theorem. Throughout this section
+the hypersurface is complete, connected and minimal with constant
+$S\ge n$. All differential operators, distances and heat times in
+the proof refer to the metric multiplied by $S$. Write
+$P_s=\exp(s\Delta)$ for the ordinary heat semigroup in this metric,
+without a potential. In the original metric this is heat time $s/S$.
+Set $\alpha=S/n$, $q=1/\alpha$ and $d=\tr h^4$. All Gram matrices and scalar tests are independent of the local choice of normal, so the heat evolution takes place on $M$ itself.
+
+\begin{theorem}\label{thm:localquant}
+For $S>n$, every $x\in M$ and every $s>0$,
+\[
+ \operatorname{dist}(\alpha,\{3,4,5,\ldots\})
+ \le \exp\!\big(C\alpha\log(2\alpha)\big)
+       \min\{s,1\}^{-\lfloor\alpha\rfloor} P_s d(x)
+\]
+with an absolute constant $C$. In particular
+\[
+ \alpha\ge 3-C\min\{s,1\}^{-2} P_s d(x).
+\]
+\end{theorem}
+
+The right side is defined even
+on a complete immersion of infinite volume. One may choose the
+starting point after prescribing the heat time. For a closed
+immersion integration in $x$ gives Theorem~\ref{thm:quant}.
+
+\begin{corollary}\label{cor:ball}
+Fix $r>0$ and $L<\infty$. Let $B_r(x)$ be an intrinsic ball in
+the original metric. If $n<S\le Ln$, then
+\[
+ \operatorname{dist}(\alpha,\{3,4,5,\ldots\})
+ \le C_{r,L}\sup_{B_r(x)}\frac{\tr A^4}{S^2}
+\]
+at every point. In particular a bound on the principal curvatures
+on just one such ball puts $S$ at bounded additive distance from an
+integer multiple of $n$ at least $3n$.
+\end{corollary}
+
+The proof tracks the derivatives of $h$ at the starting point.
+For a fixed heat time, one heat average controls the fourth powers
+of the singular values of every matrix formed from these derivatives.
+Spatial differentiation gives the successive orders. Testing a sum
+of two adjacent orders with a time-dependent coefficient permits us
+to control the initial value without any initial derivative bound
+in terms of $d$.
+
+\subsection{Uniform bounds on complete immersions}
+
+We use the minimal heat kernel as in Section~\ref{sec:heatweight}.
+The cutoff argument there with $V=0$ gives $P_s1=1$ and, for
+bounded smooth $f_a$ with bounded gradient, time derivative and
+Laplacian on a compact time interval,
+\begin{equation}\label{eq:dynkinlocal}
+ P_b f_b(x)-P_a f_a(x)=
+ \int_a^b P_v\big((\partial_v+\Delta)f_v\big)(x)\,dv.
+\end{equation}
+Bounds for this identity can depend on a fixed immersion and on
+the derivative order. It suffices to use $0<s\le1$ in the theorem,
+since the semigroup property gives the result at later times by
+averaging the estimate at time one.
+
+The uniform derivative bounds \eqref{eq:growth-hs} hold also for
+complete immersions. Indeed the argument in Section~\ref{sec:T}
+for $|\nabla Q|$ first gives finiteness of $\sup|H_j|$ for each
+fixed order. Induct on $j$ with
+$F=(B+\lvert H_{j-1}\rvert^2)\lvert H_j\rvert^2$.
+The commutation argument gives $|\Delta H_j|\le C_j(1+|H_j|)$
+assuming the preceding bounds. Thus
+$\Delta|H_j|^2\ge2|H_{j+1}|^2-C_j(1+|H_j|^2)$ and
+$\Delta|H_{j-1}|^2\ge2|H_j|^2-C_j$. Young's inequality and a
+large enough $B$ give $\Delta F\ge c_jF^2-C_j$, to which the
+cutoff argument applies. The quantitative proof of
+\eqref{eq:growth-hs} then works unchanged with an approximate
+maximum. More explicitly, for
+$f=|H_j|^2+4D_j|H_{j-1}|^2$ use a maximum of $\psi_R f$.
+Here $f$ and $\nabla f$ are bounded for each $j$, the maxima
+tend to $\sup f$ and $\psi_R$ at the maximizing points tends to
+one unless $f=0$. Hence $\Delta f\le o(1)$ there. Passing to the
+limit in the quadratic inequality gives the same constants.
+
+\subsection{Initial and integrated fourth norms}
+
+Fix $x$ and $0<s\le1$ and abbreviate $\eta=P_s d(x)$.
+By (1) and $|B|\le A_1$,
+$\Delta d=-4td+8A_1+4B\ge-4d$. Consequently
+\begin{equation}\label{eq:backwardmoment}
+ P_a d(x)\le e^{4(s-a)}\eta\quad(0\le a\le s),\qquad
+ \eta\ge1/n .
+\end{equation}
+For $j\ge0$ put $s_j=s(1/2+1/(j+2))$. Define
+\[
+ N_j(B)^2=|B(x)|^2+s^{-1}\int_0^{s_j}P_a|B|^2(x)\,da,\qquad
+ \mathcal G(j)=\max_{F_j}N_j(F_j^\top F_j),
+\]
+where the maximum runs through all partitions of the slots as in
+Proposition~\ref{prop:fourth}. This is an $L^2$ norm for a measure
+of mass between one and two, with an atom at $x$. We claim
+\begin{equation}\label{eq:localgram}
+ \mathcal G(j)\le C_0(K/s)^j(j!)^{2B}\sqrt\eta
+\end{equation}
+for absolute $C_0,K,B$. The estimate holds at order zero by
+\eqref{eq:backwardmoment}. Choose $B>A+3$ where $A$ is the
+exponent in \eqref{eq:growth-hs}.
+
+The permutation and commutation estimates before the Gram step in
+Proposition~\ref{prop:fourth} are algebraic. In
+\eqref{eq:growth-error} we may thus use $N_{j-1}$ at order $j$ with
+$\sqrt\chi$ replaced by $\sqrt\eta$ and $K$ replaced by $K/s$.
+Indeed every lower-order bound holds on the time interval up to
+$s_{j-1}$ by nesting, and the only new low-order terms are
+$N_{j-1}(\sqrt d)$ and $N_{j-1}(n^{-1/2})$, controlled by
+\eqref{eq:backwardmoment}. In particular, for $j\ge1$ and
+$E_j=\Delta H_j-(jq-t)H_j$,
+\begin{equation}\label{eq:localpre}
+ \max_{\pi}N_{j-1}(H_j-\pi H_j)+N_{j-1}(E_j)
+ \le C_1^j(K/s)^{j/2}(j!)^B\sqrt\eta ,
+\end{equation}
+with $C_1$ independent of $s,K$. Here $\pi$ permutes the slots.
+
+Choose the columns of $F_j$ to be the first $r$ slots with
+$1\le r\le\lfloor(j+2)/2\rfloor$, as in the Gram step.
+Use the same columns for $F_{j-1}$ and write $G_i=F_i^\top F_i$.
+For $b=(s_j+s_{j-1})/2$ choose $b'\in[b,s_{j-1}]$ with
+\[
+ P_{b'}|G_{j-1}|^2(x)
+ \le \frac{s}{s_{j-1}-b}\mathcal G(j-1)^2
+ \le C(j+2)^2\mathcal G(j-1)^2 .
+\]
+This follows by averaging. Choose a smooth function
+$0\le\psi\le1$ equal to one up to $s_j$ and zero from $b$ onward,
+with $|\psi'|\le C(j+2)^2/s$. Set
+\[
+ Z(a)=\psi(a)G_j+D G_{j-1},
+ \qquad D=C_2(j+2)^2/s ,
+\]
+where $C_2$ is a sufficiently large absolute constant.
+
+The product rule gives $\Delta G_i\ge-3G_i-E_i^\top E_i$
+in positive semidefinite order, with the extra term $2G_j$ when
+$i=j-1$. Therefore
+\[
+ (\partial_a+\Delta)Z\ge
+ D G_j-3D G_{j-1}-E_j^\top E_j-D E_{j-1}^\top E_{j-1}.
+\]
+Since $G_j\ge Z-DG_{j-1}$, pairing with $2Z$ and applying Young's
+inequality yields
+\[
+ (\partial_a+\Delta)|Z|^2\ge
+ D|Z|^2-C\big(D^3|G_{j-1}|^2+D^{-1}|E_j|^4+D|E_{j-1}|^4\big).
+\]
+Use \eqref{eq:dynkinlocal} between $0$ and $b'$. The terminal
+quantity is $D^2P_{b'}|G_{j-1}|^2(x)$, while
+$|Z(a)|\ge|G_j|$ up to $s_j$ and $D\ge1/s$. Consequently
+\[
+ \begin{aligned}
+ N_j(G_j)
+ &\le C\frac{(j+2)^3}{s}\mathcal G(j-1)\\
+ &\quad+C(j+2)\sum_{i=j-1}^j\|E_i\|_\infty N_{j-1}(E_i).
+ \end{aligned}
+\]
+Transposition preserves the Hilbert--Schmidt norm of the Gram
+matrix. Passing to arbitrary columns therefore costs at most
+$2M_j\max_\pi N_{j-1}(H_j-\pi H_j)$. Using
+\eqref{eq:growth-hs} and \eqref{eq:localpre}, we obtain
+\[
+ \mathcal G(j)\le
+ C_3\frac{(j+2)^3}{s}\mathcal G(j-1)+
+ C_4^j(K/s)^{j/2}(j!)^{A+B}\sqrt\eta .
+\]
+The constants are independent of $s,K$. Taking $K$ large in terms
+of $C_3,C_4$ proves \eqref{eq:localgram} by induction.
+
+\subsection{Pointwise errors in the derivative recurrence}
+
+We next show that, for all integers $j\ge1$, at the starting point
+\begin{equation}\label{eq:pointrec}
+ \left|\ |H_{j+1}|^2-\prod_{i=1}^{j+1}(1-i/\alpha)\right|
+ \le \eta\,s^{-j}\exp\!\big(Cj\log(2j)\big).
+\end{equation}
+For the proof, call two factors of a contracted product a pair
+when they are joined by at least one index and at least one of them
+has a slot outside all their mutual contractions. Each factor is
+an $H_i$ or $\gamma=g/\sqrt n$. Every pair of total derivative
+order $a+b$ can be contracted along all its shared indices at
+pointwise cost
+\begin{equation}\label{eq:localpair}
+ \sqrt\eta\,s^{-(a+b)/2}
+ \exp\!\big(C(a+b+1)\log(2+a+b)\big).
+\end{equation}
+For two proper subsets of slots this follows from
+\eqref{eq:localgram} and Cauchy--Schwarz on the Gram matrices.
+For a contraction with $\gamma$ along one index, use its operator
+norm $n^{-1/2}$. For a trace on two indices use the normalized
+trace bound in Proposition~\ref{prop:fourth}, with the permutation
+error of \eqref{eq:localpre}. Finally, for a full contraction
+$H_a:H_b$ with $a<b$, the proof of \eqref{eq:fullcontract} works
+at $x$ using \eqref{eq:localgram}. In that proof every product with
+a proper contraction has the factor $\sqrt\eta$. An explicit
+$n^{-1/2}$ is also at most $\sqrt\eta$. For the time factor, each
+$H_i$ costs at most $s^{-i/2}$ in the factorial weights used in
+Section~\ref{sec:quartic-growth}. Starting with $|H_a|^2$, the
+derivative order in $\nabla^{b-a}|H_a|^2$ is at most
+$2a+(b-a)=a+b$, including the terms arising from the Laplacian
+recursion for $|H_a|^2$. Single-factor Laplacians never raise
+this order, while a cross term adds two. Thus the time factor is
+at most $s^{-(a+b)/2}$. The remaining weights are bounded exactly
+as in Section~\ref{sec:quartic-growth}. This proves
+\eqref{eq:localpair} for every pair.
+
+Put $L_i=\langle H_i,E_i\rangle$. For $i\ge1$ and $m\ge0$ we claim
+\begin{equation}\label{eq:localdouble}
+ |\Delta^m L_i(x)|
+ \le\eta\,s^{-(i+m)}
+ \exp\!\big(C(i+m)\log(2(i+m))\big).
+\end{equation}
+Before differentiating, use the raw commutator expansion
+\eqref{eq:comm-general}, with the curvature divergence expressed
+via Ricci. Aside from terms with an explicit coefficient $k\le\eta$,
+each summand of $L_i$ has two disjoint pairs. A metric trace
+term pairs each copy of $\gamma$ with an $H_i$ of rank at least
+three. In a path of three curvature factors pair one end with
+the middle factor and the other end with $H_i$. For a double
+contraction $H_b\otimes(H_a:H_c)$ with $c\ge1$, the first pair
+is $H_a,H_c$ and the second is $H_b,H_i$, as $b<i$.
+
+These two disjoint pairs persist in the following sense. A cross
+term from a Laplacian adds new slots and a contraction without
+removing any existing slot or edge. A Laplacian on one $H_l$
+replaces it by $(lq-t)H_l+E_l$. Each summand of $E_l$ either
+has a coefficient $k$ or contains a pair made entirely of new
+factors. This is immediate for a path and for a double contraction,
+and the metric term contains $\gamma:H_l$ with $l\ge1$.
+At most one of the old pairs is affected by this replacement.
+Thus two disjoint pairs remain available at every step, except
+in terms with a coefficient $k$. Contract both pairs first by
+\eqref{eq:localpair} and estimate the remaining contractions by
+Hilbert--Schmidt norms. If there is a coefficient $k$, the latter
+norms alone suffice.
+
+For clarity, the weight estimate in this argument is applied only
+once, after all Laplacians have been expanded. The total order is
+at most $2(i+m)$ and the number of factors is $O(i+m+1)$.
+Each of the two pair costs after removing $\sqrt\eta$ and its
+time factor is at most $\exp(C(i+m)\log(2(i+m)))$. For all other
+factors use the weights $(l!)^B$ at order $l$. Including such a
+weight even on the paired factors only enlarges the bound. The
+multinomial estimate in Section~\ref{sec:quartic-growth} bounds
+the total weighted coefficient after each Laplacian by a fixed
+polynomial in $i+m+2$ times its previous value. Thus
+\eqref{eq:localdouble} follows.
+
+Iterate the scalar relation
+\[
+ |H_{i+1}|^2=
+ \big(\tfrac12\Delta+t-iq\big)|H_i|^2-L_i
+\]
+starting at $|H_0|^2=1$, $L_0=0$. The term $L_i$ receives at most
+$j-i$ further Laplacians. The sum of absolute coefficients in
+this iteration is at most $(2j+3)^{j+1}$. Equation
+\eqref{eq:localdouble} proves \eqref{eq:pointrec}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:localquant}]
+Let $p=\lfloor\alpha\rfloor$. Since $|H_{p+1}|^2\ge0$,
+\eqref{eq:pointrec} and the product estimate at the end of
+Section~\ref{sec:quartic-growth} give
+\[
+ \operatorname{dist}(\alpha,\mathbb Z)
+ \le \eta\,s^{-p}\exp\!\big(C\alpha\log(2\alpha)\big).
+\]
+For $\alpha\ge3$ this proves the claim. For $1<\alpha\le2$,
+(2) implies $1-2t\le6\sqrt d$ everywhere, so
+Theorem~\ref{thm:inverse} gives $d\ge c>0$ and the assertion
+holds by $P_s1=1$. The same positive lower bound, with a different
+absolute constant, holds up to $\alpha\le2+c'$ by that theorem.
+For $2+c'\le\alpha<3$ the distance to $3$ is at most a constant
+multiple of the distance to $\mathbb Z$. This proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ball}]
+Write $R$ for distance from $x$ in the rescaled metric and $U=R^2$.
+Since $\operatorname{Ric}\ge-g$, Laplacian comparison gives
+\[
+ \Delta U\le 2n+2\sqrt{n-1}\,R\le3n+U,\qquad
+ |\nabla U|^2=4U
+\]
+in the weak and almost everywhere senses respectively. Indeed in
+polar coordinates the logarithmic derivative of the volume density
+is bounded above by $(n-1)/R+\sqrt{n-1}$ before the cut time.
+Integration by parts along the rays contributes a nonpositive
+boundary term for nonnegative test functions at the cut time.
+
+For $0\le v\le1$ put $a(v)=e^{-5v}$ and
+$F(v,y)=\exp(a(v)U(y)-3nv)$. Then
+$(\partial_v+\Delta)F\le0$ weakly, since
+$a'+a+4a^2\le0$ and $a\le1$.
+Consequently $P_s F(s,\cdot)(x)\le1$ for $s\le1$.
+To see this, compose $F$ with a smooth nondecreasing concave
+function equal to the identity up to a large level and constant
+after twice that level. The inequality is preserved. After
+subtracting the terminal constant the test has compact support
+uniformly in time. Pair the weak inequality with the positive heat
+kernel between times $\varepsilon$ and $s$ and let
+$\varepsilon\downarrow0$. The constant is preserved by $P_s$.
+Fatou's lemma removes the truncation.
+
+Take $s=\min\{1,e^{-5}r^2/6\}$. Since $S\ge n$,
+\[
+ P_s\mathbf 1_{\{R\ge r\sqrt S\}}(x)
+ \le \exp(3ns-e^{-5}r^2 S)
+ \le \exp(-e^{-5}r^2 n/2).
+\]
+Using $1/n\le d\le1$ bounds $P_s d(x)$ by
+$C_r\sup_{B_r(x)}d$. Apply Theorem~\ref{thm:localquant}.
+If $|\kappa_i|\le K$ on this ball, then
+$\alpha\le K^2$ by constancy of $S$, and $d\le K^2/S$
+there. Multiplication by $n$ proves the last assertion.
+\end{proof}
+
+\section{Quantization in arbitrary codimension}\label{sec:codim}
+
+Let $M^n\to\mathbb S^{n+p}$ be a closed connected minimal immersion
+with constant $S>0$. We allow the codimension $p$ to vary. Write
+$A^\nu$ for the shape operators in an orthonormal normal frame, and put
+\[
+ \alpha=S/n,\qquad q=1/\alpha,\qquad
+ \Theta=S^{-1}\sum_\nu(A^\nu)^2,\qquad
+ \chi=\mathbb E_M|\Theta|^2.
+\]
+Thus $\Theta$ is positive semidefinite of trace one, and in the
+original metric $S\Theta=(n-1)g-\operatorname{Ric}$.
+The Gram matrix $G_{\nu\beta}=S^{-1}\tr(A^\nu A^\beta)$ is an
+endomorphism of the normal bundle. It too is positive semidefinite
+of trace one. Write $\lambda_1,\ldots,\lambda_p$ for its eigenvalues,
+including zeros.
+
+\begin{theorem}\label{thm:codim}
+For every $L\ge1$ there exists a constant $C_L$ independent of
+dimension and codimension such that if $1\le\alpha\le L$, then
+\[
+ \operatorname{dist}(\alpha,\mathbb Z)\le C_L\chi .
+\]
+In addition,
+\begin{equation}\label{eq:gramspectral}
+ \mathbb E_M\left(
+ \sum_{\lambda_a\le q/2}\lambda_a+
+ \sum_{\lambda_a>q/2}\operatorname{dist}(\lambda_a,q\mathbb Z)^2
+ \right)\le C_L\chi .
+\end{equation}
+\end{theorem}
+
+All integrals in this section use normalized volume. We scale lengths
+by $\sqrt S$ as before, put $k=1/S$ and denote the new second
+fundamental form by $h$, so $|h|=1$. In a local orthonormal normal
+frame $h^\nu=A^\nu/\sqrt S$. The covariant derivatives
+$H_j=\nabla^j h$ have $j+2$ tangent slots and one normal slot.
+Here $k\le1/n\le |\Theta|^2$ pointwise.
+
+\subsection{Commutation in the normal bundle}
+
+In the convention of \eqref{eq:comm-general}, the Gauss
+and normal curvature terms are
+\[
+ \begin{aligned}
+ R_{bial}&=k(g_{ba}g_{il}-g_{bl}g_{ia})
+ +\sum_\beta(h^\beta_{ba}h^\beta_{il}-h^\beta_{bl}h^\beta_{ia}),\\
+ R^\perp_{ij\nu\beta}&=[h^\nu,h^\beta]_{ij}.
+ \end{aligned}
+\]
+Codazzi and minimality give
+$\Delta h^\nu_{ij}=\sum_l([\nabla_l,\nabla_j]h)^\nu_{il}$.
+The action on the first tangent slot gives
+$kh^\nu-(Gh)^\nu+\sum_\beta h^\beta h^\nu h^\beta$.
+The action on the second gives $(q-k)h^\nu-h^\nu\Theta$.
+The normal action is $\sum_\beta h^\beta [h^\nu,h^\beta]$.
+Consequently
+\begin{equation}\label{eq:normsim}
+ \Delta h^\nu=q h^\nu-\sum_\beta G_{\nu\beta}h^\beta
+ +\sum_\beta\big(2h^\beta h^\nu h^\beta
+ -(h^\beta)^2h^\nu-h^\nu(h^\beta)^2\big).
+\end{equation}
+
+For each fixed $j$, the bounds
+\begin{equation}\label{eq:normaluniform}
+ \sup_M(|H_j|+|\Delta H_j|)\le C_j
+\end{equation}
+hold uniformly in both dimensions. In the commutation
+identity \eqref{eq:comm-general} for a normal-valued tensor $B_I^\nu$
+include the extra terms
+\[
+ \sum_{\beta,l}\big(
+ 2 R^\perp_{la\nu\beta}\nabla_l B_I^\beta+
+ (\nabla_l R^\perp_{la\nu\beta})B_I^\beta\big).
+\]
+The product rule and \eqref{eq:normsim} give
+$|\Delta H_j|\le C_j(1+|H_j|)$ once lower orders are bounded.
+In particular every contraction between distinct factors, including
+a joint contraction in tangent and normal indices, costs at most the
+product of their Hilbert--Schmidt norms. Join two factors along all
+their common indices before continuing. This creates no trace within
+a single factor. A metric trace occurs with a compensating $kg$ and
+costs at most $kn\le1$. The maximum principle argument of
+Lemma~\ref{lem:uniform} gives \eqref{eq:normaluniform}.
+
+Let $A_j$ be the Gram endomorphism of $H_j$ in its normal slot,
+so $A_0=G$. Define
+\[
+ E_j=\Delta H_j-\big((j+1)qI-G\big)H_j .
+\]
+For a normal endomorphism $F$ the product $FH_j$ acts in the normal
+slot.
+The metric terms of $E_j$ are multiples of $k$ times permutations of
+$H_j$ or permutations of $q\gamma\otimes(\gamma:H_j)$ with
+$\gamma=g/\sqrt n$, $j\ge1$. Here the constant part of Ricci in
+the commutator contributes $j(q-k)H_j$.
+
+All extrinsic terms in $E_j$ have three factors $H_a,H_b,H_c$,
+where $a+b+c=j$, two tangent contractions and one contracted
+normal index. The tangent contractions either form a path or
+both join two factors. In the latter case we can label the factors
+so that $H_a$ and $H_c$ share two tangent indices with $c\ge1$.
+Indeed this case comes from one of the following sources.
+\begin{itemize}
+\item The curvature action on $\nabla B$ contracts a differentiated
+factor against one of the shape operators.
+\item The divergence of normal curvature contains a shape operator
+contracted with its first derivative. The term with a divergence on the first
+shape operator vanishes by $\sum_l\nabla_l h^\nu_{li}=0$.
+\item A derivative falls on $G$ in \eqref{eq:normsim}. At least
+one of the two factors in that differentiated Gram matrix has
+positive order. The undifferentiated $G$ term has already been
+removed.
+\end{itemize}
+The divergence of tangent curvature is reduced by contracted
+Bianchi to derivatives of $(q-k)g-\Theta$. These and the cubic
+matrix products in \eqref{eq:normsim} give paths.
+Further derivatives preserve the description.
+
+In particular a term with the two tangent contractions on the
+same pair never has two undifferentiated factors on that pair.
+We now bound all the resulting contractions in mean square.
+\subsection{Contractions of different orders in the normal bundle}
+
+Write $\chi=\int|\Theta|^2$. Let $\mathcal G_i$ be the largest $L^2$ norm
+of the Gram matrix $F^\top F$ over the flattenings $F$ of $H_i$ that
+have at least one tangent slot on each side. The normal index may
+belong to either side. Thus $\mathcal G_0=\sqrt\chi$. Contracting
+two factors along all the indices they share has $L^2$ cost at most
+$(\mathcal G_i\mathcal G_j)^{1/2}$ whenever the shared tangent
+slots form a nonempty proper subset of the tangent slots of both
+factors. This follows by Cauchy--Schwarz on the two Gram matrices.
+We call this a proper contraction.
+
+For $0\le a<b$, let $K_{a,b}$ denote any contraction of all the tangent slots of $H_a$ against $H_b$, with the two normal indices left free or paired. There is a second estimate when all the tangent slots of one factor
+are shared. It is essential here that the normal indices can be
+left free. Differentiating $|h|^2=1$ would control only their trace.
+
+\begin{lemma}\label{lem:normalfull}
+Fix $b\ge1$. Assume $\mathcal G_i=O_b(\sqrt\chi)$ for $i<b$,
+the uniform Hilbert--Schmidt bounds through order $b$, the estimate $\|K_{a',b'}\|=O_b(\sqrt\chi)$ below order $b$ in both
+normal conventions, and the following three estimates.
+\begin{enumerate}[label=(\roman*)]
+\item Permuting tangent slots in $H_b$ costs $O_b(\sqrt\chi)$ in $L^2$.
+\item For $1\le i<b$, the divergence in the last derivative slot of
+$H_i$ is $B_i H_{i-1}$,
+where $B_i$ acts on the normal index and is a bounded scalar
+multiple of the identity plus a uniformly Hilbert--Schmidt bounded map,
+up to $O_b(\sqrt\chi)$ in $L^2$.
+\item $[\nabla_i,\nabla_p]H_{b-1}$, including $i,p$ as free slots,
+is $O_b(\sqrt\chi)$ in $L^2$.
+\end{enumerate}
+Then for $0\le a<b$
+\[
+ \|K_{a,b}\|^2\le C_b(\chi+\sqrt\chi\,\mathcal G_b).
+\]
+In particular $\|K_{a,b}\|\le\varepsilon\mathcal G_b+
+C_{b,\varepsilon}\sqrt\chi$ for every $\varepsilon>0$.
+\end{lemma}
+\begin{proof}
+Induct on $a$ at this fixed $b$. Put $U=H_a$, $W=H_{b-1}$.
+Let $I,P$ be lists of $a+1$ indices and $J$ a list of $b-a$ indices.
+Place the last slot of $U$ first in the notation. Up to an
+$O_b(\sqrt\chi)$ error in norm by (i), we may estimate the
+contraction whose squared norm is
+\[
+ \int U_{iI}(\nabla_i W_{IJ})\,U_{pP}(\nabla_p W_{PJ}).
+\]
+We suppress normal indices. For free indices, the two $U$ factors
+share one normal index and the two $W$ factors share the other.
+For the trace, the first two factors share one normal index and
+the last two share the other. These pairings are preserved throughout.
+Set $D_b^2=\chi+\sqrt\chi\,\mathcal G_b$.
+
+Integrate the first derivative in $i$ by parts. A derivative on
+$U_{iI}$ gives zero for $a=0$. Otherwise $(\nabla_i U_{iI})W_{IJ}$
+has norm $O_b(\sqrt\chi)$ by (ii) and the estimate at $(a-1,b-1)$.
+For the trace, apply the estimate with contracted normal indices
+to the scalar part of $B_a$ and the free estimate to the rest.
+The resulting integral costs $O_b(\sqrt\chi)$ times the norm being
+estimated and can be absorbed by Young's inequality.
+A derivative on $U_{pP}$ gives the four factors
+\[
+ U_{iI}W_{IJ}\,(\nabla_i U_{pP})(\nabla_p W_{PJ}).
+\]
+Pair the first two over $I$ and the last two over $p,P$.
+Both contractions are proper, since $J$ is nonempty.
+The costs in $L^2$ are $O_b(\sqrt\chi)$ and
+$O_b(\sqrt\chi+\mathcal G_b)$ respectively.
+
+It remains to treat $\nabla_i\nabla_p W_{PJ}$. Interchange
+the two derivatives. By (iii), pairing $U_{iI}$ with $W_{IJ}$
+as before and using the uniform bound on $U_{pP}$ gives cost
+$O_b(\chi)$ for the commutator. Integrate by parts in $p$.
+When the derivative falls on $U_{pP}$, its contraction with
+$\nabla_i W_{PJ}$ is zero for $a=0$ and otherwise has norm
+$O_b(D_b)$ by (ii) and the current induction at $(a-1,b)$.
+The other pair costs $O_b(\sqrt\chi)$. The two remaining products are
+\[
+ (\nabla_p U_{iI})W_{IJ}\,U_{pP}(\nabla_i W_{PJ}),\qquad
+ U_{iI}(\nabla_p W_{IJ})\,U_{pP}(\nabla_i W_{PJ}).
+\]
+In both products pair the first two factors over $I$ and the
+last two over $P$. Each contraction is proper and has norm
+$O_b(D_b)$ since one member of each pair has order below $b$.
+Whenever a pair shares a normal index we include it among the
+contracted indices. The remaining sum is a Hilbert--Schmidt
+pairing up to permutation. This bounds all the integrals by
+$O_b(D_b^2)$ after absorption and proves the lemma.
+\end{proof}
+
+\subsection{Fourth norms of all matrix splittings}
+
+For every fixed $j$ we have
+\begin{align}
+ \mathcal G_j+\|E_j\|+\max_{a<j}\|K_{a,j}\|
+   &\le C_j\sqrt\chi,\label{eq:normalop}\\
+ \int|\langle E_j,FH_j\rangle|
+   &\le C_j\chi\sup_M\|F\|_{\op},\qquad
+ \|\nabla A_j\|\le C_j\sqrt\chi .
+ \label{eq:normerror}
+\end{align}
+The maximum over the empty family is zero. We prove
+\eqref{eq:normalop} first, by induction on $j$. At order zero
+$\mathcal G_0=\sqrt\chi$ and each summand of $E_0$ in
+\eqref{eq:normsim} contains a proper contraction, giving the result.
+
+Suppose \eqref{eq:normalop} holds below order $j$.
+The assumptions of Lemma~\ref{lem:normalfull} hold with $b=j$.
+Indeed Codazzi permits permuting the first three tangent slots.
+Interchanging two derivative slots gives either a metric term
+$kg\otimes H_{j-2}$ of norm $O_j(1/\sqrt n)$ or three factors
+of total order $j-2$ with one proper tangent contraction, including
+the action of normal curvature. The outer derivatives preserve
+that contraction, so this gives (i). The same calculation on
+$H_{j-1}$ proves (iii), since all derivative orders are still below
+$j$. For (ii) take $B_i=iqI-G$ in
+$\operatorname{div}H_i=\Delta H_{i-1}$, using $|G|\le1$.
+Here divergence is on the last derivative slot.
+Consequently
+\[
+ \|K_{a,j}\|\le C_j\big(\chi+\sqrt\chi\,\mathcal G_j\big)^{1/2}
+ \qquad(a<j).
+\]
+
+The description of $E_j$ now implies
+\begin{equation}\label{eq:normpre}
+ \|E_j\|\le C_j\big(\chi+\sqrt\chi\,\mathcal G_j\big)^{1/2}.
+\end{equation}
+Indeed a proper contraction has at least one factor of order below
+$j$, so its $L^2$ norm has this bound. The double contraction with
+$a=0$ is $K_{0,c}$, estimated just above for $c=j$ and by induction
+otherwise. The normalized trace $\gamma:H_j$ has norm
+$O_j(\sqrt\chi)$ by (i) and the trace-free identity on the
+original two slots. All remaining factors are uniformly bounded.
+
+For a matrix $F_j$ in the definition of $\mathcal G_j$, transpose
+if necessary so that the row list contains at least two tangent
+indices. By the permutation estimate we may put the last derivative
+in the rows, at a cost of $O_j(\sqrt\chi)$ in the $L^2$ norm of
+the Gram matrix. Write $F_{j-1}$ using the same column list and
+$Z_i=F_i^\top F_i$ for $i=j,j-1$. The product rule gives
+\[
+ \Delta Z_i=2\sum_l(\nabla_l F_i)^\top\nabla_l F_i+Y_i,\qquad
+ |Y_i|\le C_j(|Z_i|+|E_i|).
+\]
+Indeed the left or right action of $(i+1)qI-G$ contributes products
+of the form $F_i^\top B F_i$ or $B Z_i$ and their transposes.
+The first has Hilbert--Schmidt norm at most
+$\|B\|_{\op}|Z_i|$ by the Schatten norm product inequality, and
+the second has the same bound. For $E_i$ use
+\eqref{eq:normaluniform}. The sum at $i=j-1$ is $Z_j$.
+
+Set $Z=Z_j+D Z_{j-1}$. Since $0\le Z_j\le Z$, we have
+$|Z_j|\le|Z|$ and $\langle Z,Z_j\rangle
+=|Z|^2-D\langle Z,Z_{j-1}\rangle$. Thus
+\[
+ 0\ge\int\langle Z,\Delta Z\rangle\ge
+ (2D-C_j)\|Z\|^2-C_{j,D}\|Z\|
+      (\|Z_{j-1}\|+\|E_{j-1}\|+\|E_j\|).
+\]
+Fix $D>C_j+1$ and use \eqref{eq:normpre} to obtain
+\[
+ \mathcal G_j\le C'_j\big(\sqrt\chi+
+                    \sqrt{\sqrt\chi\,\mathcal G_j}\big).
+\]
+Solving gives $\mathcal G_j=O_j(\sqrt\chi)$, and the estimates
+for $K_{a,j}$ and $E_j$ now close the induction.
+
+Differentiating $A_j$ uses $K_{j,j+1}$ with free normal slots,
+giving the gradient bound in \eqref{eq:normerror}. To estimate
+the pairing with $FH_j$ we use two disjoint contractions. In a
+path contract the middle factor with one end and the opposite
+end with $FH_j$. Both contractions are proper. A normal multiplier
+on either side of a matrix costs at most $\|F\|_{\op}$ in the
+Schatten fourth norm. In the double case contract $H_a$ with
+$H_c$ and $H_b$ with $H_j$, using $b<j$. The first is proper
+if $a>0$, and is $K_{0,c}$ otherwise. The second is $K_{b,j}$.
+In these double terms the two normal indices within each chosen
+pair are free. Indeed in the tangent curvature action the two
+shape operators pair with each other, whereas in the normal
+divergence and differentiated $G$ terms the two shape operators
+carry the input and output normal indices. Thus the multiplier
+$F$ acts between the two resulting tensors. There is no loss
+depending on the dimension of the normal space. Both contractions
+have norm $O_j(\sqrt\chi)$, so Cauchy--Schwarz gives the desired
+estimate. For the metric terms use $k\le\chi$ or the normalized
+trace estimate twice. This finishes \eqref{eq:normerror}.
+
+\subsection{Testing the spectrum of the normal Gram matrix}
+
+Define polynomials by
+\[
+ P_0(z)=z,\qquad
+ P_j(z)=z\prod_{i=1}^j(z-iq).
+\]
+For every smooth real $f$ on $[0,1]$ we claim
+\begin{equation}\label{eq:spectest}
+ \left|\int\tr(f(G)A_j)-\int\tr(f(G)P_j(G))\right|
+ \le C_j\|f\|_{C^1}\chi .
+\end{equation}
+Indeed $A_0=G$. The product rule gives
+\[
+ \tfrac12\Delta A_j=A_{j+1}+(j+1)q A_j
+ -\tfrac12(GA_j+A_jG)+\operatorname{Sym}(E_j H_j^\top),
+\]
+with the normal slot taken as the row index.
+After testing against $f(G)$, the last term integrates to
+$O_j(\|f\|_\infty\chi)$ by \eqref{eq:normerror} and
+\eqref{eq:normalop}. For the left side integrate by parts.
+The bound $|\nabla f(G)|\le\|f'\|_\infty|\nabla G|$ follows by
+the divided difference formula, as in Section~\ref{sec:clusters}.
+Both $\|\nabla A_j\|$ and $\|\nabla G\|$ are $O_j(\sqrt\chi)$.
+Since $f(G)$ commutes with $G$, the resulting recurrence proves
+\eqref{eq:spectest} by applying the preceding estimate at order
+$j$ to $z\mapsto(z-(j+1)q)f(z)$. In particular,
+\begin{equation}\label{eq:specpos}
+ \int\sum_a f(\lambda_a)P_j(\lambda_a)\ge-C_j\|f\|_{C^1}\chi
+ \qquad(f\ge0)
+\end{equation}
+by positivity of $A_j$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:codim}]
+All cutoffs below have $C^1$ norms bounded in terms of $L$ alone.
+Use \eqref{eq:specpos} at $j=1$ with a nonnegative cutoff equal
+to one on $[0,q/2]$ and zero from $3q/4$ onward. As
+$P_1(z)=z(z-q)$, this bounds the first sum in
+\eqref{eq:gramspectral}.
+
+For $1\le m\le\lceil L\rceil$ take a nonnegative smooth cutoff
+$\psi_m$ equal to one for $|z-mq|\le q/2$, supported where
+$|z-mq|<3q/4$. For any nonnegative smooth $w$ supported in the
+same interval, use \eqref{eq:specpos} with
+\[
+ (j,f)=(m,w),\quad
+ (m+1,w/((m+1)q-z)).
+\]
+Since $P_{m+1}(z)=(z-(m+1)q)P_m(z)$ these give
+\[
+ \left|\int\sum_a w(\lambda_a)P_m(\lambda_a)\right|
+ \le C_L\|w\|_{C^1}\chi.
+\]
+Use $w=\psi_m/P_{m-1}$ and
+$w=(1+z-mq)\psi_m/P_{m-1}$. Both choices are smooth and
+nonnegative, since $P_{m-1}$ has a positive lower bound on the
+support. Subtraction yields
+\[
+ \left|\int\sum_a\psi_m(\lambda_a)(\lambda_a-mq)\right|
+ +\int\sum_a\psi_m(\lambda_a)(\lambda_a-mq)^2
+ \le C_L\chi .
+\]
+This proves \eqref{eq:gramspectral}.
+
+Round $\lambda_a/q$ to its nearest integer $m_a$, taking the
+smaller integer at ties. Put $N=\sum_a m_a$. At most $2L$ of the
+$\lambda_a$ exceed $q/2$. Outside the bands
+$|\lambda_a-m_a q|<q/4$, the preceding estimates bound the
+integrated number of eigenvalues by $C_L\chi$.
+Inside those bands only the cutoff at the nearest positive
+multiple contributes, or none if $m_a=0$. Hence the signed
+estimates, including the bound on the small eigenvalues, give
+\[
+ |\mathbb E_M(\alpha-N)|\le C_L\chi .
+\]
+Also $\mathbb E_M|\alpha-N|^2\le C_L\chi$ by
+\eqref{eq:gramspectral} and Cauchy--Schwarz on the at most $2L$
+large eigenvalues, using $\sum_a\lambda_a=1$ for the small ones.
+Let $N_0$ be a nearest integer to $\alpha$. On $\{N\ne N_0\}$
+we have $|N-N_0|\le2|N-\alpha|\le4|N-\alpha|^2$.
+The two mean bounds give $|\alpha-N_0|\le C_L\chi$ as claimed.
+\end{proof}
+
+\subsection{Pointwise exclusion near the first gap}\label{sec:codimgap}
+
+The preceding argument permits approximation by the integer one.
+We exclude this integer by an estimate at a single point. Neither
+closedness nor completeness enters the proof.
+
+\begin{proposition}\label{prop:codimgap}
+There is an absolute constant $c>0$ such that for every minimal
+immersion into a unit sphere of any codimension with constant $S>n$,
+\[
+ 1-\frac nS+\|\Theta\|_{\op}\ge c
+\]
+at each point.
+\end{proposition}
+
+\begin{proof}
+Suppose that along a sequence of such points
+$t=1-q\to0^+$ and $m=\|\Theta\|_{\op}\to0$.
+Write $D=H_1$, $f=|D|^2$, $C_{\nu\beta}=[h^\nu,h^\beta]$ and
+$J=\sum_{\nu,\beta}|C_{\nu\beta}|^2$. Use a normal frame parallel
+at the point and diagonalizing $G$ there, with largest eigenvalue
+$\lambda_1$. Put
+\[
+ e=1-\lambda_1,\quad f_1=|D^1|^2,\quad
+ f_\perp=\sum_{\nu>1}|D^\nu|^2,\quad
+ L_{\nu\beta k}=\sum_{ij}h^\nu_{ij} D^\beta_{ijk}.
+\]
+In particular $f=f_1+f_\perp$ and $\nabla G=L+L^\top$, with
+transpose in the normal indices. For every matrix $B$,
+\[
+ \sum_\nu |[h^\nu,B]|^2
+ \le 2\sum_\nu (|h^\nu B|^2+|B h^\nu|^2)\le4m|B|^2.
+\]
+Every nonzero commutator in $J$ uses an index above one.
+Hence $J\le8me$. Pairing \eqref{eq:normsim} with $h$ yields
+\[
+ f=|G|^2-q+J\le t-e+8me
+\]
+since $|G|^2\le\lambda_1$. Thus $f+e=O(t)$ and
+\begin{equation}\label{eq:codimt}
+ t=f+2e+o(t).
+\end{equation}
+
+All rows of $L$ except the first have total squared norm at most $ef$.
+Since $|h|^2=1$, the vector $L_{11}$ is the negative sum of the
+other diagonal entries, so $|L_{11}|^2\le ef_\perp$ by
+Cauchy--Schwarz on the underlying tensors. For $\beta>1$,
+full symmetry of $D^\beta$ gives
+\[
+ |L_{1\beta}|^2\le \tfrac13(\lambda_1+2m)|D^\beta|^2 .
+\]
+Indeed contract against a unit vector $\xi$ and use
+$|h^1\odot\xi|^2=(\lambda_1+2|h^1\xi|^2)/3$. Consequently
+\begin{equation}\label{eq:codimL}
+ |L|^2\le\tfrac13 f_\perp+o(t),\qquad
+ |\nabla G|^2\le\tfrac23 f_\perp+o(t).
+\end{equation}
+
+We compute $\Delta f$ in two ways. For the first we record
+\begin{equation}\label{eq:codimD}
+ \langle D,\Delta D\rangle=
+ 2qf-\sum_\nu\lambda_\nu|D^\nu|^2-6|L|^2+O(mf).
+\end{equation}
+To verify the coefficient, put
+$T_L=\sum_{\nu,\beta}\langle L_{\nu\beta},L_{\beta\nu}\rangle$.
+The term $-(\nabla G)h$ obtained by differentiating
+\eqref{eq:normsim} contributes $-|L|^2-T_L$.
+In the tangent curvature action of \eqref{eq:comm-general},
+each of the two slots contributes $-2|L|^2$ from the contraction
+of $h^\beta$ with $D^\nu$ in two tangent indices. The divergence
+of the normal curvature is
+\[
+ \sum_l \nabla_l R^\perp_{lk\nu\beta}
+   =L_{\nu\beta k}-L_{\beta\nu k}.
+\]
+It acts on $h^\beta$, giving $T_L-|L|^2$.
+These are all the double contractions.
+The other metric terms after the leading $2qf$ cost $O(kf)$
+because $D$ is trace free. Each remaining extrinsic product
+contains two $h$ and two $D$ factors. The two tangent edges before
+pairing with $D$ form a path, so we can pair each $h$ with a
+different $D$ over exactly one tangent index. Whether or not the
+pair also shares a normal index, the cost is at most
+$\sqrt m\,|D|$ by the operator norm of $h$ across that splitting.
+This proves \eqref{eq:codimD}. Thus by \eqref{eq:codimL},
+\[
+ \tfrac12\Delta f\ge\langle D,\Delta D\rangle
+ \ge f_1+2f_\perp-6|L|^2+o(t)\ge f_1+o(t).
+\]
+
+For the second computation we show $\Delta J=O(mt)$.
+Write $N^\nu=\sum_\beta[h^\beta,C_{\nu\beta}]$ for the cubic
+commutator term of \eqref{eq:normsim}. By duality and the
+commutator bound above, $|N|\le2\sqrt{mJ}$. The product rule gives
+\[
+ \begin{aligned}
+ \Delta C_{\nu\beta}
+  &=(2q-\lambda_\nu-\lambda_\beta)C_{\nu\beta}
+    +[N^\nu,h^\beta]+[h^\nu,N^\beta]\\
+  &\quad+2\sum_l[D^\nu_l,D^\beta_l],
+ \end{aligned}
+\]
+where $D_l^\nu=\nabla_l h^\nu$.
+Pair with $C$ and sum. The first line costs $O(J)$.
+The second line costs $O(mf)$ by the same two pairings between
+$h$ and $D$, using the two edges between adjacent $h$ and $D$
+in each trace of four matrix factors. Also
+$|\nabla C|^2\le16mf$ by the commutator bound. This proves the
+claim since $f=O(t)$ and $J\le8me$.
+
+Finally $\langle N^\nu,h^\nu\rangle
+=-\sum_\beta|C_{\nu\beta}|^2$. From $f=|G|^2-q+J$ and
+\eqref{eq:normsim},
+\[
+ \begin{aligned}
+ \tfrac12\Delta f
+ &=|\nabla G|^2+2\sum_\nu\lambda_\nu|D^\nu|^2+
+   2q|G|^2-2\tr G^3+O(mt)\\
+ &=|\nabla G|^2+2f_1-2t+2e+o(t)\\
+ &\le -\tfrac43 f_\perp-2e+o(t)
+ \end{aligned}
+\]
+by \eqref{eq:codimt} and \eqref{eq:codimL}.
+Comparing the two calculations yields
+$f_1+\tfrac43 f_\perp+2e=o(t)$, contradicting \eqref{eq:codimt}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allgap}]
+Take $0<c<1/2$ as in Proposition~\ref{prop:codimgap}.
+If $1<\alpha\le1+c/2$, then $\|\Theta\|_{\op}\ge c/2$
+everywhere. Hence $\chi\ge c^2/4$ and both bounds follow.
+For $\alpha\ge1+c/2$ the distance from $\alpha$ to the integers
+starting at two is at most $2/c$ times its distance to
+$\mathbb Z$. Theorem~\ref{thm:codim} proves the distance bound.
+Applying it with $L=2$ gives the first assertion when $\alpha<2$.
+\end{proof}
+
+\subsection{Sharp order from Clifford systems}\label{sec:codimsharp}
+
+Every integer $r\ge2$ occurs as a limit of $S/n$ from below,
+already in fixed codimension $r$. The examples are the focal
+manifolds $M_+$ of Ferus, Karcher and M\"unzner
+\cite[Sections 4.2 and 4.5]{FKM}. We compute the quantities in
+Theorem~\ref{thm:codim} to determine the order of its error.
+
+Take real symmetric matrices $P_1,\ldots,P_r$ on $\R^N$ with
+$P_aP_b+P_bP_a=2\delta_{ab}I$. For arbitrarily large $N$ one may
+use direct sums of the exterior algebra of $\R^r$, with $P_a$
+exterior multiplication by the $a$th basis vector plus its adjoint.
+Take a connected component of
+\[
+ M_+=\{x\in\mathbb S^{N-1}:\langle P_a x,x\rangle=0,\ 1\le a\le r\}.
+\]
+This set contains a unit scalar in one summand. The vectors $P_ax$
+are an orthonormal normal frame in the sphere, so $n=N-1-r$.
+The shape operator $A^a$ in direction $P_ax$ is the tangential
+compression of $-P_a$. Its trace vanishes, since $P_a$ is conjugate
+to $-P_a$ by any $P_b$ with $b\ne a$, and the diagonal entries on
+$x,P_1x,\ldots,P_rx$ all vanish.
+
+For fixed $a$ the $r-1$ vectors $P_aP_bx$, $b\ne a$, are
+orthonormal and tangent. Indeed a product of three distinct
+generators is skew-symmetric. Let $\Pi_a$ project onto their span.
+The normal component of $P_a v$ for tangent $v$ has squared length
+$|\Pi_a v|^2$, and its radial component vanishes. Thus
+\[
+ (A^a)^2=I-\Pi_a,\qquad S=r(n-r+1),\qquad
+ \Theta=\frac{rI-\sum_a\Pi_a}{r(n-r+1)}.
+\]
+The same calculation applies after any orthogonal change of the generators. The shape operators are therefore mutually orthogonal by polarization. All the ranges of $\Pi_a$ together span at most $\binom r2$
+dimensions. For $n>\binom r2$ we obtain
+\[
+ \|\Theta\|_{\op}=\frac{1}{n-r+1},\qquad
+ \frac1n\le\chi\le\frac{1}{n-r+1}.
+\]
+As $n\to\infty$ with $r$ fixed, $\operatorname{dist}(S/n,\mathbb Z)$
+equals $r(r-1)/n$ eventually. Its ratio to $\chi$ therefore tends
+to $r(r-1)$. In particular the power one of $\chi$ is sharp even
+in codimension two, and any admissible $C_L$ for $L\ge2$ satisfies
+\[
+ C_L\ge\lfloor L\rfloor(\lfloor L\rfloor-1).
+\]
+For $r=2$ one may take $P_1(u,v)=(u,-v)$ and $P_2(u,v)=(v,u)$
+on two equal Euclidean summands. This gives the Stiefel manifold
+of orthogonal two-frames scaled by $1/\sqrt2$, with
+$S=2n-2$ and $\chi=1/(n-1)$.
+
+\section{A determinant identity for local quantization in arbitrary codimension}
+\label{sec:localnormal}
+
+We prove Theorem~\ref{thm:localnormal}. We return to the notation of
+Section~\ref{sec:codim}, allowing a complete minimal immersion of
+any codimension with constant $n<S\le Ln$, and put $m=\|\Theta\|_{\op}$. Use the heat
+operator $P_s$ in the scaled metric as in Section~\ref{sec:localquant}.
+
+The obstacle in transferring the spectral argument to one ball is
+that even the first step contains $\Delta G$, a matrix whose trace
+vanishes but whose entries have no corresponding pointwise identity.
+We use the coefficients of a determinant instead. All the leading
+terms will be nonnegative, and the single trace $\tr G=1$ will
+suffice at every order.
+
+\subsection{Operator norms under heat averaging}
+
+For each $j$, let $b_j$ be the maximum of $\|F\|_{\op}^2$ over
+the matrix splittings of $H_j$ with at least one tangent index
+on each side, and put $M_j=\max_{0\le i\le j}b_i$. Thus
+$b_0=m\ge1/n$. We claim
+\begin{equation}\label{eq:localop}
+ P_v M_j(x)\le C_j(s-v)^{-j}P_s m(x)
+ \qquad (0\le v<s\le1).
+\end{equation}
+The bounds \eqref{eq:normaluniform} for fixed $j$ hold on complete
+immersions by the cutoff argument of Section~\ref{sec:localquant},
+as the pointwise commutation estimates used for
+\eqref{eq:normaluniform} are unchanged and $\operatorname{Ric}\ge-g$
+in the scaled metric.
+
+Here $|\cdot|_*$ denotes the trace norm. The commutation identities yield the following pointwise estimates.
+\begin{align}
+ |E_i|&\le C_i\sqrt{M_i},&
+ |E_i H_i^\top|_*&\le C_i M_i,\label{eq:localE}\\
+ |\nabla A_i|+|\nabla\tr A_i|&\le C_i\sqrt{M_{i+1}},&
+ |H_{i+1}-\pi H_{i+1}|&\le C_i\sqrt{M_i}.\label{eq:localgrad}
+\end{align}
+In the second expression of \eqref{eq:localE}, the normal index
+is the row index. In \eqref{eq:localgrad}, $\pi$ is any permutation
+of the tangent slots. Indeed, any proper contraction between
+orders at most $i$ costs at most $C_i\sqrt{M_i}$ by using the
+operator norm on one factor and the Hilbert--Schmidt norm on
+the other. The same bound holds for $K_{a,b}$, $a<b\le i$,
+by using the operator norm on $H_b$. Put the normal index of
+$H_b$ with the shared slots in the trace convention and with the
+unshared slots in the free convention. This proves both gradient
+estimates, including the separate estimate on the trace.
+The curvature commutations proving the permutation bound in
+Section~\ref{sec:codim} contain a proper contraction of lower
+orders or a metric term of size $O_i(n^{-1/2})$.
+For $E_i$ use the path and double contractions from the same
+section and the normalized trace bound obtained by permutation.
+Pairing with $F H_i$ for any normal multiplier $\|F\|_{\op}\le1$
+permits two disjoint contractions exactly as in
+\eqref{eq:normerror}, now pointwise. This gives the trace norm
+by duality, also at $i=0$ where only paths occur.
+
+We give the heat comparison in detail. For splittings $F_i$ put
+$Z_i=F_i^\top F_i$. The estimates above and the product rule give
+\begin{equation}\label{eq:opproduct}
+ \Delta Z_i=2\sum_l(\nabla_lF_i)^\top\nabla_lF_i+Y_i,
+ \qquad \|Y_i\|_{\op}\le C_i M_i .
+\end{equation}
+For the error term use $\|F_i\|_{\op}|E_i|\le C_i M_i$.
+The action of $(i+1)qI-G$ on either side costs at most
+$(i+2)\|F_i\|_{\op}^2$ for each product.
+
+For a finite family of self-adjoint matrices on metric
+bundles, use their direct sum $\mathcal Z$ and write
+\[
+ U_\tau=\tau^{-1}\log\tr\exp(\tau\mathcal Z),\qquad
+ W_\tau=\frac{\exp(\tau\mathcal Z)}{\tr\exp(\tau\mathcal Z)}
+ \quad(\tau>0).
+\]
+For $R$ the total rank and $B$ the largest eigenvalue of
+$\mathcal Z$,
+\[
+ B\le U_\tau\le B+\tau^{-1}\log R,\qquad
+ \tr(W_\tau\mathcal Z)\ge B-\tau^{-1}\log R.
+\]
+The latter estimate follows from the entropy bound for the
+eigenvalues of $W_\tau$. The function defining $U_\tau$ is convex
+with differential $W_\tau$. In a diagonal frame the diagonal
+part of its Hessian is $\tau$ times a weighted variance, and the
+off-diagonal coefficients are the nonnegative divided differences
+of the exponential divided by its trace. Thus for a time variable $u$,
+\[
+ (\partial_u+\Delta)U_\tau
+ \ge\tr\big(W_\tau(\partial_u+\Delta)\mathcal Z\big).
+\]
+One can take the spatial second derivatives in parallel frames
+along geodesics. We apply \eqref{eq:dynkinlocal} before letting
+$\tau\to\infty$, so all derivative bounds needed for smooth
+testing may depend on the fixed immersion and on $\tau$.
+At order zero take the single matrix $\Theta$. By
+\eqref{eq:opproduct}, $\Delta U_\tau\ge-C m\ge-C U_\tau$,
+which proves \eqref{eq:localop} for $j=0$ upon applying the heat
+identity to $e^{Cu}U_\tau$.
+
+Suppose $j\ge1$. Use the family of splittings of $H_j$ with
+the last derivative in the rows and at least one more tangent
+slot in the rows. Keep at least one tangent slot in the columns.
+Each has a corresponding splitting of $H_{j-1}$ with the same
+columns. Denote the maximum of $\|Z_j\|_{\op}$ in this family
+by $b'_j$. By transposition and \eqref{eq:localgrad},
+\[
+ M_j\le 2b'_j+C_j M_{j-1}.
+\]
+Fix $w=(v+s)/2$, $\phi(u)=(w-u)/(w-v)$ on $[v,w]$, and
+$D=C'_j/(s-v)$ with $C'_j$ sufficiently large. Use the family
+$\phi Z_j+D Z_{j-1}$. As the derivative in the rows gives
+$\sum_l(\nabla_l F_{j-1})^\top\nabla_l F_{j-1}=Z_j$,
+each block satisfies
+\[
+ (\partial_u+\Delta)(\phi Z_j+D Z_{j-1})
+ \ge D Z_j-C_j\big(\phi M_j+D M_{j-1}\big)I .
+\]
+For the maximum $B$ of the block eigenvalues we have
+$\phi M_j\le2B+C_j M_{j-1}$. Moreover,
+\[
+ \tr\big(W_\tau\operatorname{diag}(Z_j)\big)
+ \ge B-\tau^{-1}\log R-D M_{j-1},
+\]
+since $0\le\phi\le1$. Hence
+\[
+ (\partial_u+\Delta)U_\tau
+ \ge (D-2C_j)B-C''_jD^2M_{j-1}-D\tau^{-1}\log R .
+\]
+For $D\ge2C_j+1$ we may drop the first term.
+At $w$ the largest eigenvalue is at most $D M_{j-1}$ and at $v$
+it is at least $b'_j$. Integrate from $v$ to $w$ with
+\eqref{eq:dynkinlocal} and take $\tau\to\infty$. This yields
+\[
+ P_v b'_j(x)\le D P_w M_{j-1}(x)
+     +C''_jD^2\int_v^w P_u M_{j-1}(x)\,du .
+\]
+Since $s-u\ge(s-v)/2$ throughout, induction proves
+\eqref{eq:localop}.
+
+\subsection{Nonnegative coefficients of the normal determinant}
+
+We use the formal series
+\[
+ B(z)=I+\sum_{l\ge1}\frac{z^l}{l!}A_{l-1},\qquad
+ \det B(z)=\sum_{r\ge0}\frac{z^r}{r!}T_r .
+\]
+Then $T_0=T_1=1$ and $T_r\ge0$. For any fixed coefficient we
+may truncate the matrix polynomial at that order. Write each
+positive semidefinite coefficient as a sum of rank-one matrices
+and apply Cauchy--Binet to the Gram matrix formed from their
+vectors and an orthonormal basis for the constant term. Each
+minor contributes a square times a nonnegative monomial.
+
+With $\mathcal D=\Delta/2$ the recurrence for $A_i$ gives
+\[
+ \mathcal D B=(1+qz)B'-\tfrac12(GB+BG)+\mathcal E(z).
+\]
+The constant coefficient cancels since $A_0=G$.
+By \eqref{eq:localE}, the trace norm of the coefficient of $z^l$
+in $\mathcal E$ is at most $C_l M_{l-1}$ for $l\ge1$.
+Apply the differential of the determinant at $B$ to this identity.
+The first two terms yield
+$(1+qz)(\det B)'-(\tr G)\det B$.
+The chain rule thus gives, for $r\ge1$,
+\begin{equation}\label{eq:detheat}
+ \mathcal D T_r=T_{r+1}+(rq-1)T_r+R_r,\qquad
+ |R_r|\le C_r M_{r-1}.
+\end{equation}
+To verify the dimension independence of the remainder, use
+$\det(I+X)=\exp(\tr\log(I+X))$ formally with $X=B-I$.
+Each coefficient is a fixed polynomial in traces of words in
+the $A_i$, with total weight $r$ when $A_i$ has weight $i+1$.
+All undifferentiated factors have bounded trace norm by
+\eqref{eq:normaluniform}. Any term with one error insertion
+is bounded by its trace norm times a constant. The Hessian
+in the chain rule inserts two gradients of weights $l,l'$ with
+$l+l'\le r$. In a trace of length one use the trace gradient
+in \eqref{eq:localgrad}. In every longer trace use
+Hilbert--Schmidt norms for the two gradients if they occur together,
+or for a gradient and one other factor if they occur separately.
+Cauchy--Schwarz in the derivative index bounds these terms by
+$C_r\sqrt{M_lM_{l'}}\le C_r M_{r-1}$. This proves
+\eqref{eq:detheat}. For example the first nontrivial coefficient
+is $T_2=|H_1|^2+1-\tr G^2=1-q+J$, so that $R_1=-J$ in the
+notation of Section~\ref{sec:codimgap}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:localnormal}]
+Take $s\le1$ and $a=\lfloor\alpha\rfloor$. Set $y_r(v)=P_v T_r(x)$.
+The heat identity and \eqref{eq:detheat} give
+\[
+ y_{r+1}=(\tfrac12\partial_v+1-rq)y_r-P_v R_r(x).
+\]
+Integrate the iteration from $y_1=1$ to $y_{a+2}$ against
+$s^{-1}\psi(v/s)$, where $\psi$ is a nonnegative smooth function
+supported in $(0,1/2)$ with integral one. By \eqref{eq:localop},
+$|P_v R_r(x)|\le C_r s^{-(r-1)}P_s m(x)$ on the support.
+Each such term receives at most $a+1-r$ derivatives, transferred
+to the test function by integration by parts. Since $T_{a+2}\ge0$,
+\[
+ \prod_{i=1}^{a+1}(1-iq)\ge -C_L s^{-a}P_s m(x).
+\]
+The product is nonpositive. Its absolute value is at least
+$c_L\operatorname{dist}(\alpha,\mathbb Z)$, since the last two
+factors contribute $(\alpha-a)(a+1-\alpha)/\alpha^2$ in absolute
+value and all earlier factors are bounded below in terms of $L$.
+Proposition~\ref{prop:codimgap} and \eqref{eq:localop} at $j=0$ and $v=0$
+bound $P_s m(x)$ from below by a positive constant when $\alpha$
+is sufficiently close to one. This excludes the integer one after
+adjusting $C_L$. The semigroup property treats $s>1$.
+
+On the stated ball $S\Theta\le K I$, so $\alpha\le K$ by taking
+traces. As $1/n\le m\le1$, the heat tail estimate in the proof
+of Corollary~\ref{cor:ball} gives $P_s m(x)\le C_r K/S$ at its
+center for a fixed $s=s(r)>0$. Multiplication by $n$ completes
+the proof.
+\end{proof}
+
+\section{Reduction to codimension two near the second integer}
+\label{sec:reductiontwo}
+
+We first prove reduction near $2n$. In this case the first
+normal space already supplies every normal direction and
+its dimension is determined. The next section treats arbitrary
+integers using higher derivatives.
+
+\begin{theorem}\label{thm:reductiontwo}
+There exists an absolute $\delta>0$ with the following property.
+Let a complete connected minimal immersion in the unit sphere
+have constant $S>n$. Assume
+\[
+ \|\Theta\|_{\op}\le\delta\quad\text{everywhere},\qquad
+ S\le(2+\delta)n .
+\]
+Then the image lies in a totally geodesic $\mathbb S^{n+2}$,
+and the first normal space has dimension two everywhere.
+Writing $\mu=\sup_M\|\Theta\|_{\op}$, the two nonzero
+eigenvalues of $G$ satisfy
+\[
+ |\alpha-2|+\sup_M\left(
+ |\nabla h|^2+\sum_{a=1}^2(\lambda_a-1/2)^2\right)\le C\mu.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:localnormal}, $|\alpha-2|\le C\mu$ for
+small enough $\delta$. The scaled Ricci curvature is bounded
+below by $(q-k-\mu)g$, so $M$ is compact by Bonnet--Myers.
+We may arrange the eigenvalues in decreasing order, appending
+zeros by a totally geodesic inclusion if necessary. Use
+$f=|H_1|^2$, $J=\sum_{\nu,\beta}|[h^\nu,h^\beta]|^2$
+as in Section~\ref{sec:codimgap}.
+
+We first distinguish the possible spectra at a point.
+The first determinant coefficients are
+\[
+ T_2=f+1-\tr G^2=1-q+J,\qquad
+ T_3=\tr A_2+3\tr((I-G)A_1)+6e_3(G),
+\]
+where $e_3$ is the third elementary symmetric polynomial.
+By \eqref{eq:localop}, $M_1\le C\mu$. The commutator
+calculation for $\Delta J$ in Section~\ref{sec:codimgap} gives
+$|\Delta J|\le C(J+\mu f)\le C\mu$, using $J\le4\mu$
+and the uniform bound on $f$. Applying \eqref{eq:detheat} at
+$r=2$ yields
+\[
+ 3(1-\lambda_1) f+6 e_3(G)\le T_3\le C\mu.
+\]
+Since $f=\tr G^2-q+J\ge0$, we have
+$\lambda_1\ge\tr G^2\ge 1/2-C\mu$.
+If $\lambda_1\ge 4/5$, then $f\ge\lambda_1^2-q$
+is bounded below by an absolute positive constant, giving
+$1-\lambda_1\le C\mu$. Otherwise $f\le C\mu$. In that case
+$\sum_{a>1}\lambda_a>1/5$, and
+\[
+ 2e_3(G)\ge
+ \lambda_1\left((1-\lambda_1)^2-\sum_{a>1}\lambda_a^2\right)
+ \ge\lambda_1(1-\lambda_1)\sum_{a>2}\lambda_a .
+\]
+It follows that $\sum_{a>2}\lambda_a\le C\mu$ and hence
+$\sum_{a=1}^2(\lambda_a-1/2)^2\le C\mu$ from $\tr G^2=q+O(\mu)$.
+The two alternatives are disjoint and separated, so by
+connectedness a single alternative holds throughout $M$.
+
+Let $l=1$ or $2$ be the number of large eigenvalues, and write
+$a\le l$ and $b>l$ for the two index ranges. Put
+$e=\sum_{b>l}\lambda_b$ and $f_w=\sum_{b>l}|D^b|^2$, where
+$D=H_1$ and we diagonalize $G$ at the point. The function $e$ is
+smooth by separation. The spectral derivative formula gives
+\[
+ \tfrac12\Delta e=
+ f_w+qe-\sum_{b>l}\lambda_b^2
+ -\sum_{b>l,\nu}|[h^b,h^\nu]|^2
+ -\sum_{a\le l<b}\frac{|\nabla G_{ab}|^2}{\lambda_a-\lambda_b}.
+\]
+Indeed the derivative of the small spectral projection in a
+mixed entry is $\nabla G_{ab}/(\lambda_b-\lambda_a)$, by
+differentiating its commutation with $G$. Its two diagonal
+blocks have zero derivative by idempotence. The first four
+terms follow from \eqref{eq:normsim}.
+
+Write $\nabla G_{ab}=L_{ab}+L_{ba}$ as in
+Section~\ref{sec:codimgap}. For the first term, full symmetry
+of $D^b$ gives
+\[
+ \sum_{a\le l<b}\frac{|L_{ab}|^2}{\lambda_a-\lambda_b}
+ \le \left(\frac{l}{3}+C\mu\right)f_w
+\]
+by $|L_{ab}|^2\le (\lambda_a+2\mu)|D^b|^2/3$.
+For the other term use the operator norm of the splitting of
+$D$ with two tangent indices in the columns and the remaining
+tangent and normal indices in the rows. This gives
+\[
+ \sum_{a\le l<b}|L_{ba}|^2\le M_1\sum_{b>l}|h^b|^2\le C\mu e.
+\]
+In particular the error is proportional to $e$ even when $f$
+is bounded away from zero. The commutator sum costs at most
+$4\mu e$. Combining the estimates with
+$|X+Y|^2\le(6/5)|X|^2+6|Y|^2$ gives
+\[
+ \tfrac12\Delta e\ge (1/5-C\mu)f_w+(q-C\mu)e .
+\]
+Compactness forces $e=f_w=0$.
+
+The first normal space, the span of the values of $h$, now has
+constant rank $l$. It is parallel in the normal bundle since all
+values of $\nabla h$ lie in it. The subbundle of the trivial
+Euclidean bundle spanned by the position vector, the tangent
+bundle and this first normal space is therefore parallel for
+the Euclidean connection, by the Gauss and Weingarten formulas.
+It is a fixed subspace of dimension $n+1+l$. For $l=1$ this
+would give a hypersurface with stable rank at least $1/\mu$
+everywhere and $\alpha=2+O(\mu)$, contrary to
+Theorem~\ref{thm:main} for sufficiently small $\delta$.
+Thus $l=2$, proving all assertions.
+\end{proof}
+
+\section{A sharp codimension bound at every integer}
+\label{sec:allreduction}
+
+We prove Theorem~\ref{thm:allreduction}. Sharpness follows from
+the examples of Section~\ref{sec:codimsharp}, since their shape
+operators are orthogonal and nonzero. At higher integers we allow
+higher derivatives to supply additional normal directions.
+We use the degree of the determinant from
+Section~\ref{sec:localnormal} to find a uniform spectral gap
+for all these directions together.
+
+\subsection{Separation of the normal spaces}
+
+By Theorem~\ref{thm:localnormal} we have $a\ge2$ and
+$|q-1/a|\le C_L\mu$ when $\delta_L$ is small. Constants below
+may depend on $L$. The manifold is compact by the scaled Ricci
+bound $(q-k-\mu)g$. By \eqref{eq:localop}, $M_i\le C_i\mu$
+everywhere. We claim the pointwise bounds
+\begin{equation}\label{eq:detcoefflimit}
+ T_a\ge c_L>0,\qquad 0\le T_r\le C_L\mu\quad(a<r\le2a).
+\end{equation}
+Indeed for $y_r(v)=P_vT_r(x)$ the test function argument in
+Theorem~\ref{thm:localnormal} with $s=1$ gives
+\[
+ \int\psi(v)y_r(v)\,dv=\prod_{i=1}^{r-1}(1-iq)+O_L(\mu)
+ \quad(1\le r\le2a).
+\]
+Each $T_r$ is bounded by the trace polynomial formula.
+Since $y_r'\ge-C_L(y_r+\mu)$ by \eqref{eq:detheat} and
+positivity, the estimates for $r>a$ follow by comparison
+with the value at zero. At order $a$ the recurrence now gives
+$|y_a'|\le C_L\mu$, proving the remaining estimate.
+
+Choose a number $0<\varepsilon<1$ to be fixed in terms of $L$,
+and put
+\[
+ B_\varepsilon=\sum_{i=0}^{a-1}\varepsilon^i A_i.
+\]
+We show that at every point some $1\le l\le a$ satisfies
+\begin{equation}\label{eq:Bsplit}
+ \beta_l\ge c_{L,\varepsilon},\qquad
+ \sum_{b>l}\beta_b\le C_{L,\varepsilon}\mu,
+\end{equation}
+where $\beta_b$ are the eigenvalues of $B_\varepsilon$ in
+decreasing order.
+At a point take a list of vectors $u_j$ of weights
+$d_j\in\{1,\ldots,a\}$ with
+$\sum_{d_j=d}u_j u_j^\top=A_{d-1}/d!$.
+For any subset $I$ of this list let $V_I$ be the squared
+volume of its parallelepiped and $d(I)=\sum_{j\in I}d_j$.
+By Cauchy--Binet
+\[
+ \sum_{d(I)=a}V_I=T_a/a!,\qquad
+ \sum_{d(I)=r}V_I\le T_r/r!\quad(r>a),
+\]
+where the inequality allows for the omitted higher weights.
+Some $l$ thus satisfies
+\[
+ \sum_{d(I)=a,\ |I|=l}V_I\ge c_L .
+\]
+Each such $I$ with $V_I>0$ spans an $l$-plane $W_I$.
+Adjoining one vector gives
+\[
+ V_I\tr(\Pi_{W_I^\perp}B_\varepsilon)
+ =\sum_{j\notin I}\varepsilon^{d_j-1}d_j!\,V_{I\cup\{j\}} .
+\]
+The trace is at least the sum of the eigenvalues past $l$.
+Summing on $I$, each extended set occurs at most $l+1$ times,
+and its weight is between $a+1$ and $2a$.
+This proves the tail estimate. Also
+$e_l(B_\varepsilon)\ge c_{L,\varepsilon}$
+by the same volume formula, while
+$e_l(B_\varepsilon)\le(\tr B_\varepsilon)^{l-1}\sum_{b\ge l}\beta_b$.
+Together these prove \eqref{eq:Bsplit}.
+For small enough $\mu$ the two spectral ranges are separated,
+so the rank $l$ is constant by connectedness.
+
+\subsection{Vanishing of the small spectral part}
+
+Let $P$ be the small spectral projection of $B_\varepsilon$ and set
+\[
+ e_i=|P H_i|^2,\quad
+ e=\tr(P B_\varepsilon)=\sum_{i=0}^{a-1}\varepsilon^i e_i,
+ \qquad F=\sum_{i=0}^{a-1}\varepsilon^i e_{i+1}.
+\]
+The projections act on normal indices. At a point in a
+diagonal frame, use $b>l$ for small directions and $c\le l$
+for large ones. As in Section~\ref{sec:reductiontwo},
+\begin{equation}\label{eq:etail}
+ \tfrac12\Delta e=\tr(P\mathcal D B_\varepsilon)
+       -\sum_{c\le l<b}\frac{|\nabla (B_\varepsilon)_{cb}|^2}
+                                     {\beta_c-\beta_b}.
+\end{equation}
+The expansion of $E_i$ gives
+\[
+ |P E_i|\le C_L\sum_{j=0}^i\sqrt{e_j}\quad(i\ge1),\qquad
+ |P E_0|\le C_L\sqrt{\mu e_0}.
+\]
+The free normal index belongs to a single factor, projected before
+contracting. All others are bounded, and metric traces come
+with normalized metrics. At order zero a path permits a tangent
+contraction using the operator norm of an unprojected copy of $h$.
+Also $\tr(PGB_\varepsilon)\le e_0 e$ since $P$ commutes
+with $B_\varepsilon$ and $\tr(PG)=e_0$.
+Since $\sum_{i=1}^{a-1}\varepsilon^i\sum_{j\le i}e_j
+\le C_L\varepsilon(e+F)$, the recurrence for $A_i$ gives
+\begin{equation}\label{eq:epositive}
+ \tr(P\mathcal D B_\varepsilon)\ge
+ F+qe-e^2-C_L\sqrt\mu\, e-C_L\varepsilon(e+F).
+\end{equation}
+Here $C_L$ is independent of $\varepsilon$.
+
+To bound the spectral derivative, write its numerator before
+squaring as $X_{cb}+Y_{cb}$ with
+\[
+ X_{cb}=\sum_{i=0}^{a-1}\varepsilon^i H_i^c:H_{i+1}^b,\qquad
+ Y_{cb}=\sum_{i=0}^{a-1}\varepsilon^i H_i^b:H_{i+1}^c.
+\]
+The colon contracts all tangent slots except the last derivative.
+The operator norm of the splitting of $H_{i+1}$ with the free
+derivative and the normal index in the rows gives
+$\sum_{c,b}|Y_{cb}|^2\le C_L\mu e$.
+
+We claim that, for fixed $\varepsilon$ as $\mu\to0$,
+\begin{equation}\label{eq:tailsym}
+ \sum_{c,b}|X_{cb}|^2/\beta_c
+ \le \big(\tfrac12+o(1)\big)F+o(1)e .
+\end{equation}
+Test the left side in square root against tangent vectors
+$\xi_{cb}$ with $\sum_{c,b}|\xi_{cb}|^2=1$. Put
+\[
+ Z_{ib}=\sum_{c\le l}\frac{H_i^c\otimes\xi_{cb}}{\sqrt{\beta_c}}.
+\]
+Diagonalization gives $\sum_{i,b}\varepsilon^i|Z_{ib}|^2=1$.
+Let $\sigma$ swap the last two tangent slots and let
+$Q=(1+\sigma)/2$. Then
+\[
+ \sum_{i,b}\varepsilon^i|QZ_{ib}|^2
+ =\tfrac12+\tfrac12\sum_{i,b}\varepsilon^i
+                    \langle Z_{ib},\sigma Z_{ib}\rangle
+ \le \tfrac12+C_{L,\varepsilon}\mu.
+\]
+Indeed in each cross product one tangent vector contracts with
+each of the two $H_i$ factors. Both operator norms are at most
+$C_L\sqrt\mu$, and there are at most $a$ large directions.
+
+On the other side of the pairing,
+\[
+ \sum_{i,b}\varepsilon^i |(I-Q)H_{i+1}^b|^2
+ \le C_{L,\varepsilon}\mu e .
+\]
+At $i=0$ this is Codazzi. For $i\ge1$ the difference is half
+the curvature commutator on $H_{i-1}$. Its tangent action is
+bounded by $C_L\sqrt{\mu e_{i-1}}$ in the projected tensor norm. The metric part costs $O(k\sqrt n)$ and the shape part contains
+a tangent contraction with $h$. For the normal action, the
+curvature terms are products of $P h$, $h$ and $H_{i-1}$.
+Contract $P h$ and $h$ on the common tangent slot first, at cost
+$\sqrt{\mu e_0}$, and then use the bounded norm of $H_{i-1}$.
+These estimates give the displayed bound.
+Consequently
+\[
+ \left|\sum_{c,b}\frac{\langle X_{cb},\xi_{cb}\rangle}
+                              {\sqrt{\beta_c}}\right|
+ =\left|\sum_{i,b}\varepsilon^i\langle H_{i+1}^b,Z_{ib}\rangle\right|
+ \le \sqrt{(1/2+C_{L,\varepsilon}\mu)F}
+          +C_{L,\varepsilon}\sqrt{\mu e},
+\]
+which proves \eqref{eq:tailsym}. Since
+$\beta_c-\beta_b=(1+o(1))\beta_c$ uniformly, the last sum in
+\eqref{eq:etail} is at most $(1/2+o(1))F+o(1)e$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:allreduction}]
+Choose $\varepsilon$ small in terms of $L$ in
+\eqref{eq:epositive}, then choose $\delta_L$ small in terms
+of $L,\varepsilon$. As $q\ge1/L$ and $e\le C_{L,\varepsilon}\mu$,
+we obtain
+$\Delta e\ge F/2+e/L$.
+Integration gives $e=F=0$. The image of $B_\varepsilon$
+is now the rank $l$ span of the values through $H_{a-1}$,
+and $H_a$ also takes values there. Differentiating local spanning
+sections shows that this subbundle is parallel. The Euclidean
+argument of Section~\ref{sec:reductiontwo} gives the claimed
+totally geodesic sphere.
+\end{proof}
+
+\section{Uniform growth of the higher codimension constants}
+\label{sec:normalgrowth}
+
+\begin{theorem}\label{thm:normalgrowth}
+In Theorems~\ref{thm:allgap}, \ref{thm:localnormal}
+and \ref{thm:codim} one may take
+\[
+ C_L=\exp\!\big(C L\log(2L)\big)
+\]
+for an absolute constant $C$. In Theorem~\ref{thm:allreduction}
+one may take $\delta_L=\exp(-C L\log(2L))$.
+\end{theorem}
+
+We give the details of the growth estimate. In this section write
+$\mathcal P(j)$ for any fixed polynomial upper bound in $j+2$
+with positive absolute coefficients. It may change from line to
+line. Such bounds are independent of the parameters $B,K$ in
+the weights below, unless explicitly stated otherwise.
+
+\subsection{Fourth norms with factorial weights}
+
+Put $\eta=\sqrt\chi$, and write
+\[
+ U_i=c_0^i(i!)^A,\qquad N_i=K^i(i!)^B,
+ \qquad B\ge A,\quad K\ge c_0.
+\]
+For suitable absolute $c_0,A$ we have $\sup|H_i|\le U_i$
+in arbitrary codimension. The proof of \eqref{eq:growth-hs}
+applies with a change of the initial bound for $H_1$.
+Indeed \eqref{eq:normsim} gives $|H_1|^2\le5$, and the commutation
+formula has just one additional normal slot. Differentiating the
+cubic terms in \eqref{eq:normsim} gives the same multinomial
+bound for orders adding to $i$. Multiplication by $c_0^i$
+preserves the factorial comparison at every step.
+
+For $j\ge1$ let $P_j^*$ be the maximum $L^2$ norm of a permutation
+error of $H_j$ and $R_j^*=\|[\nabla,\nabla]H_{j-1}\|$,
+including the two free derivative indices. We shall prove
+\begin{equation}\label{eq:normaluniformweights}
+ \mathcal G_j\le N_j^2\eta,\qquad
+ \max_{a<j}\frac{\|K_{a,j}\|}{N_a}\le C_*N_j\eta,\qquad
+ \|E_j\|\le C_*\mathcal P(j)N_j\eta
+\end{equation}
+with fixed $C_*,B,K$. Both normal conventions are included.
+
+Assume \eqref{eq:normaluniformweights} below $j$. At order zero
+use $\mathcal G_0=\eta$ and $\|E_0\|\le C\eta$. As in
+Section~\ref{sec:quartic-growth}, the inequality
+\[
+ \binom{i}{a,b,c}N_aN_bN_c\le N_i
+ \qquad(a+b+c=i)
+\]
+absorbs the multiplicities from every differentiated cubic
+term. The number of choices of derivative orders, commutation
+steps and slots is polynomial. The proper contractions in the
+permutation and commutator estimates all have lower orders.
+Thus
+\begin{equation}\label{eq:normalpermutationweights}
+ P_j^*+R_j^*\le\mathcal P(j)N_{j-1}\eta .
+\end{equation}
+For $P_j^*$ an adjacent interchange has total order $j-2$ and
+there are at most $(j+2)^2$ interchanges. For $R_j^*$ the total
+order is $j-1$. The metric terms use $k\sqrt n\le\eta$.
+
+Write $X=\mathcal G_j/(N_j^2\eta)$ and $D=1+\sqrt X$. We first
+show, in the inner induction of Lemma~\ref{lem:normalfull},
+\begin{equation}\label{eq:normalKweights}
+ \|K_{a,j}\|\le C_* N_aN_j\eta D\qquad (a<j).
+\end{equation}
+A proper contraction of orders $b,c\le j$ costs at most
+$N_bN_c\eta$ times one factor $\sqrt X$ for each occurrence of
+order $j$. Use the canonical placement of the slots in the proof
+of Lemma~\ref{lem:normalfull}. Write $Y$ for the norm of that
+contraction divided by $N_a N_j\eta$. The passage to other slots
+costs at most
+\[
+ \frac{U_a P_j^*}{N_aN_j\eta}
+ \le\frac{\mathcal P(j)}{Kj^B}.
+\]
+
+Divide the two integrations by parts by $(N_a N_j\eta)^2$.
+The products estimated by two proper contractions contribute
+at most $C D^2$ in total, with $C$ absolute. In fact their
+weight ratios are one or
+\[
+ \frac{N_{a+1}N_{j-1}}{N_aN_j}
+     =\left(\frac{a+1}{j}\right)^B\le1.
+\]
+There are at most two occurrences of order $j$ and the number
+of products is absolute. The commutator contribution is at most
+$\mathcal P(j)/(K^2j^{2B})$ by
+\eqref{eq:normalpermutationweights} and the factor $N_a N_{j-1}\eta$
+from the other contraction.
+
+For $a>0$ the terms with a divergence on $H_a$ have bound
+\[
+ C_*\mathcal P(j)\left(
+ \frac{N_{a-1}N_{j-1}}{N_aN_j}\,Y+
+ \frac{N_{a-1}N_{j-1}}{N_a N_j}\,D\right).
+\]
+Indeed the first divergence pairs with $H_{j-1}$ at cost at most
+$C_*\mathcal P(j) N_{a-1}N_{j-1}\eta$, using the lower-order
+contraction and $\|E_{a-1}\| U_{j-1}$. The second pairs with
+$H_j$ at cost $C_*\mathcal P(j)N_{a-1}N_j\eta D$ by the inner
+induction and $\|E_{a-1}\| U_j$. The other pair in this term costs
+$N_aN_{j-1}\eta$. The leading normal multiplier has the form
+$aqI-G$ and introduces only a factor $a+1$. For $a=0$ both
+divergences vanish.
+
+Consequently, taking $B$ larger than the degrees of the fixed
+polynomials and $K$ large enough depending on $C_*$, we have
+$Y^2\le C D^2+Y+D+1$ with an absolute $C$. The permutation cost
+is at most one. Thus $C_*$ may first be fixed so large that the
+right side of \eqref{eq:normalKweights} can in fact be divided
+by two. This closes the inner induction.
+
+The expansion used for \eqref{eq:normpre} now gives
+\[
+ \|E_j\|\le \tfrac12 C_*\mathcal P(j)N_j\eta D .
+\]
+The polynomial here can be fixed before the induction. It counts
+the commutator choices and order triples, including the trace
+estimate \eqref{eq:normalpermutationweights}. Proper contractions
+in the expansion have at most one factor of order $j$. The only
+full contractions use $K_{0,c}$ with $c\le j$, so this estimate
+uses \eqref{eq:normalKweights} but no preceding error estimate
+for an $E_i$. For a path in which an end is contracted against
+the middle factor, the remaining factor has bound $U_i\le N_i$.
+
+In the final Gram step of \eqref{eq:normalop} the bound on $Y_i$
+can be written
+\[
+ |Y_i|\le C(i+2)|Z_i|+2U_i|E_i|.
+\]
+The multiplier in $Z_j+D'Z_{j-1}$ can be taken proportional
+to $j+2$. Including the permutation error $2U_jP_j^*$ yields
+\[
+ \mathcal G_j\le \mathcal P(j)\big(
+ \mathcal G_{j-1}+U_j\|E_j\|+
+ U_{j-1}\|E_{j-1}\|+U_jP_j^*\big).
+\]
+After division,
+\[
+ X\le C_*\mathcal P(j)\left(
+ (K^2j^{2B})^{-1}+(c_0/K)^j(1+\sqrt X)\right).
+\]
+
+Increase $B$ once to dominate all polynomial degrees, then $K$
+to force $X\le1$. Now $D\le2$, which proves
+\eqref{eq:normaluniformweights} with the stated constants.
+
+The pairings in \eqref{eq:normerror} hence cost at most
+$\exp(Cj\log(2j))\chi$ for $\|F\|_{\op}\le1$ and $j\ge1$.
+Indeed the sum of all orders in a product is $2j$, and the
+same multinomial calculation applies. For the gradient of $A_j$
+use $K_{j,j+1}$. Iterating \eqref{eq:spectest} only multiplies
+the test function by $z-iq$ at step $i$, a cost at most $i+2$
+in $C^1$. The resulting sum of errors through order $j$ is bounded
+by $\exp(Cj\log(2j))\chi\|f\|_{C^1}$. On the support of $\psi_m$
+each factor of $P_{m-1}$ is at least $1/(4L)$, and the same bound
+holds for $(m+1)q-z$. The cutoff derivatives cost $O(L)$.
+Thus the reciprocal tests at $m\le\lceil L\rceil$ have $C^1$ norm
+at most $\exp(CL\log(2L))$. The counting and rounding arguments
+lose only polynomial factors. This proves the asserted growth for
+Theorems~\ref{thm:codim} and \ref{thm:allgap}.
+
+\subsection{The local comparison at growing orders}
+
+In Section~\ref{sec:localnormal} normalize each splitting at order
+$i$ by $N_i$. Thus $\widetilde Z_i=Z_i/N_i^2$ and
+$\widetilde M_j=\max_{i\le j} b_i/N_i^2$ in the notation there.
+We may enlarge $B,K$ further. By the same multinomial comparison
+for each contraction in \eqref{eq:localE} and
+\eqref{eq:localgrad},
+\[
+ \begin{aligned}
+ |E_i|&\le \mathcal P(i)N_i\sqrt{\widetilde M_i},&
+ |E_i H_i^\top|_*&\le\mathcal P(i)N_i^2\widetilde M_i,\\
+ |\nabla A_i|+|\nabla\tr A_i|
+    &\le C N_iN_{i+1}\sqrt{\widetilde M_{i+1}},&
+ |H_{i+1}-\pi H_{i+1}|
+    &\le\mathcal P(i)N_i\sqrt{\widetilde M_i}.
+ \end{aligned}
+\]
+For the trace norm, a factor is bounded in operator norm by
+$N_l\sqrt{\widetilde M_i}$ for a nonempty proper tangent
+splitting at order $l\le i$, and otherwise in Hilbert--Schmidt
+norm by $N_l$. Use this saving on one member of each of the
+two disjoint pairs. Hence in \eqref{eq:opproduct} the error
+after normalization is bounded by $\mathcal P(i)\widetilde M_i$.
+
+In the comparison from $v$ to $w$ use
+\[
+ w=v+\frac{s-v}{j+1},\qquad D'=(s-v)^{-1},\qquad
+ \phi(u)=\frac{w-u}{w-v}
+\]
+and the blocks $\phi\widetilde Z_j+D'\widetilde Z_{j-1}$.
+The derivative sum for $\widetilde Z_{j-1}$ is
+$K^2j^{2B}\widetilde Z_j$. Thus the coefficient of
+$\widetilde Z_j$ in the lower bound for the evolution of each
+block is at least $(2K^2j^{2B}-j-1)D'$, before the errors
+$\mathcal P(j)(\phi\widetilde M_j+D'\widetilde M_{j-1})I$.
+If $B_0$ is the largest block eigenvalue, transposition and
+permutation as before give
+$\phi\widetilde M_j\le2B_0+\mathcal P(j)\widetilde M_{j-1}$.
+Choose $B,K$ so that the positive coefficient absorbs this
+multiple of $B_0$ in the entropy comparison. After taking the
+limit in $\tau$ we obtain, with a fixed polynomial $P$,
+\[
+ P_v\widetilde M_j(x)
+ \le P(j)(s-v)^{-1}\sup_{v\le u\le w}P_u\widetilde M_{j-1}(x).
+\]
+Indeed the integrated error costs at most a fixed polynomial
+times $(D')^2(w-v)$ and the terminal bound costs $D'$.
+Here $P$ may depend on the fixed $B,K$. Since
+$((s-v)/(s-w))^{j-1}\le e$, iterating this inequality and
+restoring the factors $N_i^2$ costs at most
+$\exp(Cj\log(2j))$ in \eqref{eq:localop}.
+
+Finally, the sum of absolute scalar coefficients in the expansion
+of $T_r$ into traces of words is at most $C^r r!$.
+Indeed the power series majorant of
+$\exp(\tr\log(I+X))$ with each nonconstant trace monomial
+replaced by one and each scalar coefficient taken in absolute
+value is coefficientwise bounded by
+\[
+ \exp\left(\sum_{l\ge1}\frac{(e^z-1)^l}{l}\right)
+ =\frac1{2-e^z}.
+\]
+Use any fixed positive radius below $\log 2$. Each product
+has total weight $r$, and the chain rule picks at most two
+positions. The preceding bounds and $\prod_l (i_l!)\le r!$
+for $\sum_l i_l\le r$ show that the constant in
+\eqref{eq:detheat} is at most $\exp(Cr\log(2r))$.
+For $a=\lfloor\alpha\rfloor$ the test $\psi$ there may be taken
+proportional to $[v(1/2-v)]^{a+1}$ on $[0,1/2]$ and zero
+outside. This $C^a$ test suffices for the integrations by parts.
+Its normalizing constant is at most exponential in $a$, by
+restriction to $[1/8,3/8]$, and all derivatives through order
+$a$ cost at most $\exp(Ca\log(2a))$. Expanding the successive
+scalar operators and dividing by the lower bound for the product
+of the factors $1-iq$ costs at most a further
+$\exp(Ca\log(2a))$. This gives the claimed growth in
+Theorem~\ref{thm:localnormal}.
+
+
+\subsection{The threshold for reduction of codimension}
+
+In this subsection call a positive upper bound admissible if it
+is at most $\exp(C L\log(2L))$ with an absolute $C$. A product
+of a fixed number of admissible bounds stays in this class.
+We use $\mathcal A_L$ for such bounds, with the constant allowed
+to change at each occurrence.
+
+In Section~\ref{sec:allreduction} we have $a\le L+1$ and
+$|q-1/a|\le\mathcal A_L\mu$. Apply the preceding test function
+calculation through $r=2a$, using exponent $2a+1$ in the test.
+It gives an admissible constant for the error in each tested
+coefficient. For $r>a$ the product vanishes at $q=1/a$ and its
+first derivative has an admissible bound. Thus the tested
+coefficient is at most $\mathcal A_L\mu$. The lower differential
+bound $y_r'\ge-2y_r-\mathcal A_L\mu$ follows from
+\eqref{eq:detheat}, since $rq\ge0$. Comparison with the initial
+value now gives $T_r\le\mathcal A_L\mu$.
+In particular $|y_a'|\le\mathcal A_L\mu$ by the bounds on $T_a$
+and $T_{a+1}$. The product at $r=a$, $q=1/a$ is
+$(a-1)!/a^{a-1}$. Consequently the constants in
+\eqref{eq:detcoefflimit}, including $1/c_L$, are admissible
+if $\mu$ is sufficiently small with admissible reciprocal threshold.
+
+Set $\varepsilon=(2L)^{-D}$ for a large absolute $D$. The bounds
+$|H_i|\le U_i$ give $\tr B_\varepsilon\le2$. Each set $I$ of
+size $l$ and total weight $a$ contributes to
+$e_l(B_\varepsilon)$ with multiplier
+$\varepsilon^{a-l}\prod_{j\in I}d_j!\ge\varepsilon^a$.
+The factors $a!$, $2^{l-1}$, $\varepsilon^{-a}$ and the number
+of possible sizes all have admissible bounds. In the estimate
+after adjoining one vector the additional multiplier is at most
+$a!$. Thus the constants in \eqref{eq:Bsplit}, including the
+reciprocal of the gap, are admissible.
+
+One absorption requires a polynomial bound before $D$ is fixed.
+Projecting the free normal index in the expansion of $E_i$ onto
+the small spectral subspace, we obtain for $1\le i<a$
+\[
+ |P E_i|\le\mathcal P(i)\sum_{j=0}^i
+                  \frac{N_i}{N_j}\sqrt{e_j}.
+\]
+Indeed the projected factor of order $j$ costs $\sqrt{e_j}$.
+The two remaining factors of orders $b,c$ cost at most $N_bN_c$,
+and the multinomial coefficient times $N_bN_c$ is at most
+$N_i/N_j$. In a metric term one can take $j=i$ since
+$k n=q\le1$ absorbs the cost of the two metric tensors.
+Let $x_j=\varepsilon^{j/2}\sqrt{e_j}$ and
+$z=\sqrt\varepsilon K(L+1)^B\le1/2$. Then
+\[
+ \sum_{i=1}^{a-1}\varepsilon^i
+        |\langle P H_i,P E_i\rangle|
+ \le \mathcal P(L)
+        \sum_{i=1}^{a-1}x_i\sum_{j=0}^i z^{i-j}x_j
+ \le \mathcal P_1(L)\varepsilon(e+F).
+\]
+The terms with $j\ge1$ cost at most
+$2\sum_{i\ge1}x_i^2\le2\varepsilon F$ before the polynomial
+factor. Those with $j=0$ cost at most $2z\sqrt{e\varepsilon F}$.
+Here $\mathcal P_1$ depends only on the fixed $K,B$ and the
+absolute polynomial above. Choose $D$ large enough that the
+last bound is at most $(F+e/L)/16$.
+
+All remaining errors in \eqref{eq:etail} have admissible constants.
+Indeed in \eqref{eq:tailsym} the cross products cost at most
+$\mathcal A_L\mu$ using the gap, $M_i\le\mathcal A_L\mu$,
+and at most $a$ large directions. In the commutator estimate
+there are $O(a)$ slots, and $e_i\le\varepsilon^{-i}e$ for $i<a$.
+Thus the square root of the spectral derivative term is bounded by
+\[
+ (1+\mathcal A_L\mu)
+ \left(\sqrt{(1/2+\mathcal A_L\mu)F}
+             +\mathcal A_L\sqrt{\mu e}\right).
+\]
+Using $2xy\le x^2/8+8y^2$ and $q\ge1/L$, the same absorption
+as before gives $\Delta e\ge F/2+e/L$ with
+$\delta_L=\exp(-C L\log(2L))$ for a sufficiently large
+absolute $C$. This completes the proof of
+Theorem~\ref{thm:normalgrowth}.
+
+\section{The upper bound at the second integer}\label{sec:upper-two}
+
+We retain the hypotheses of Theorem~\ref{thm:reductiontwo} and
+decrease its absolute constant if necessary. All derivatives below
+use the metric $Sg$, and integrals use normalized volume. In the
+totally geodesic sphere supplied by that theorem the normal bundle
+has rank two. Its bundle of traceless symmetric endomorphisms also
+has rank two. The second rank will be decisive.
+
+\begin{theorem}\label{thm:upper-two}
+Under these assumptions $S\le 2n$. Equality holds precisely for the
+standard minimal products of three spheres, up to a covering and a
+totally geodesic inclusion.
+
+More precisely, let $\mu=\sup_M\|\Theta\|_{\op}$ tend to zero
+along a sequence in this class, and put
+\[
+ v=\int|\nabla h|^2,\qquad W=G-\tfrac12 I,\qquad
+ J=\sum_{\nu,\beta}|[h^\nu,h^\beta]|^2 .
+\]
+Along the members with $v>0$ one has
+\begin{equation}\label{eq:upper-two-asym}
+ \int|W|^2=o(v),\qquad
+ \int J=(4/3+o(1))v,\qquad
+ q-\tfrac12=(1/3+o(1))v .
+\end{equation}
+\end{theorem}
+
+At first sight the trace identity
+$|\nabla h|^2=|W|^2+1/2-q+J$ permits either sign for $q-1/2$.
+We will show that the first term is negligible even in comparison
+with the energy of an arbitrarily small nonzero derivative. The
+argument uses a second moment estimate on the rank two bundle.
+
+\subsection{Relative bounds and the first derivative}
+
+Write $D=H_1$, $Q=H_2$, $f=|D|^2$ and use the tensor
+$L_{abk}=\langle h^a,D^b_k\rangle$ of Section~\ref{sec:codimgap}.
+Here $a,b$ range from one to two. We view
+$C=[h^1,h^2]$ as a two-form with values in the orientation line of
+the normal bundle. In particular $J=2|C|^2$ for the matrix norm
+$|C|^2=\sum_{ij}C_{ij}^2$. The form norm squared is $|C|^2/2$.
+This line bundle has flat metric connection. Codazzi, or the
+normal Bianchi identity, gives $dC=0$, and the divergence formula
+in Section~\ref{sec:codimgap} gives
+$(d^*C)_k=L_{21k}-L_{12k}$. Hence
+\begin{equation}\label{eq:upper-two-L}
+ |L|^2=\tfrac14|\nabla W|^2+\tfrac12|d^*C|^2,\qquad
+ |\nabla C|\le C_0\sqrt\mu\, |D| .
+\end{equation}
+The second bound follows by differentiating the commutator.
+Here and below $C_0$ denotes an absolute constant which may change.
+
+By Theorem~\ref{thm:reductiontwo},
+$|q-1/2|=O(\mu)$, $|W|+|D|=O(\sqrt\mu)$ and $k\le\mu$.
+The scaled Ricci tensor is $qI+O(\mu)$ in operator norm. The
+curvature operator on two-forms has norm $O(\mu)$ by the Gauss
+equation, since both shape operators have norm at most $\sqrt\mu$.
+The integrated Weitzenb\"ock identity for the closed form $C$
+therefore gives
+\begin{equation}\label{eq:upper-two-C}
+ \int |d^*C|^2
+ =\tfrac12\int|\nabla C|^2+q\int|C|^2+O\left(\mu\int|C|^2\right).
+\end{equation}
+Indeed the curvature term acts by Ricci on each slot and by
+minus twice the curvature operator on the form.
+In particular $\int |C|^2=O(v)$ by \eqref{eq:upper-two-L}.
+
+Use $A_1^\circ=A_1-\frac12 fI$. In normal rank two the Gram
+equation simplifies to
+\begin{equation}\label{eq:upper-two-W}
+ \Delta W=-2(1-q)W+2A_1^\circ.
+\end{equation}
+In fact $W^2$ is scalar. The matrix $E_0h^\top$ is also scalar,
+with both diagonal entries $-|C|^2$ and vanishing off-diagonal
+entries by the commutator formula \eqref{eq:normsim}. Taking the
+traceless part proves the equation. Testing against $W$ and using
+$|\nabla W|\le 2|D|$ proves $\int|W|^2=O(v)$.
+The identity for $f$ then gives $|q-1/2|=O(v)$.
+
+If $v=0$, both $C$ and $W$ vanish, and $q=1/2$.
+The normal bundle is flat by the Ricci equation. The classification
+in \cite[Theorem A]{LX} gives the stated product, since the first
+normal space has dimension two. Conversely these products have
+parallel second fundamental form and $S=2n$. We assume $v>0$
+in the remainder of the proof.
+
+For every fixed $p\ge2$ we will use
+\begin{equation}\label{eq:upper-two-mom}
+ \|D\|_p+\|Q\|_p+\|W\|_p+\|C\|_p\le C_p\sqrt v .
+\end{equation}
+We give the details to keep these bounds uniform when $v$ tends
+to zero very rapidly. The commutation formulas of
+Section~\ref{sec:codim} give $|\Delta D|\le C_0|D|$ and
+$|\Delta Q|\le C_0(|Q|+|D|^2)$, since the total orders are one
+and two. Integration by parts gives $\int|Q|^2=O(v)$.
+The commutator equation for $\Delta C$ in
+Section~\ref{sec:codimgap} yields $|\Delta C|\le C_0(|C|+f)$,
+using $|E_0|\le C_0\sqrt\mu\,|C|$. Thus
+\[
+ u=(|D|^2+|Q|^2+|W|^2+|C|^2+\epsilon^2)^{1/2}
+ \quad\text{satisfies}\quad
+ \Delta u\ge-C_0 u
+\]
+by Cauchy--Schwarz and \eqref{eq:upper-two-W}.
+
+For completeness, take a fixed lower Ricci bound $\kappa>0$.
+For positive smooth $w$ we have
+\[
+ \operatorname{Ent}(w):=\int w\log w-
+       \left(\int w\right)\log\left(\int w\right)
+ \le \frac{1}{2\kappa}\int w|\nabla\log w|^2 .
+\]
+Indeed along $w_s=P_sw$ the derivative of the entropy equals
+$-I_s=-\int w_s|\nabla\log w_s|^2$. Differentiating and using
+the scalar Bochner identity gives
+\[
+ I_s'=-2\int w_s\big(
+ |\nabla^2\log w_s|^2+
+ \operatorname{Ric}(\nabla\log w_s,\nabla\log w_s)\big)
+ \le-2\kappa I_s .
+\]
+Integrate to infinity using compactness and connectedness.
+Testing $\Delta u\ge-C_0u$ against $u^{p-1}$ now gives
+\[
+ \frac{d}{dp}\log\|u\|_p
+ =\frac{\operatorname{Ent}(u^p)}{p^2\int u^p}
+ \le \frac{C_0}{2\kappa(p-1)} .
+\]
+Integration from two and then $\epsilon\downarrow0$ prove
+\eqref{eq:upper-two-mom}. In particular
+$\|L\|_p+\|\nabla L\|_p=O_p(\sqrt v)$ by the product rule.
+
+For a matrix of one-forms $Z$ define
+\[
+ (\mathcal B Z)^b_{ijk}=\sum_a
+ \big(h^a_{ij}Z_{abk}+h^a_{ik}Z_{abj}+h^a_{jk}Z_{abi}\big).
+\]
+The calculation of \eqref{eq:codimD} before pairing with $D$
+gives
+\begin{equation}\label{eq:upper-two-D}
+ \Delta D=(2qI-G)D-2\mathcal B L+O(\sqrt\mu\,|D|).
+\end{equation}
+Indeed $-(\nabla G)h$ and the divergence of normal curvature
+together give $-2\sum_a h^a_{ij}L_{abk}$ in component $b$.
+The two tangent curvature actions give the other two placements.
+Each remaining path admits a contraction with one shape operator
+on a single tangent slot, of norm at most $\sqrt\mu$, and the
+metric terms cost $O(k|D|)$.
+
+Contracting \eqref{eq:upper-two-D} with $h$ gives
+\begin{equation}\label{eq:upper-two-Llap}
+ \|\Delta L+\tfrac12L\|_p=o(\sqrt v).
+\end{equation}
+In detail, $(2qI-G)D$ contributes $\frac12 L+O(\sqrt\mu\,|D|)$.
+The first placement in $-2\mathcal B L$ gives $-2GL$ and the
+others cost $O(\mu |L|)$ by the operator norms. The product rule
+adds terms bounded by $|\Delta h||D|+2|D||Q|$, with
+$|\Delta h|=O(\sqrt\mu)$ by \eqref{eq:normsim}.
+Use \eqref{eq:upper-two-mom} for the product.
+Similarly
+$\Delta(\mathcal B L)=\mathcal B(\Delta L)+o(\sqrt v)$ in
+each fixed $L^p$, since the additional terms are bounded by
+$C_0(|\Delta h||L|+|D||\nabla L|)$.
+Consequently
+\[
+ (\Delta-\tfrac12)(D-2\mathcal B L)=o(\sqrt v)
+ \quad\text{in }L^2 .
+\]
+Testing against $D-2\mathcal B L$ gives
+$\|D-2\mathcal B L\|_2=o(\sqrt v)$. Interpolation with
+\eqref{eq:upper-two-mom} gives the same estimate in $L^4$.
+The three diagonal products in $|\mathcal B L|^2$ sum to
+$\frac32|L|^2+O(\sqrt\mu\,|L|^2)$, and the cross products
+cost $O(\mu |L|^2)$. We obtain
+\begin{equation}\label{eq:upper-two-f}
+ \|f-6|L|^2\|_2=o(v).
+\end{equation}
+
+\subsection{The second derivative of the contraction}
+
+We next prove
+\begin{equation}\label{eq:upper-two-L2}
+ \|\nabla^2 L\|_2=o(\sqrt v).
+\end{equation}
+This requires some care. A curvature acting on a tangent slot
+can trace two indices against a shape operator of Hilbert--Schmidt
+norm close to $1/\sqrt2$.
+
+Commuting the Laplacian once gives
+\[
+ \|\nabla^2 L\|_2^2=\|\Delta L\|_2^2
+       -\int\langle\nabla L,[\Delta,\nabla]L\rangle .
+\]
+The Ricci term is $q\|\nabla L\|_2^2+O(\mu v)$ in the integral.
+The two normal curvature actions cost $O(\sqrt\mu\,v)$ since
+$|C|\le C_0\sqrt\mu$. Their divergences are bounded by $C_0|L|$
+by the formula for $d^*C$. The divergence of tangent curvature
+is bounded by $C_0|\nabla\Theta|\le C_0\sqrt\mu\,|D|$ by contracted
+Bianchi. The resulting integrals with $L$ and $\nabla L$ are
+$o(v)$ by \eqref{eq:upper-two-mom}.
+
+For the remaining tangent slot in \eqref{eq:comm-general} write
+$B_{ij}=\nabla_j L_{abi}$ at fixed $a,b$ in a parallel frame
+at the point. The term $2R_{l i j r}B_{lr}$ consists of
+$2k(B^\top-(\tr B)I)$ and
+\[
+ 2\sum_c\big(h^c B^\top h^c-\langle h^c,B\rangle h^c\big).
+\]
+The terms containing $B^\top$ cost $O(\mu v)$ after pairing.
+The divergence of $L$ is $A_1$ plus the contraction of $h$
+with $\Delta h$. Its $L^2$ norm is $O(\sqrt v)$ by
+\eqref{eq:normsim}, $|q-1/2|=O(v)$ and \eqref{eq:upper-two-mom}.
+Thus the metric trace term also costs $O(\mu v)$.
+
+Put $Z_{cab}=\sum_{ij}h^c_{ij}\nabla_j L_{abi}$.
+The preceding identity first gives
+$\|\nabla^2L\|_2=O(\sqrt v)$ since $|Z|\le|\nabla L|$.
+Differentiation then gives
+$\|\nabla Z\|_2=O(\sqrt v)$ using \eqref{eq:upper-two-mom}.
+By Codazzi and minimality,
+$Z_{cab}=\sum_{ij}\nabla_j(h^c_{ij}L_{abi})$.
+The tensor inside the divergence has norm at most
+$\sqrt\mu\,|L|$ by the definition of $\Theta$. Hence integration
+by parts gives $\|Z\|_2^2=O(\sqrt\mu\,v)$.
+This controls the outstanding trace term and yields
+\[
+ \|\nabla^2 L\|_2^2
+ =\|\Delta L\|_2^2-q\|\nabla L\|_2^2+o(v)=o(v)
+\]
+by \eqref{eq:upper-two-Llap} and integration by parts.
+
+\subsection{A rank two estimate with scalar tests}\label{sec:rank-two-test}
+
+The following observation will be used at two different scales.
+Let $\mathcal V$ denote the metric bundle of traceless symmetric
+endomorphisms of the rank two normal bundle. We may equivalently
+represent a section by a complex number $a+ib$ in a local oriented
+normal frame, corresponding to the matrix
+$\frac1{\sqrt2}\left(\begin{smallmatrix}a&b\\b&-a\end{smallmatrix}\right)$.
+In this description the normal connection acts with weight two.
+A subscript $0$ on a scalar denotes subtraction of its normalized
+integral.
+
+\begin{lemma}\label{lem:weak-two}
+Consider the sequence of Theorem~\ref{thm:upper-two} with
+$\mu\to0$. Suppose that smooth sections $X$ of $\mathcal V$ satisfy
+\[
+ \|X\|_2=O(1),\qquad \|(\Delta+1)X\|_2=o(1).
+\]
+Suppose also that
+\begin{equation}\label{eq:weak-two-test}
+ \sup_{\|\phi\|_\infty+\|\nabla\phi\|_\infty+\|\Delta\phi\|_\infty\le1}
+ \left|\int\phi\,(\Delta+1)(|X|^2)_0\right|=o(1)
+\end{equation}
+over smooth real scalar tests. Then
+$\|X\|_2+\|\nabla X\|_2=o(1)$. The same conclusion holds for
+any real rank two metric bundle whose curvature $\Omega$ and
+its divergence satisfy
+\[
+ \|\Omega\|_\infty+\|\operatorname{div}\Omega\|_\infty=O(\sqrt\mu),\qquad
+ \|\nabla\Omega\|_\infty+
+ \|\nabla\operatorname{div}\Omega\|_\infty=O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+We first obtain uniform moments by a fixed heat evolution.
+The connection Laplacian is nonpositive. For a section $F$ of
+$\mathcal V$ we have
+\begin{equation}\label{eq:weak-two-comm}
+ \begin{aligned}
+ |[\Delta,\nabla]F-q\nabla F|
+   &\le C_0\sqrt\mu\,(|F|+|\nabla F|),\\
+ |[\Delta,\nabla^2]F|
+   &\le C_0(|F|+|\nabla F|+|\nabla^2F|).
+ \end{aligned}
+\end{equation}
+For the first line, the Ricci term acts by $qI+O(\mu)$, and
+the bundle curvature and its divergence are bounded by
+$C_0(|C|+|L|)=O(\sqrt\mu)$.
+For the second line use $[\Delta,\nabla]$ on $\nabla F$
+and differentiate the formula on $F$. The tangent curvature has
+bounded Hilbert--Schmidt norm and its divergence is bounded by
+contracted Bianchi. The derivatives of Ricci, of the bundle
+curvature and of its divergence are bounded by the formulas for
+$\Theta,C,L$ and \eqref{eq:normaluniform}. In particular all
+constants are independent of dimension.
+Integration by parts in the first line gives
+\[
+ \|\nabla^2 F\|_2^2
+ \le \|\Delta F\|_2^2+C_0(\|F\|_2^2+\|\nabla F\|_2^2).
+\]
+Thus $\|X\|_2+\|\nabla X\|_2+\|\nabla^2X\|_2=O(1)$.
+
+Let $F_s=\exp(s(\Delta+1))X$ for $s\ge0$ on the bundle and
+$w_s=(\epsilon^2+\sum_{j=0}^2|\nabla^j F_s|^2)^{1/2}$.
+By \eqref{eq:weak-two-comm} and Cauchy--Schwarz,
+$(\partial_s-\Delta)w_s\le C_0 w_s$.
+Hence $w_s\le e^{C_0s}P_s w_0$ by scalar comparison.
+The entropy inequality used in \eqref{eq:upper-two-mom}
+gives $\|P_s w_0\|_{1+\exp(2\kappa s)}\le\|w_0\|_2$.
+Indeed, writing $w=P_s w_0$ and $p=1+\exp(2\kappa s)$, the
+derivative of $\log\|w\|_p$ is
+\[
+ \frac{p'\operatorname{Ent}(w^p)}{p^2\int w^p}
+ -(p-1)\frac{\int w^{p-2}|\nabla w|^2}{\int w^p}\le0 .
+\]
+Fix $s$ with $1+\exp(2\kappa s)\ge8$ and let $\epsilon\downarrow0$.
+Put $H=F_s$, $P=\nabla H$ and $B=\nabla P$. Then
+\begin{equation}\label{eq:weak-two-smooth}
+ \|H\|_8+\|P\|_8+\|B\|_8=O(1),\qquad
+ \|(\Delta+1)H\|_2+\|\nabla(\Delta+1)H\|_2=o(1).
+\end{equation}
+The last assertion follows by applying the spectral theorem
+to $(\Delta+1)X$, since $(1+\sqrt\lambda)e^{s(1-\lambda)}$
+is bounded for $\lambda\ge0$. We also have
+$\|H-X\|_2+\|\Delta(H-X)\|_2=o(1)$, since
+$(1+\lambda)|e^{s(1-\lambda)}-1|\le C_s|1-\lambda|$.
+It follows that $\|\nabla(H-X)\|_2=o(1)$ and, by the product rule,
+\[
+ \|(\Delta+1)((|H|^2)_0-(|X|^2)_0)\|_1=o(1).
+\]
+Thus $H$ satisfies the same scalar test condition.
+
+By \eqref{eq:weak-two-comm},
+$\Delta P=-P/2+o(1)$ in $L^2$. We claim that
+$\|\nabla B\|_2=o(1)$. Indeed, apply the commutation calculation
+for \eqref{eq:upper-two-L2} to the bundle-valued one-form $P$.
+For clarity, $\operatorname{div}P=\Delta H$ has bounded $L^2$
+norm. The curvature trace
+$Z_c=\sum_{ij}h^c_{ij}\nabla_j P_i$ is bounded in $L^2$.
+Hence the first integration by parts gives
+$\|\nabla B\|_2=O(1)$, using the bounded curvature actions and
+their divergences. Now $\|\nabla Z\|_2=O(1)$, whereas
+$Z_c=\sum_{ij}\nabla_j(h^c_{ij}P_i)$ and the tensor inside the
+divergence is $O(\sqrt\mu)$ in $L^2$. Thus $\|Z\|_2=o(1)$.
+As in \eqref{eq:upper-two-L2} we conclude
+\[
+ \|\nabla B\|_2^2
+ =\|\Delta P\|_2^2-q\|\nabla P\|_2^2+o(1)=o(1).
+\]
+
+With $\mathcal V$ indexing rows, put
+\[
+ V=HH^\top,\qquad U=PP^\top,\qquad K=BB^\top,\qquad Z=\tr V .
+\]
+These endomorphisms are bounded in $L^4$. By the product rule,
+with $\mathcal D=\Delta/2$,
+\begin{equation}\label{eq:upper-two-pair}
+ \mathcal D V=-V+U+o(1),\qquad
+ \mathcal D U=-U/2+K+o(1)
+ \quad\text{in }L^{8/5}.
+\end{equation}
+Thus $R=2(\tr U)_0-Z_0$ differs from $(\Delta+1)Z_0$ by
+$o(1)$ in $L^{8/5}$. We have
+$\|R\|_4+\|\nabla R\|_4=O(1)$ and $R$ tends to zero against the
+tests of \eqref{eq:weak-two-test}.
+
+To deduce $\|R\|_2=o(1)$, truncate $R$ at heights $\pm N$,
+obtaining $R_N$, and for $a>0$ put
+$\phi=a^{-1}\int_a^{2a}P_tR_N\,dt$. This test satisfies
+\[
+ \|\phi\|_\infty\le N,\qquad
+ \|\nabla\phi\|_\infty\le N/\sqrt{2a},\qquad
+ \|\Delta\phi\|_\infty\le2N/a .
+\]
+For the gradient use
+$2t|\nabla P_t F|^2\le P_t(F^2)-(P_tF)^2$,
+obtained by differentiating $P_r((P_{t-r}F)^2)$ and using
+the Bochner inequality for nonnegative Ricci curvature.
+For the Laplacian use the difference of the endpoint values.
+Moreover
+\[
+ \|\phi-R\|_2\le \|R-R_N\|_2+
+              \sqrt{2a}\|\nabla R_N\|_2
+ \le C_0(N^{-1}+\sqrt a)
+\]
+by the scalar spectral theorem. Test first at fixed $N,a$,
+and then send $N$ to infinity and $a$ to zero. This proves
+the claim. Consequently $(\Delta+1)Z_0=o(1)$ in $L^{8/5}$ and
+\begin{equation}\label{eq:upper-two-var}
+ \int H^\top U H
+ =\tfrac14\int|\nabla Z|^2
+ =\tfrac14\int Z_0^2+o(1)
+ =\int(\tr U)_0^2+o(1).
+\end{equation}
+
+On the other hand $\|\nabla K\|_{4/3}=o(1)$ by
+$\|\nabla B\|_2=o(1)$, while $\nabla U,\nabla V$ are
+bounded in $L^4$. Testing both equations of
+\eqref{eq:upper-two-pair} against $K$ gives
+\[
+ \int\langle V,K\rangle
+ =\int\langle U,K\rangle+o(1)=2\int|K|^2+o(1).
+\]
+Pair the first equation with $U$ and the second with $V$.
+The left sides have equal integrals. It follows that
+\[
+ \begin{aligned}
+ \int H^\top U H
+ &=2\int|U|^2-4\int|K|^2+o(1)\\
+ &=2\int|U-2K|^2+4\int|K|^2+o(1).
+ \end{aligned}
+\]
+The uniform scalar Poincar\'e inequality applied to $|B|$,
+followed by interpolation with the $L^8$ bound, gives
+$(\tr K)_0=o(1)$ in $L^2$. Hence the right side of
+\eqref{eq:upper-two-var} is at most
+\[
+ \int\big(\tr(U-2K)\big)^2+o(1)
+ \le 2\int|U-2K|^2+o(1).
+\]
+The last coefficient is precisely the rank of $\mathcal V$.
+Comparison forces $\int |K|^2=o(1)$. Integrating the traces in
+\eqref{eq:upper-two-pair} gives
+$\int|H|^2=\int|P|^2+o(1)=2\int\tr K+o(1)=o(1)$.
+The approximation of $X$ by $H$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper-two}]
+Set $X=W/\sqrt v$ and $Y=L/\sqrt v$. By
+\eqref{eq:upper-two-W} and \eqref{eq:upper-two-mom},
+$\|X\|_2=O(1)$ and $\|(\Delta+1)X\|_2=o(1)$.
+The tensors $C/\sqrt v$ and $\nabla Y$ are bounded in $L^8$
+and their gradients tend to zero in $L^2$ by
+\eqref{eq:upper-two-L} and \eqref{eq:upper-two-L2}.
+As above, their squared norms differ from their means by $o(1)$
+in $L^2$. The identity for $f$ and \eqref{eq:upper-two-f}
+therefore give
+\[
+ (|X|^2)_0=6(|Y|^2)_0+o(1),\qquad
+ (\Delta+1)(|Y|^2)_0=o(1)
+ \quad\text{in }L^2 .
+\]
+For the second assertion use \eqref{eq:upper-two-Llap} and
+the product rule. Testing the first relation against
+$(\Delta+1)\phi$ now proves \eqref{eq:weak-two-test}.
+Lemma~\ref{lem:weak-two} gives
+$\int|W|^2+\int|\nabla W|^2=o(v)$.
+Equations \eqref{eq:upper-two-f}, \eqref{eq:upper-two-L}
+and \eqref{eq:upper-two-C} give
+\[
+ v=6\int|L|^2+o(v)
+   =3\int|d^*C|^2+o(v)
+   =\tfrac34\int J+o(v).
+\]
+Integrating $f=|W|^2+1/2-q+J$ gives
+\eqref{eq:upper-two-asym}. Thus for sufficiently small $\mu$
+every member with $v>0$ has $q>1/2$. The case $v=0$ was
+settled above.
+\end{proof}
+
+\section{Rigidity at the second integer}\label{sec:normalsharp}
+
+In codimension two the commutator of the two shapes is a curvature
+form. Its divergence determines the part of $\nabla h$ present on
+the two-frame examples of Section~\ref{sec:codimsharp}. Subtracting
+this part will allow us to keep the additive constant in $2n-2$.
+We keep the scaled metric and use normalized volume throughout. We introduce new notation, in particular for $v$ and $W$, which were used for different quantities in Section~\ref{sec:upper-two}.
+
+\begin{proposition}\label{prop:normalsharp}
+Under the assumptions of Theorem~\ref{thm:reductiontwo}, suppose
+that $\mu=\sup_M\|\Theta\|_{\op}\to0$ along a sequence with
+$\int|\nabla h|^2>0$ on each member.
+Then eventually $S=2n-2$. More precisely, write $k=1/S$,
+$A=h^1$, $B=h^2$ and $H=A+iB$ in an oriented orthonormal normal
+frame. Put $C=[A,B]$ and $U_j=\sum_i\nabla_i C_{ij}$. Eventually,
+at every point,
+\begin{equation}\label{eq:normalmodel}
+\begin{gathered}
+ G=I/2,\qquad |U|^2=k,\qquad 2\nabla_i U_j=-C_{ij},\qquad HU=0,\\
+ A^2=B^2=kI-UU^\top,\qquad AB+BA=0,\\
+ \nabla_l H_{ij}
+ =i\big(H_{ij}U_l+H_{il}U_j+H_{jl}U_i\big).
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+We prove the proposition in several steps. We may pass to a connected
+orientation cover of the normal bundle. All formulas are invariant
+under a change of oriented normal frame, with $H$ and its powers
+regarded as sections of the corresponding complex line bundles.
+The normal contribution to $[\nabla_i,\nabla_j]H$ is $-iC_{ij}H$.
+Matrix products and transposes are complex bilinear, and norms use
+the Hermitian inner product. In particular $|C|^2=\sum_{ij}C_{ij}^2$
+counts each unordered pair twice. The notation $o(1)$ refers to the
+sequence in the proposition.
+
+\subsection{The normal curvature and the first derivative}
+
+Write
+\[
+ E=\Theta=A^2+B^2,\quad P=H^2,\quad z=\tr P,\quad
+ e=|G-I/2|^2=|z|^2/2,\quad \tau=q-1/2.
+\]
+Set $D=\nabla H$, $f=|D|^2$, $c=|C|^2$ and $u=|U|^2$.
+The complex form of \eqref{eq:normsim} and its scalar contraction
+are
+\begin{equation}\label{eq:shtwo}
+ \Delta H=\tau H-\tfrac12 z\overline H+i[C,H],\qquad
+ f+\tau=e+2c.
+\end{equation}
+Expanding the traces gives $c=|E|^2-|P|^2\le\mu$. In particular
+$f=o(1)$ uniformly, and $1/n\le\mu$. Codazzi gives
+\[
+ U_l=\tr(A\nabla_l B)-\tr(B\nabla_l A),\qquad u\le f.
+\]
+Introduce the symmetric tensors
+\[
+ K_{ijl}=H_{ij}U_l+H_{il}U_j+H_{jl}U_i,\qquad
+ R=D-iK,\qquad v=|HU|^2=E(U,U).
+\]
+By full symmetry, $\operatorname{Re}\langle D,iK\rangle=3u$.
+Since $|K|^2=3u+6v$, we have
+\begin{equation}\label{eq:shf}
+ f=3u-6v+|R|^2,\qquad |R|^2\le f
+\end{equation}
+for small $\mu$. We use two further tensors
+\[
+ Z=E+2UU^\top-2kI,\qquad T=2\nabla U+C.
+\]
+Substituting $|Z|^2$ into $c=|E|^2-|P|^2$ and using $nk=q$
+gives the pointwise identity
+\begin{equation}\label{eq:shc}
+ c=2k-4k(\tau-k)-4v-4(u-k)^2+|Z|^2-|P|^2 .
+\end{equation}
+
+Let $W=dU+C$, where $(dU)_{ij}=\nabla_iU_j-\nabla_jU_i$.
+We claim the exact integral relation
+\begin{equation}\label{eq:shboch}
+ \int |T|^2
+ =\int\big[(2-4(\tau-k))u-c+4v+2|W|^2\big].
+\end{equation}
+Indeed $U$ is co-closed since it is the divergence of a two-form.
+Integration by parts gives $\int\langle\nabla U,C\rangle=-\int u$
+and hence $\int |dU|^2=\int(4u-c+|W|^2)$.
+Commuting derivatives in the cross term of $|dU|^2$ gives
+\[
+ \int |dU|^2=2\int\big(|\nabla U|^2+(q-k)u-v\big)
+\]
+by the Ricci formula. Expanding $|T|^2$ proves \eqref{eq:shboch}.
+
+We will need an estimate of $W$ that vanishes on the model.
+Differentiating the formula for $U$ yields
+\begin{equation}\label{eq:shdU}
+\begin{aligned}
+ W&=4(kC+ACA+BCB)+2\omega,\\
+ \omega_{ij}&=\tr\big((\nabla_i A)(\nabla_j B)
+                         -(\nabla_j A)(\nabla_i B)\big).
+\end{aligned}
+\end{equation}
+To check signs, put $J_{ij}=e_i e_j^\top-e_j e_i^\top$ for an
+orthonormal tangent basis. The tangent curvature action on each
+shape is the commutator with $kJ_{ij}+A J_{ij}A+B J_{ij}B$.
+Pairing its action on $B$ with $A$ and subtracting the reverse
+pairing gives twice the inner product of this matrix with $C$.
+The normal action contributes $-C_{ij}(|A|^2+|B|^2)=-C_{ij}$.
+
+Replacing $D$ by $iK$ in $\omega$ costs $O(\sqrt f\,|R|)$.
+The new expression is $2uC$ up to
+$O(\sqrt{\mu u}\sqrt v+v)$. In fact the terms pairing
+$-(Be_i)U^\top-U(Be_i)^\top$ with
+$(Ae_j)U^\top+U(Ae_j)^\top$ give $-2u(BA)_{ij}$
+and a product of entries of $AU,BU$ before antisymmetrizing.
+The remaining mixed terms contain $U_i(ABU)_j$ or
+$U_j(BAU)_i$ and their transposes.
+With $\{X,Y\}=XY+YX$ one has
+\[
+ \{A,C\}=[A^2-B^2,B],\qquad
+ \{B,C\}=-[A,A^2-B^2].
+\]
+Thus $ACA+BCB=-EC+O(\mu|P|)$. Since $|CU|\le 2\sqrt{\mu v}$,
+substitution of $E=2kI-2UU^\top+Z$ gives
+\begin{equation}\label{eq:shW}
+ |W|\le C_0\left[
+ \sqrt\mu\big(|u-k|+|Z|\big)+\mu |P|
+    +\sqrt f\,|R|+\sqrt{\mu u}\sqrt v+v\right]
+\end{equation}
+for an absolute $C_0$.
+
+\subsection{Estimates relative to the deviation from equality}
+
+In the proof of this proposition $\delta$ denotes an error, distinct from the threshold in Theorem~\ref{thm:stiefel}. Define
+\[
+ \delta^2=\int\big(|Z|^2+|P|^2+|R|^2+e+v+|T|^2+(u-k)^2\big),
+ \qquad \eta^2=\int c .
+\]
+In particular $\int|W|^2=o(\delta^2)$ by \eqref{eq:shW}.
+We first show
+\begin{equation}\label{eq:shP}
+ \int(|\nabla P|^2+v)=o(\delta^2),\qquad
+ \int e\le\tfrac23\int |R|^2+o(\delta^2).
+\end{equation}
+For the first assertion the product rule gives
+\[
+ \Delta P=2\tau P-zE+i[C,P]+2\sum_l D_l^2.
+\]
+Direct multiplication, with $K_l=(K_{ijl})_{ij}$, gives
+\[
+ \sum_l K_l^2=2uP+2(PUU^\top+UU^\top P)
+           +2(HU)(HU)^\top+zUU^\top.
+\]
+Replacing $\sum_l D_l^2$ by $-\sum_l K_l^2$ costs
+$O(\sqrt f\,|R|)$, also after taking the trace by
+Cauchy--Schwarz on the factors. Since $|E|\le\sqrt\mu$,
+$\|C\|_{\op}\le 2\mu$ and $\sup(f+v)=o(1)$, we get
+$\|\Delta P\|_{L^2}=o(\delta)$. Integration by parts bounds
+$\int|\nabla P|^2$ by $o(\delta^2)$.
+
+In the formula for $\nabla_l P$, substitution of $D=iK+R$ gives
+\[
+ \nabla_l P=i\big((He_l)(HU)^\top+(HU)(He_l)^\top\big)
+                +\mathcal R_l,\qquad
+ |\mathcal R|\le C_0\big(\sqrt u\,|P|+\sqrt\mu\,|R|\big).
+\]
+Here the omitted terms from $K$ are
+$i(2U_lP+(Pe_l)U^\top+U(Pe_l)^\top)$.
+The leading tensor has squared norm at least $2v$ after summing
+over $l$, since $|H|=1$. This proves the estimate for $v$.
+
+Tracing $\Delta P$ gives
+\[
+ \Delta z=(2\tau-1)z+2\sum_l\tr D_l^2,\qquad
+ \left|\sum_l\tr D_l^2\right|
+ \le C_0\big(u|z|+u|P|+\sqrt f\,|R|\big),
+\]
+using $\sum_l\tr K_l^2=3uz+6U^\top P U$.
+Consequently $\int|z|^2=\int|\nabla z|^2+o(\delta^2)$.
+On the other hand
+\[
+ \nabla_l z=2i(zU_l+2(PU)_l)+2\tr(HR_l).
+\]
+Full symmetry of $R$ gives
+$\sum_l|\tr(HR_l)|^2\le(1/3+O(\mu))|R|^2$.
+Indeed test against a unit complex vector and symmetrize the
+product of the vector and $\overline H$. In the squared norm
+of that average of three tensors the diagonal terms give $1/3$,
+and each cross term costs at most $\|H\|_{\op}^2\le 2\mu$.
+The other terms in $\nabla z$ have $L^2$ norm $o(\delta)$.
+As $e=|z|^2/2$, this proves \eqref{eq:shP}.
+
+Combining \eqref{eq:shtwo}, \eqref{eq:shf} and \eqref{eq:shboch},
+then substituting \eqref{eq:shc}, yields the exact identity
+\begin{align}
+ &(1+2k+6\textstyle\int u)(\tau-k)
+   +\int\left(\tfrac12|P|^2+|R|^2
+                +\tfrac32|T|^2+2(u-k)^2\right)\notag\\
+ &\hspace{30mm}=\int\left(\tfrac12|Z|^2+e+10v+3|W|^2\right).
+ \label{eq:shbalance}
+\end{align}
+Consequently
+\begin{equation}\label{eq:shZlarge}
+ |\tau-k|\le C_0\delta^2.
+\end{equation}
+
+\subsection{Two scales of almost parallel tensors}
+
+We need the estimates on a second scale, since the commutator
+itself may be small compared with the error. By
+\eqref{eq:upper-two-asym}, $\eta>0$ eventually and
+\begin{equation}\label{eq:sheta}
+ \int f=(3/2+o(1))\eta^2,\quad \tau=(1/2+o(1))\eta^2,\quad
+ \int e=o(\eta^2),\quad \int|T|^2=O(\eta^2).
+\end{equation}
+The last estimate follows from \eqref{eq:shboch} and the direct
+bound $|W|\le C_0((k+\mu)|C|+f)$ in \eqref{eq:shdU}.
+In particular $\delta,\eta\to0$.
+
+Suppose, along a subsequence, that $\delta>0$. Put
+$s=\min(\delta,\eta)$ and $b=\delta+\eta$. We claim
+\begin{equation}\label{eq:shsmall}
+ \int\left(|\nabla P|^2+|\nabla Z|^2+v\right)=o(s^2),
+ \qquad \int|\nabla C|^2=o(\eta^2).
+\end{equation}
+The gradients of $P,E,C$ are bounded by $C_0\sqrt{\mu f}$
+and $v\le\mu f$. For $Z$, differentiating $E$ with $D=iK+R$
+gives
+\[
+ \nabla_l Z_{ij}=T_{lj}U_i+T_{li}U_j+\mathcal S_{ijl},
+ \qquad |\mathcal S|\le C_0(\sqrt v+\sqrt\mu\,|R|).
+\]
+Indeed the terms containing $U_l$ cancel and the two terms
+with $U_i,U_j$ in $\nabla_l E_{ij}$ are $C_{lj}U_i+C_{li}U_j$.
+All other terms from $K$ contain $AU$ or $BU$.
+Together with \eqref{eq:shP} and \eqref{eq:sheta} this gives
+\eqref{eq:shsmall}.
+
+For either $Y=P$ or $Y=Z$, let $Y_0$ be its pointwise component
+orthogonal to the complex span of $I,A,B$. We claim
+\begin{equation}\label{eq:shproject}
+ \|Z_0\|_{L^2}=o(s),\qquad
+ \int|P_0|^2\le\int e+o(s^2),\qquad
+ \|\tr Y/\sqrt n\|_{L^2}=o(s).
+\end{equation}
+To see the first estimate, the derivative of the projection
+has norm $O(\sqrt f)$, by differentiating the formula using
+$G^{-1}$, which is uniformly bounded. Therefore
+$\int|\nabla Y_0|^2=o(s^2)$, since
+$\int f|Y|^2\le\min\{\sup f\int|Y|^2,\sup |Y|^2\int f\}$.
+For a symmetric tensor $V=Y_0$ the integrated commutation identity
+is
+\[
+\begin{aligned}
+ \int\sum_{i,j,l}\operatorname{Re}
+       \langle\nabla_j V_{il},\nabla_i V_{jl}\rangle
+ &=\int|\operatorname{div} V|^2\\
+ &\quad-\int\sum_{i,j,l}\operatorname{Re}
+       \langle V_{il},[\nabla_j,\nabla_i]V_{jl}\rangle .
+\end{aligned}
+\]
+The last integrand, summed over the indices, is
+$(q+O(\mu))|V|^2$. Indeed the two tangent slots give
+$qV-EV+\sum_{\nu=1}^2h^\nu V h^\nu$ after dropping the terms
+with $\tr V$ or $\tr(h^\nu V)$. The line bundle of $P$ contributes
+a contraction with $-2iC_{ji}$, bounded using $\|C\|_{\op}\le2\mu$.
+Consequently
+\[
+ (q-O(\mu))\int|V|^2\le\int|\operatorname{div}V|^2+
+                                      \int|\nabla V|^2 .
+\]
+The divergence of the projection onto $A,B$ is $o(s)$ in $L^2$.
+Indeed the derivatives of its two coefficients have this bound
+by the same projection formula and Codazzi gives zero divergence
+on the shapes. Removing the scalar projection subtracts
+$\nabla(\tr Y)/n$ from the divergence. By Codazzi and minimality,
+\[
+ \operatorname{div} P=\nabla z/2,\qquad
+ \operatorname{div} E=0,\qquad
+ \operatorname{div} Z=2\nabla_U U.
+\]
+The last expression is $o(s)$ in $L^2$ by $2\nabla U=T-C$,
+$|CU|\le 2\sqrt{\mu v}$ and the two bounds on $\int|T|^2$.
+Likewise $\nabla u=(T-C)U$ has this bound.
+The equation for $z$ and $\|\sum_l\tr D_l^2\|_{L^2}
+\le\|f\|_{L^2}=o(\eta)$ give
+$\int|\nabla z|^2=2\int e+o(s^2)$, using the earlier
+$o(\delta^2)$ estimate as well. Thus
+$\int|\operatorname{div} P_0|^2=\tfrac12\int e+o(s^2)$.
+For the scalar projections, $\tr P=z$ is $O(s)$ in $L^2$.
+Also $\tr Z=2(u-\tau)$ is $O(\delta)$ in $L^2$ by
+\eqref{eq:shZlarge} and $o(\eta)$ by $u\le f$ and
+\eqref{eq:sheta}. This proves \eqref{eq:shproject}.
+
+\subsection{Products of the two shape operators}
+
+We claim
+\begin{equation}\label{eq:shprojectfinal}
+ \int\big(|Z|^2+|P-P_0|^2\big)=o(\delta^2).
+\end{equation}
+Otherwise pass to a subsequence on which the integral is at least
+a fixed positive multiple of $\delta^2$. Take a further subsequence
+on which either $\delta=o(\eta)$ or $\delta/\eta$ stays bounded
+below. We may choose one point on each immersion with
+\begin{equation}\label{eq:shchoose}
+\begin{gathered}
+ |C|=(1+o(1))\eta,\quad |Z|+|P-P_0|\ge c_1\delta,\quad
+ |P|+|Z|=O(\delta),\\
+ |U|=O(\eta),\quad |HU|=o(s),\quad |G-I/2|=O(s),\\
+ |Z_0|+\frac{|\tr P|+|\tr Z|}{\sqrt n}=o(s),\qquad |P_0|=o(\eta).
+\end{gathered}
+\end{equation}
+Indeed $\operatorname{Ric}\ge g/3$ eventually, so the scalar
+Poincar\'e constant is uniformly bounded by the integrated Bochner
+formula. By \eqref{eq:shsmall} and the gradient estimate for $P_0$
+in the proof of \eqref{eq:shproject}, the variances of
+$|C|$ and $|Z|+|P-P_0|$ are $o(\eta^2)$ and $o(\delta^2)$.
+Thus the first two conditions hold on sets of measure tending to
+one. For the remaining conditions apply Chebyshev's inequality to
+\eqref{eq:shsmall}, \eqref{eq:shproject} and \eqref{eq:sheta},
+using also $\int e=O(s^2)$ and $\int e=o(\eta^2)$.
+
+Put $F=\operatorname{Re}P_0$ and $J=\operatorname{Im}P_0$ at
+this point. Writing $P=A^2-B^2+i\{A,B\}$, we have
+\begin{equation}\label{eq:shjordan}
+\begin{aligned}
+ A^2&=kI-UU^\top+xA+yB+F/2+o(s),\\
+ B^2&=kI-UU^\top+wA+z_0B-F/2+o(s),\\
+ \{A,B\}&=2yA+2wB+J+o(s),
+\end{aligned}
+\end{equation}
+where all errors are in Hilbert--Schmidt norm and the four real
+coefficients are $O(\delta)$. The first two identities follow by
+projecting $Z$ and $\operatorname{Re}P$ as above. The coefficients
+in the last identity follow from
+$\tr(A\{A,B\})=2\tr(A^2B)$ and its counterpart for $B$.
+Here $|G-I/2|=O(s)$ and $|U^\top B U|+|U^\top A U|=o(s)$.
+
+To use these identities we need operator bounds on scale $b$.
+We have no such hypothesis on the largest principal curvatures.
+Let $Q$ be the spectral projection of $E$ above $K_0 b^2$, for a
+sufficiently large absolute $K_0$, and put $\Pi=I-Q$.
+Then
+\begin{equation}\label{eq:shhigh}
+ |QE|=o(s),\qquad \tr(QE)=o(s^2/b^2).
+\end{equation}
+Indeed for a unit eigenvector of eigenvalue $a>K_0 b^2$ the sum
+of the first two equations in \eqref{eq:shjordan} has diagonal
+entry at most $2k+O(\delta)\sqrt a$ before including the errors,
+since $-2UU^\top$ is nonpositive. As $k=O(b^2)$ by \eqref{eq:shZlarge} and \eqref{eq:sheta}, the error
+must have diagonal entry at least $a/2$. Sum its square in an
+orthonormal eigenbasis to prove \eqref{eq:shhigh}.
+
+For $X,Y\in\{A,B\}$, positivity and $X^2,Y^2\le E$ give
+\[
+\begin{aligned}
+ |QXY|^2
+ &\le\tr(XQXE)\le K_0 b^2\tr(QE)+|QE|^2=o(s^2),\\
+ |XQY|^2
+ &=\tr((QX^2Q)(QY^2Q))\le |QE|^2=o(s^2).
+\end{aligned}
+\]
+In the first line use $XQX\le E$ against the high part $QE$.
+The transposed bound applies to $XYQ$. Thus compression of the
+two matrices to $\Pi$ changes every quadratic product by $o(s)$
+when the compressed product is extended by zero. Write
+$A',B'$ for the compressions, $C'=[A',B']$ and $U'=\Pi U$.
+The three equations \eqref{eq:shjordan} hold on this subspace with
+primes and the same coefficients. Moreover
+\[
+ \|A'\|_{\op}+\|B'\|_{\op}=O(b),\qquad
+ |C'|=(1+o(1))\eta,\qquad |A'U'|+|B'U'|=o(s).
+\]
+For the last bound use $|XQ|\le\sqrt{\tr(QE)}=o(s/b)$
+and $|U|=O(\eta)$.
+
+We record the error estimate
+\begin{equation}\label{eq:shpair}
+ |\langle [X',C'],Y'\rangle|=o(\delta\eta^2)
+ \qquad (X=A,B,\quad Y=F,J)
+\end{equation}
+where $Y'$ is the compression of $Y$. If $\delta/\eta$ stays
+bounded below, then $|Y|=o(\eta)$ suffices since
+$|[X',C']|=O(b\eta)$. If $\delta=o(\eta)$, use
+\[
+ [A',C']=2\{(A')^2,B'\}-\{A',\{A',B'\}\}
+         =4kB'+o(\eta^2).
+\]
+Indeed $|(A')^2-kI|=O(\delta+\eta^2)$ and
+$|\{A',B'\}|=O(\delta)$ in \eqref{eq:shjordan}.
+The analogous identity holds with $A'$ and $B'$ interchanged
+and opposite sign. Now $|Y|=O(\delta)$ and
+$\langle B',Y'\rangle=o(\delta)$ since $\langle B,Y\rangle=0$
+and $|B-B'|\le2|BQ|=o(1)$ after extension by zero. This proves
+\eqref{eq:shpair}.
+
+The identity $\langle[A',C'],(A')^2\rangle=0$ is exact by
+cyclicity. Substitute the first compressed equation. The identity
+and $A'$ terms give zero, and
+$\langle[A',C'],B'\rangle=|C'|^2$. Hence
+\[
+ |y|\,|C'|^2\le
+ 2|A'U'||C'U'|+o(s)|[A',C']|+o(\delta\eta^2)=o(\delta\eta^2),
+\]
+since $|C'U'|=O(\eta^2)$, $|[A',C']|=O(b\eta)$ and
+$sb\le2\delta\eta$. This gives $y=o(\delta)$, and by interchange
+$w=o(\delta)$. Next use
+$[(A')^2,B']=[A',\{A',B'\}]$ and pair with $C'$.
+Moving the commutators onto $C'$ in the terms containing $F',J'$
+permits another application of \eqref{eq:shpair}. We get
+\[
+ |x-2w|\,|C'|^2
+ \le 2|U'||B'U'||C'|+o(s)O(b\eta)+o(\delta\eta^2)
+ =o(\delta\eta^2).
+\]
+Thus $x=o(\delta)$, and likewise $z_0=o(\delta)$.
+Returning to the uncompressed equations \eqref{eq:shjordan} gives
+$|Z|+|P-P_0|=o(\delta)$, contradicting \eqref{eq:shchoose}.
+This proves \eqref{eq:shprojectfinal}. Consequently
+\begin{equation}\label{eq:shPfinal}
+ \int |P|^2\le\int e+o(\delta^2)
+\end{equation}
+by \eqref{eq:shproject}.
+
+\subsection{The symmetric derivative of the curvature divergence}
+\label{sec:symmetricU}
+
+We prove
+\begin{equation}\label{eq:tnormal}
+ \int |T|^2=o(\delta^2),\qquad \int(u-k)^2=o(\delta^2).
+\end{equation}
+The argument uses $|\tau-k|=O(\delta^2)$, $\int v=o(\delta^2)$
+and $\int|W|^2=o(\delta^2)$. It applies on either side of
+$2n-2$. In the next estimate we keep the curvature factor since
+$\|C\|_{L^2}$ itself may be much larger than $\delta$.
+
+Write $\bar u=\int u$. By \eqref{eq:shc}, $\int c=2k+O(\delta^2)$.
+Integration by parts gives
+\[
+ \int\langle C,W\rangle=\int c-2\bar u .
+\]
+We estimate the left side using \eqref{eq:shdU}. For the shape
+terms the exact identity
+\[
+ \langle C,ACA+BCB\rangle
+ =-\langle E,CC^\top\rangle+
+       \tfrac12\big(|\{A,C\}|^2+|\{B,C\}|^2\big)
+\]
+follows by expanding the squares. The last two squares cost
+$O(\mu|P|^2)$ by the commutator expressions following
+\eqref{eq:shdU}.
+The identities
+$\overline H H=E+iC$ and $H\overline H=E-iC$ yield
+\[
+ CC^\top=E^2-\operatorname{Re}(\overline H P\overline H),
+ \qquad CH=i(EH-\overline H P).
+\]
+Consequently
+\[
+ \|CC^\top-2kE\|_{L^2}+\|CH-2ikH\|_{L^2}=o(\delta).
+\]
+Indeed $E-2kI=Z-2UU^\top$, $\|H\|_{\op}\le\sqrt{2\mu}$,
+$|EU|\le\sqrt{\mu v}$ and $\sup u=o(1)$.
+Now $|CU|\le2\sqrt{\mu v}$, $\tr Z=2(u-\tau)$ and
+$\langle Z,E\rangle=|Z|^2-2U^\top ZU+2k\tr Z$.
+The identity $U^\top ZU=v+2u(u-k)$ gives
+$|\int U^\top ZU|\le O(\delta^2)+2k|\bar u-k|$.
+Using $E=2kI-2UU^\top+Z$ and pairing the $Z$ term with
+$2kE$ up to integrated error $o(\delta^2)$ gives
+\begin{equation}\label{eq:ccapprox}
+ \int\langle E,CC^\top\rangle
+ =2k\int c+O(k^2|\bar u-k|)+o(\delta^2).
+\end{equation}
+
+For the last term in \eqref{eq:shdU}, write
+$\omega_{ij}=\operatorname{Im}\tr(\overline D_i D_j)$
+and substitute $D=iK+R$. The term quadratic in $R$ paired
+with $C$ is $O(\mu|R|^2)$. For the term quadratic in $K$,
+expansion gives
+\[
+ \operatorname{Im}\tr(\overline K_i K_j)
+ =2u C_{ij}+2\big(U_j(CU)_i-U_i(CU)_j\big)
+        +2\operatorname{Im}(\overline{(HU)_i}(HU)_j).
+\]
+Thus its contraction is $2uc+O(|CU|^2+\mu v)$.
+For the two mixed terms note that
+\[
+ \sum_i C_{ij}K_i=-H(CU)_j
+        +(HC e_j)U^\top+U(HC e_j)^\top
+ =-2ik(K_j-HU_j)+o_{L^2}(\delta),
+\]
+with the norm taken over all slots, where $HU_j$ denotes
+the matrix $H$ times the scalar $U_j$. Here we used the transpose
+of the estimate for $CH$. The mixed contribution to
+$\langle C,\omega\rangle$ is
+$2\operatorname{Im}\sum_{ij} C_{ij}\tr(\overline{iK_i}R_j)$.
+By symmetry $\sum_j\tr(\overline{K_j-HU_j}R_j)$ equals
+two thirds of $\sum_j\tr(\overline K_j R_j)$, whose imaginary
+part is $-6v$ by \eqref{eq:shf} and its proof. Hence
+\[
+ \int\langle C,\omega\rangle=2\int u c+o(\delta^2).
+\]
+
+From \eqref{eq:shc}, $\int|c-2k|=O(\delta^2)$, so
+$\int(u-k)c=2k(\bar u-k)+o(\delta^2)$ as $\sup u=o(1)$.
+Putting the three contributions into \eqref{eq:shdU} gives
+\[
+ \int c-2\bar u=4\int(u-k)c+
+        O(k^2|\bar u-k|)+o(\delta^2).
+\]
+Since $\int c=2k+O(\delta^2)$, we obtain first
+$|\bar u-k|=O(\delta^2)$, then $\int c-2\bar u=o(\delta^2)$.
+Equation \eqref{eq:shboch} proves the assertion for $T$.
+Finally $\nabla u=(T-C)U$ has $L^2$ norm $o(\delta)$, by
+$|CU|\le 2\sqrt{\mu v}$ and $\sup u=o(1)$. The uniform
+Poincar\'e inequality and the estimate on $\bar u$ prove
+\eqref{eq:tnormal}.
+
+\subsection{The remaining mode of the first derivative}
+\label{sec:remaining}
+
+Here and below all errors in tensor identities are measured in
+$L^2$ unless otherwise indicated. Write $g=\nabla z$ in this
+subsection. We claim
+\begin{equation}\label{eq:relativeR}
+ \nabla g=-P+o(\delta),\qquad
+ R_{ijl}=\tfrac12(\bar H_{ij}g_l+\bar H_{il}g_j+
+                       \bar H_{jl}g_i)+o(\delta).
+\end{equation}
+In particular
+\begin{equation}\label{eq:resonance}
+ \int |P|^2=\int e+o(\delta^2),\qquad
+ \int |R|^2=\tfrac32\int e+o(\delta^2).
+\end{equation}
+
+Indeed the trace equation in the proof of \eqref{eq:shP}
+gives $\Delta z=-z+o(\delta)$. Consequently
+$\int|g|^2=2\int e+o(\delta^2)$. For the Hessian,
+commuting the Laplacian through one derivative gives
+\[
+ \int|\nabla g|^2=\int|\Delta z|^2-q\int|g|^2+o(\delta^2)
+                 =\int e+o(\delta^2).
+\]
+The error from Ricci is $O(\mu)\int|g|^2$.
+The curvature of the complex line of $z$ and its divergence
+have norms $2|C|$ and $2|U|$, both uniformly $o(1)$.
+These contribute at most $o(1)\int(|g|^2+|z|^2)$.
+As $\operatorname{div} P=g/2$ by Codazzi,
+$\int\operatorname{Re}\langle P,\nabla g\rangle=-\int|g|^2/2$.
+Therefore
+\[
+ 0\le\int|P+\nabla g|^2=\int|P|^2-\int e+o(\delta^2)
+ \le o(\delta^2)
+\]
+by \eqref{eq:shPfinal}. This gives both assertions involving $P$.
+
+For use in the integrated commutation formula define
+$(dR)_{ij}=\nabla_i R_j-\nabla_j R_i$, with $R_j$
+the symmetric matrix in the other two slots. We have
+\begin{equation}\label{eq:relativecurl}
+ \operatorname{div}R=-\tfrac12 z\bar H+o(\delta),\qquad
+ (dR)_{ij}=\tfrac12(\bar H J_{ij}P-PJ_{ij}\bar H)
+                      +o(\delta).
+\end{equation}
+For the first identity, the product rule gives
+\[
+ \operatorname{div} K=\sum_l D_l U_l+
+       H\nabla U+(\nabla U)^\top H
+   =iuH+\tfrac12[C,H]+o(\delta).
+\]
+Here $\operatorname{div}U=0$ and the error is controlled by
+$\sqrt u\,|R|+\sqrt{uv}+|T|$. Inserting \eqref{eq:shtwo}
+and $[C,H]=4ikH+o(\delta)$ from Section~\ref{sec:symmetricU}
+leaves a further term $(\tau+u-2k)H=o(\delta)$.
+
+To verify the second identity, abbreviate $J_{ij}$ to $J_0$.
+The commutator and product formulas give
+\[
+\begin{aligned}
+ (dD)_{ij}={}&k[J_0,H]+\tfrac12(HJ_0 E-EJ_0 H)
+          +\tfrac i2(HJ_0 C+CJ_0 H)\\
+       &+\tfrac12(\bar H J_0 P-PJ_0\bar H)-iC_{ij}H,\\
+ i(dK)_{ij}={}&-HJ_0 UU^\top+UU^\top J_0 H
+    +\tfrac i2(HJ_0 C+CJ_0 H)-iC_{ij}H+o(\delta).
+\end{aligned}
+\]
+For the first formula expand $A J_0 A+B J_0 B=
+(HJ_0\bar H+\bar H J_0H)/2$. For the second,
+the terms with derivatives of $H$ reduce to
+$i(D_i U_j-D_j U_i)$ by Codazzi. Replace $D$ by $iK$ here
+and $\nabla U$ by $-C/2$ elsewhere, at total cost
+$O(\sqrt u\,|R|+|T|)$. The formula follows by subtracting,
+since $E=2kI-2UU^\top+Z$ and $\|Z\|_{L^2}=o(\delta)$.
+All errors include the sum over $i,j$. Expanding the four products
+in the second identity of \eqref{eq:relativecurl} gives
+\[
+ \int|dR|^2=\int|P|^2+o(\delta^2).
+\]
+Each diagonal product before the factor $1/4$ contributes $|P|^2$.
+Cross terms with one common slot cost $O(\mu|P|^2)$.
+The others are bounded by the squared contractions of $P$ against
+$A,B$, whose integrals are $o(\delta^2)$ by the projection estimate.
+
+The integrated identity for the three-tensor $R$ is
+\[
+ \int\big(|\nabla R|^2+q|R|^2-2|A:R|^2-2|B:R|^2\big)
+ =\int\left(|\operatorname{div}R|^2+\tfrac12|dR|^2\right)
+      +o(\delta^2).
+\]
+Indeed expand the square of the skew difference and integrate
+its cross term by parts twice. In the resulting commutator
+the first slot contributes Ricci. Each remaining tangent slot
+gives $-|A:R|^2-|B:R|^2$ up to
+$O(\mu |R|^2+k|\tr R|^2)$. Here $\tr R=-2iHU$.
+The normal action costs $O(\mu |R|^2)$ as well.
+
+With bilinear contractions we have
+\[
+ H:R=g/2-i(zU+2PU),\qquad
+ \bar H:R=-2iH\bar H U.
+\]
+Thus the sum $2|A:R|^2+2|B:R|^2$ integrates to
+$\frac14\int |g|^2+o(\delta^2)$. Equations \eqref{eq:relativecurl}
+and the integrated identity now give
+\[
+ \int|\nabla R|^2+\tfrac12\int|R|^2
+       =\tfrac32\int e+o(\delta^2).
+\]
+Also $H:\nabla R=\nabla g/2+o(\delta)$. Indeed the error after
+differentiating $H:R$ costs at most a constant times
+\[
+ \sqrt f\,|R|+\sqrt u\,(|g|+|\nabla P|)
+           +(|C|+|T|)(|z|+|P|),
+\]
+using $\nabla U=(T-C)/2$.
+For any symmetric three-tensor $V$, the estimate
+$|H:V|^2\le(1/3+O(\mu))|V|^2$ was proved in
+\eqref{eq:shP}. Apply it to $R$ and to every derivative of $R$,
+respectively, obtaining
+\[
+ \int|R|^2\ge\tfrac32\int e+o(\delta^2),\qquad
+ \int|\nabla R|^2\ge\tfrac34\int e+o(\delta^2).
+\]
+Both bounds must be equalities to the indicated order.
+Expanding the squared norm of the difference in the second
+formula of \eqref{eq:relativeR} proves that formula. The
+contraction terms there integrate to $\tfrac32\int|g|^2$
+with a minus sign, and the squared comparison tensor integrates
+to $\tfrac34\int|g|^2$, both up to $o(\delta^2)$.
+
+\subsection{The scalar equation for the curvature divergence}
+\label{sec:squareU}
+
+Write $X\simeq Y$ if $\|X-Y\|_{L^1}=o(\delta^2)$. We use
+\[
+ \int(|Z|^2+|T|^2+v+(u-k)^2)=o(\delta^2),\qquad
+ |\tau-k|=O(\delta^2).
+\]
+Thus \eqref{eq:shc} gives $c\simeq 2k-|P|^2$ where
+$P=H^2$. It follows from \eqref{eq:shf} and \eqref{eq:shtwo}
+that
+\begin{equation}\label{eq:uerror}
+ 3(u-k)\simeq e-|R|^2-2|P|^2-(\tau-k).
+\end{equation}
+In particular $\|u-k\|_{L^1}=O(\delta^2)$.
+
+Since $\operatorname{div} W=\Delta U-(q-k)U+EU+U$,
+the product rule and $2\nabla U=T-C$ give
+\begin{equation}\label{eq:Du2}
+ (\Delta+1)u=c/2+2(\tau-k)u-2v+|T|^2/2-|W|^2
+                  +2\operatorname{div}(WU).
+\end{equation}
+Here $WU$ has components $W_{ij}U_j$, with repeated indices
+summed. We will show that the last divergence has integral
+$o(\delta^2)$ against any smooth scalar function with uniformly
+bounded value and gradient.
+
+First $\langle C,W\rangle\simeq0$. Indeed all contractions
+in the proof of \eqref{eq:tnormal} have the same estimates
+in $L^1$ before integration. We now have
+$\|u-k\|_{L^1}=O(\delta^2)$ and
+$U^\top ZU=v+2(u-k)^2+2k(u-k)\simeq0$.
+In particular $\langle E,CC^\top\rangle\simeq2kc$ and
+$\langle C,\omega\rangle\simeq2uc$, giving the assertion by
+\eqref{eq:shdU}. Thus
+\begin{equation}\label{eq:divcur}
+ \operatorname{div}(CU)=u-c/2+\tfrac12\langle C,W\rangle,
+ \qquad \|\operatorname{div}(CU)\|_{L^1}=O(\delta^2).
+\end{equation}
+
+Put $Y=HU$, $D_U=\sum_l U_l D_l$ and
+$V=\operatorname{Re}(\overline H D_U U)$. We have
+\[
+ WU\simeq -8kCU-4V .
+\]
+Indeed $HC=-2ikH+o_{L^2}(\delta)$ gives
+$(ACA+BCB)U\simeq 2k(BA-AB)U=-2kCU$.
+For the last term in \eqref{eq:shdU} write
+\[
+ (\omega U)_i
+ =-\operatorname{Re}\tr(\overline K_i D_U)
+    +\operatorname{Im}\tr(\overline R_i D_U).
+\]
+The first term is $-2V_i$ since
+$\operatorname{Re}\tr(\overline H D_U)=0$.
+In the second use $D_U=iuH+o_{L^2}(\delta)$ by
+$K_U=uH+YU^\top+UY^\top$. As
+$\operatorname{Re}\tr(\overline R_i H)=-2(CU)_i$
+by $R=D-iK$ and $\overline H H=E+iC$, the result is
+$-2u(CU)_i$ up to $o(\delta^2)$ in $L^1$.
+We may replace $u$ here by $k$ by \eqref{eq:uerror}
+and $\sup|CU|=o(1)$.
+
+We next show $\operatorname{div}V\simeq0$.
+Using Codazzi and the trace-free identity,
+\[
+ \operatorname{div}V=
+ \operatorname{Re}\big(
+  \overline H_{ij}\nabla_i D_{jkl} U_k U_l
+  +\overline H_{ij}(D_U)_{jk}(T_{ik}-C_{ik})\big).
+\]
+Move the derivative in the first term past $\nabla_k$,
+writing $D_{jkl}=\nabla_k H_{jl}$. Differentiating $|H|^2=1$
+twice gives
+\[
+ \operatorname{Re}(\overline H_{ij}\nabla_k D_{ijl})U_kU_l
+     =-|D_U|^2.
+\]
+This is equivalent to $-u^2$ in our notation. Indeed
+$D_U=i u H+i(YU^\top+UY^\top)+R_U$,
+the last two summands have squared integral $o(\delta^2)$,
+and their real pairings with $iH$ are $2v$ and $-2v$
+respectively, using
+$\operatorname{Im}\tr(\overline H D_U)=u$.
+
+The metric part of
+$\operatorname{Re}(\overline H_{ij}[\nabla_i,\nabla_k]H_{jl})U_kU_l$
+is $-ku$. The two terms with $v$ cancel and one trace vanishes.
+The normal action has size at most $|CU|\,|\overline H Y|$.
+For the extrinsic tangent action insert, for $X=A,B$,
+\[
+ (X_{ij}X_{km}-X_{kj}X_{im})H_{ml}
+ +(X_{il}X_{km}-X_{kl}X_{im})H_{jm}.
+\]
+The first three products after contraction are $O(v)$.
+The last is bounded by
+$|U^\top XU|\,|\tr(XE)|\le\sqrt{uv}\,|P|$
+since $\tr(HE)=\tr(P\overline H)$. All these errors
+are $o(\delta^2)$ in $L^1$.
+
+Finally set $D_U=iuH+J_0$.
+In the term with $T-C$, the first summand gives
+$uc-u\langle C,T\rangle\simeq uc$ because
+$\langle C,T\rangle=\langle C,W\rangle$.
+The product of $J_0$ with $T$ is negligible by
+Cauchy--Schwarz. Against $C$, use
+$\overline H C=2ik\overline H+o_{L^2}(\delta)$
+and $\operatorname{Im}\tr(\overline H J_0)=0$.
+Consequently
+\[
+ \operatorname{div}V\simeq -u^2-ku+uc\simeq0
+\]
+by $\|u-k\|_{L^1}+\|c-2k\|_{L^1}=O(\delta^2)$ and
+$\sup u=o(1)$. In conjunction with \eqref{eq:divcur}
+this proves the asserted weak estimate for $\operatorname{div}(WU)$.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:normalsharp}]
+For a scalar $a$ write $a_0=a-\int a$. We use smooth real tests
+$\phi$ with
+\[
+ \|\phi\|_\infty+\|\nabla\phi\|_\infty+\|\Delta\phi\|_\infty\le1.
+\]
+All the estimates against these tests are uniform. By
+\eqref{eq:shP}, the scalar Poincar\'e inequality applied to
+$|P|$ gives $\|\,|P|-\int|P|\,\|_{L^2}=o(\delta)$.
+Cauchy--Schwarz gives $(|P|^2)_0\simeq0$, hence also $c_0\simeq0$
+by \eqref{eq:shc}. Applying \eqref{eq:Du2} and the preceding
+divergence estimate therefore gives
+\[
+ \int u_0(\Delta+1)\phi=o(\delta^2).
+\]
+
+Put $g=\nabla z$ and $r=(\Delta+1)z$. We have
+$\|r\|_{L^2}=o(\delta)$ by the trace equation in the proof of
+\eqref{eq:shP}. Commuting one derivative as in
+Section~\ref{sec:remaining} gives
+\[
+ \Delta g=-g/2+\nabla r+o_{L^2}(\delta).
+\]
+The derivative of the error can be transferred to the other
+factors, giving
+\[
+ \left|\int\phi\,\langle g,\nabla r\rangle\right|
+ \le\|r\|_{L^2}\big(\|\Delta z\|_{L^2}+\|g\|_{L^2}\big)
+ =o(\delta^2).
+\]
+By \eqref{eq:relativeR}, $|\nabla g|^2\simeq |P|^2$.
+Applying the product rule to $|g|^2$ and subtracting its mean gives
+\[
+ \int (|g|^2)_0(\Delta+1)\phi=o(\delta^2).
+\]
+The other formula of \eqref{eq:relativeR} gives
+$|R|^2\simeq3|g|^2/4$ by expansion, since the cross terms
+cost $O(\mu |g|^2)$. Thus \eqref{eq:uerror} yields
+\[
+ \int e_0(\Delta+1)\phi=o(\delta^2).
+\]
+
+Apply Lemma~\ref{lem:weak-two} to $X=z/\delta$ in the complex
+representation of the real rank two bundle of traceless
+symmetric normal endomorphisms. Indeed $\|X\|_{L^2}=O(1)$,
+$\|(\Delta+1)X\|_{L^2}=o(1)$ and $|X|^2=2e/\delta^2$.
+It follows that $\int e=o(\delta^2)$. Equations
+\eqref{eq:resonance}, \eqref{eq:shprojectfinal},
+\eqref{eq:tnormal} and \eqref{eq:shP} now show that every
+term defining $\delta^2$ is $o(\delta^2)$, a contradiction.
+Hence $\delta=0$ eventually. Equation \eqref{eq:shZlarge}
+gives $\tau=k$, equivalently $S=2n-2$, and the vanishing
+tensors in the definition of $\delta$ give
+\eqref{eq:normalmodel}.
+\end{proof}
+
+\subsection{The ambient Clifford system at equality}
+\label{sec:fkmrigidity}
+
+We identify the immersion from the equality identities. Return to
+the unit sphere in $\R^{n+3}$ obtained by codimension reduction,
+and write $x$ for the position vector. Use a local orthonormal
+normal frame $\nu_1,\nu_2$ and the connection form
+$\omega(X)=\langle\nabla^\perp_X\nu_1,\nu_2\rangle$.
+In orthonormal frames for the original metric let
+\[
+ A_1=A/\sqrt k,\qquad A_2=B/\sqrt k,\qquad
+ E=U^\sharp/\sqrt k,\qquad \eta=E^\flat ,
+\]
+where the components on the right refer to the scaled orthonormal
+frames. Thus $E$ is unit, $A_i E=0$,
+$A_i^2=I-E\otimes E$ and $A_1 A_2=-A_2 A_1$.
+The identity $2\nabla_i U_j=-C_{ij}$ becomes
+$\nabla_X E=A_1A_2X$ since $C$ is skew. The first derivative
+identity for $H$ gives the following ordinary tangent derivatives
+of the endomorphisms. With $\theta=\omega-\eta$ they take the form
+\[
+ \begin{aligned}
+ \nabla_X A_1&=\theta(X)A_2-(A_2 X)\otimes E-E\otimes(A_2 X),\\
+ \nabla_X A_2&=-\theta(X)A_1+(A_1 X)\otimes E+E\otimes(A_1 X).
+ \end{aligned}
+\]
+Here $v\otimes w$ acts by $Y\mapsto\langle w,Y\rangle v$.
+In particular the term $\omega(X)A_2$ in the first line
+comes from differentiating the chosen normal frame.
+
+Define two symmetric endomorphisms of $\R^{n+3}$ by the table
+\[
+\begin{array}{c|cccc}
+ &x&\nu_1&\nu_2&Y\in T_xM\\ \hline
+ P_1&\nu_1&x&E&-A_1Y+\eta(Y)\nu_2\\
+ P_2&\nu_2&-E&x&-A_2Y-\eta(Y)\nu_1 .
+\end{array}
+\]
+On $\operatorname{span}\{x,\nu_1,\nu_2,E\}$ the table gives
+$P_i^2=I$ and $P_1 P_2=-P_2P_1$. On its orthogonal complement
+the same relations follow from the shape operators.
+For the flat ambient derivative $\bar\nabla$ we claim
+\[
+ \bar\nabla_X P_1=\theta(X)P_2,\qquad
+ \bar\nabla_X P_2=-\theta(X)P_1.
+\]
+Indeed $\bar\nabla_X\nu_1=-A_1 X+\omega(X)\nu_2$,
+$\bar\nabla_X\nu_2=-A_2 X-\omega(X)\nu_1$ and
+$\bar\nabla_X E=A_1 A_2 X-\eta(X)x$. Substitution on
+$x,\nu_1,\nu_2$ gives respectively
+$\theta(X)\nu_2,-\theta(X)E,\theta(X)x$ for the first derivative.
+Its tangent block on $Y$ is
+\[
+ -(\nabla_X A_1)Y-\eta(Y)A_2 X-\langle A_2 X,Y\rangle E
+ =-\theta(X)A_2Y .
+\]
+Symmetry supplies the remaining entries. Replacing the frame
+by $(\nu_2,-\nu_1)$ gives the second identity.
+
+Thus the plane of the two endomorphisms is constant. This plane
+is unchanged by a change of normal frame. Under rotations the
+pair transforms as the frame, and reversing one normal reverses
+$E$ since $C$ changes sign. Connectedness therefore gives a single
+fixed plane on all of $M$. Freeze the generators at one point.
+Every position vector satisfies
+$\langle P_1 x,x\rangle=\langle P_2 x,x\rangle=0$.
+The involution $P_2$ interchanges the two eigenspaces of $P_1$
+isometrically. Identifying these eigenspaces via $P_2$ gives
+$n+3=2d$ and
+\[
+ P_1(u,v)=(u,-v),\qquad P_2(u,v)=(v,u).
+\]
+The image lies in
+$\{(u,v):|u|=|v|=1/\sqrt2,\ \langle u,v\rangle=0\}$.
+This manifold has dimension $2d-3=n$, so the immersion is a local
+isometry onto it. We may take the smallness threshold to ensure
+$d\ge4$ since $\mu\ge1/n$. Projection to the first vector gives
+a sphere bundle with base $\mathbb S^{d-1}$ and fiber
+$\mathbb S^{d-2}$ up to scale. In particular the manifold is
+connected and simply connected. Compactness now makes the local
+isometry a one-sheeted covering. Conversely, the two-frame example
+in Section~\ref{sec:codimsharp} has $S=2n-2$ and satisfies the
+smallness requirement for all sufficiently large odd $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stiefel}]
+By Theorem~\ref{thm:reductiontwo}, for sufficiently small $\delta$
+the first normal space has rank two and the immersion lies in a
+totally geodesic $\mathbb S^{n+2}$. The manifold is compact.
+When $\nabla h$ vanishes identically,
+Theorem~\ref{thm:upper-two} gives the three-sphere product.
+Its smallest dimension is at least $n/(1+2n\delta)$ by the Ricci
+calculation in the proof of Corollary~\ref{cor:flat}.
+As $1/n\le\mu\le\delta$, this bound exceeds one for small
+$\delta$. Thus the product is simply connected and the covering
+is trivial. Conversely, the stated dimension condition gives
+the required bound on $\Theta$ for those products.
+
+If $\nabla h$ is nonzero somewhere, Proposition~\ref{prop:normalsharp}
+forces \eqref{eq:normalmodel} for sufficiently small $\delta$.
+Otherwise there would be a sequence with $\mu\to0$ violating
+that proposition. We have just seen that \eqref{eq:normalmodel}
+gives the first family. The two examples occur in the indicated
+dimensions by Section~\ref{sec:codimsharp} and by choosing the
+three dimensions as equal as possible.
+\end{proof}
+
 \section*{Acknowledgment}
-I asked for an investigation of open problems with substantial prior progress across several areas of mathematics. I also requested early comparisons with the strongest available results and independent checks of new arguments. Astra, an AI assistant from OpenAI, selected the second gap problem, developed the proof and wrote the manuscript. Additional instances of Astra checked the curvature identities and contributed the stable rank threshold, the heat kernel and matrix arguments, and the estimates for covariant derivatives.
+I asked for an investigation of open problems with substantial prior progress across several areas of mathematics. I also requested early comparisons with the strongest available results and independent checks of new arguments. Astra, an AI assistant from OpenAI, selected the second gap problem, developed the proof and wrote the manuscript. Additional instances of Astra checked the curvature identities and contributed the stable rank threshold, the heat kernel and matrix arguments, the estimates for covariant derivatives and the higher codimension calculations, including the determinant argument and the classification at the second integer.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -1899,8 +5181,19 @@ Q.-M. Cheng, F. Li, G. Wei and J. Yin, An improved result on Chern conjecture,
 \href{https://arxiv.org/abs/2610.05276v2}{arXiv:2610.05276v2}, 2026.
 
 \bibitem{FKM}
-D. Ferus, H. Karcher and H.-F. M\"unzner, Clifford algebras and new isoparametric hypersurfaces, English translation by T. E. Cecil,
+D. Ferus, H. Karcher and H.-F. M\"unzner,
+Cliffordalgebren und neue isoparametrische Hyperfl\"achen,
+\emph{Math. Z.} \textbf{177} (1981), 479--502.
+English translation by T. E. Cecil,
 \href{https://arxiv.org/abs/1112.2780}{arXiv:1112.2780}, 2011.
+
+\bibitem{FT}
+B. Firester and R. Tsiamis, On Chern's conjecture for minimal submanifolds of the sphere,
+\href{https://arxiv.org/abs/2608.18074}{arXiv:2608.18074}, 2026.
+
+\bibitem{GJL}
+J. Q. Ge, K. Jia and F. G. Li, The sharp first gap for minimal submanifolds in spheres,
+\href{https://arxiv.org/abs/2611.08126v3}{arXiv:2611.08126v3}, 2026.
 
 \bibitem{GTYZ}
 J. Ge, H. Tan, W. Yan and Y. Zhang, The second gap and rigidity in Chern's conjecture with constant cubic trace,
@@ -1917,7 +5210,6 @@ J. Li and Z. Xu, Codimension reduction of minimal submanifolds with flat normal 
 \bibitem{LXXZ}
 J. Li, H. Xu, Z. Xu and E. Zhao, On Chern conjecture for complete minimal hypersurfaces with constant scalar curvature in spheres,
 \href{https://arxiv.org/abs/2611.40480}{arXiv:2611.40480}, 2026.
-
 
 \bibitem{PT}
 C.-K. Peng and C.-L. Terng, Minimal hypersurfaces of spheres with constant scalar curvature, in E. Bombieri (ed.), \emph{Seminar on Minimal Submanifolds}, Annals of Mathematics Studies 103, Princeton University Press, 1983, 177--198.
